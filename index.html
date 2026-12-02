@@ -104,21 +104,24 @@
   <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 
   <!-- =========================================================================
-       HEADER / NAV
+       KOPFZEILE (gleich auf allen Seiten, Stand 02.12.2026)
+       Logo kleiner, ohne Zeile darunter und ohne Wellen-Naht, damit die
+       Kopfzeile flach bleibt (Auswertung 01.12.2026, Punkt 14).
        ========================================================================= -->
   <header id="header" class="sticky top-0 z-50 bg-base/80 backdrop-blur border-b border-line">
     <div class="header-inner max-w-content mx-auto px-4 sm:px-12 flex items-center justify-between">
-      <a href="#hero" class="inline-flex items-center" aria-label="Logik-Agentur, Startseite">
-        <span class="inline-flex flex-col items-center gap-1"><img src="assets/logo-wortmarke.svg" alt="Logik-Agentur" class="brand-logo" /><span class="brand-claim hidden uppercase sm:block">KI für Kommunikation und Automation</span></span>
+      <a href="/" class="inline-flex items-center" aria-label="Logik-Agentur, Startseite">
+        <img src="assets/logo-wortmarke.svg" alt="Logik-Agentur" class="brand-logo" />
       </a>
-      <div class="flex items-center gap-6 lg:gap-10">
+      <div class="flex items-center gap-6 lg:gap-8">
         <nav aria-label="Hauptnavigation" class="hidden xl:flex items-center gap-7 whitespace-nowrap text-[15px] font-medium text-ink">
-          <a href="#omnichannel" class="hover:text-accent transition-colors">Leistungen</a>
-          <a href="#branchen" class="hover:text-accent transition-colors">Branchen</a>
-          <a href="#ablauf" class="hover:text-accent transition-colors">Umsetzung</a>
-          <a href="#ausprobieren" class="hover:text-accent transition-colors">Ausprobieren</a>
-          <a href="#ueber-mich" class="hover:text-accent transition-colors">&Uuml;ber mich</a>
-          <a href="#faq" class="hover:text-accent transition-colors">Fragen</a>
+          <a href="leistungen.html" class="hover:text-accent transition-colors">Leistungen</a>
+          <a href="branchen.html" class="hover:text-accent transition-colors">Branchen</a>
+          <a href="/#preise" class="hover:text-accent transition-colors">Preise</a>
+          <a href="/#ablauf" class="hover:text-accent transition-colors">Ablauf</a>
+          <a href="/#ueber-mich" class="hover:text-accent transition-colors">&Uuml;ber mich</a>
+          <a href="technik.html" class="hover:text-accent transition-colors">Technik &amp; Datenschutz</a>
+          <a href="fragen.html" class="hover:text-accent transition-colors">Fragen</a>
         </nav>
         <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener"
            class="hidden sm:inline-flex items-center whitespace-nowrap rounded-md bg-accent text-white text-[15px] font-medium px-5 py-3 shadow-sm hover:bg-accent-hover transition-colors lg:px-6">
@@ -135,13 +138,13 @@
     <div id="menu-panel" class="menu-panel xl:hidden" hidden>
       <nav aria-label="Men&uuml;" class="max-w-content mx-auto px-4 sm:px-12 py-3">
         <ul class="menu-list">
-          <li><a href="#omnichannel">Leistungen</a></li>
-          <li><a href="#branchen">Branchen</a></li>
-          <li><a href="#ablauf">Umsetzung</a></li>
-          <li><a href="#ausprobieren">Ausprobieren</a></li>
-          <li><a href="#ueber-mich">&Uuml;ber mich</a></li>
-          <li><a href="#technik">Technik &amp; Datenschutz</a></li>
-          <li><a href="#faq">Fragen</a></li>
+          <li><a href="leistungen.html">Leistungen</a></li>
+          <li><a href="branchen.html">Branchen</a></li>
+          <li><a href="/#preise">Preise</a></li>
+          <li><a href="/#ablauf">Ablauf</a></li>
+          <li><a href="/#ueber-mich">&Uuml;ber mich</a></li>
+          <li><a href="technik.html">Technik &amp; Datenschutz</a></li>
+          <li><a href="fragen.html">Fragen</a></li>
         </ul>
         <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener"
            class="mt-3 inline-flex w-full items-center justify-center rounded-md bg-accent px-6 py-3 text-[15px] font-medium text-white shadow-sm transition-colors hover:bg-accent-hover">
@@ -149,286 +152,154 @@
         </a>
       </nav>
     </div>
-        <div class="seam" aria-hidden="true"><b style="height:4px;background:#1d2432;opacity:0.12;animation-duration:2.4s;animation-delay:0.0s"></b><b style="height:6px;background:#1d2432;opacity:0.12;animation-duration:2.68s;animation-delay:0.055s"></b><b style="height:9px;background:#1d2432;opacity:0.12;animation-duration:2.96s;animation-delay:0.11s"></b><b style="height:5px;background:#1d2432;opacity:0.166;animation-duration:3.24s;animation-delay:0.165s"></b><b style="height:8px;background:#1d2432;opacity:0.216;animation-duration:3.52s;animation-delay:0.22s"></b><b style="height:10px;background:#1d2432;opacity:0.265;animation-duration:3.8s;animation-delay:0.275s"></b><b style="height:7px;background:#1d2432;opacity:0.312;animation-duration:4.08s;animation-delay:0.33s"></b><b style="height:9px;background:#1d2432;opacity:0.357;animation-duration:2.4s;animation-delay:0.385s"></b><b style="height:12px;background:#1d2432;opacity:0.401;animation-duration:2.68s;animation-delay:0.44s"></b><b style="height:8px;background:#1d2432;opacity:0.442;animation-duration:2.96s;animation-delay:0.495s"></b><b style="height:10px;background:#1d2432;opacity:0.482;animation-duration:3.24s;animation-delay:0.55s"></b><b style="height:13px;background:#1d2432;opacity:0.52;animation-duration:3.52s;animation-delay:0.605s"></b><b style="height:9px;background:#1d2432;opacity:0.556;animation-duration:3.8s;animation-delay:0.66s"></b><b style="height:12px;background:#1d2432;opacity:0.591;animation-duration:4.08s;animation-delay:0.715s"></b><b style="height:14px;background:#1d2432;opacity:0.623;animation-duration:2.4s;animation-delay:0.77s"></b><b style="height:11px;background:#1d2432;opacity:0.654;animation-duration:2.68s;animation-delay:0.825s"></b><b style="height:13px;background:#1d2432;opacity:0.683;animation-duration:2.96s;animation-delay:0.88s"></b><b style="height:16px;background:#1d2432;opacity:0.71;animation-duration:3.24s;animation-delay:0.935s"></b><b style="height:12px;background:#1d2432;opacity:0.735;animation-duration:3.52s;animation-delay:0.99s"></b><b style="height:14px;background:#1d2432;opacity:0.759;animation-duration:3.8s;animation-delay:1.045s"></b><b style="height:17px;background:#1d2432;opacity:0.78;animation-duration:4.08s;animation-delay:1.1s"></b><b style="height:13px;background:#1d2432;opacity:0.8;animation-duration:2.4s;animation-delay:1.155s"></b><b style="height:16px;background:#1d2432;opacity:0.818;animation-duration:2.68s;animation-delay:1.21s"></b><b style="height:18px;background:#E67533;opacity:0.835;animation-duration:2.96s;animation-delay:1.265s"></b><b style="height:15px;background:#E67533;opacity:0.849;animation-duration:3.24s;animation-delay:1.32s"></b><b style="height:17px;background:#E67533;opacity:0.862;animation-duration:3.52s;animation-delay:1.375s"></b><b style="height:20px;background:#E67533;opacity:0.873;animation-duration:3.8s;animation-delay:1.43s"></b><b style="height:16px;background:#E67533;opacity:0.882;animation-duration:4.08s;animation-delay:1.485s"></b><b style="height:18px;background:#E67533;opacity:0.889;animation-duration:2.4s;animation-delay:1.54s"></b><b style="height:21px;background:#E67533;opacity:0.894;animation-duration:2.68s;animation-delay:1.595s"></b><b style="height:17px;background:#E67533;opacity:0.898;animation-duration:2.96s;animation-delay:1.65s"></b><b style="height:20px;background:#E67533;opacity:0.9;animation-duration:3.24s;animation-delay:1.705s"></b><b style="height:22px;background:#E67533;opacity:0.9;animation-duration:3.52s;animation-delay:1.76s"></b><b style="height:17px;background:#E67533;opacity:0.898;animation-duration:3.8s;animation-delay:1.815s"></b><b style="height:19px;background:#E67533;opacity:0.894;animation-duration:4.08s;animation-delay:1.87s"></b><b style="height:20px;background:#E67533;opacity:0.889;animation-duration:2.4s;animation-delay:1.925s"></b><b style="height:16px;background:#E67533;opacity:0.882;animation-duration:2.68s;animation-delay:1.98s"></b><b style="height:18px;background:#E67533;opacity:0.873;animation-duration:2.96s;animation-delay:2.035s"></b><b style="height:19px;background:#E67533;opacity:0.862;animation-duration:3.24s;animation-delay:2.09s"></b><b style="height:15px;background:#E67533;opacity:0.849;animation-duration:3.52s;animation-delay:2.145s"></b><b style="height:16px;background:#E67533;opacity:0.835;animation-duration:3.8s;animation-delay:2.2s"></b><b style="height:18px;background:#1d2432;opacity:0.818;animation-duration:4.08s;animation-delay:2.255s"></b><b style="height:13px;background:#1d2432;opacity:0.8;animation-duration:2.4s;animation-delay:2.31s"></b><b style="height:15px;background:#1d2432;opacity:0.78;animation-duration:2.68s;animation-delay:2.365s"></b><b style="height:16px;background:#1d2432;opacity:0.759;animation-duration:2.96s;animation-delay:2.42s"></b><b style="height:12px;background:#1d2432;opacity:0.735;animation-duration:3.24s;animation-delay:2.475s"></b><b style="height:14px;background:#1d2432;opacity:0.71;animation-duration:3.52s;animation-delay:2.53s"></b><b style="height:15px;background:#1d2432;opacity:0.683;animation-duration:3.8s;animation-delay:2.585s"></b><b style="height:11px;background:#1d2432;opacity:0.654;animation-duration:4.08s;animation-delay:2.64s"></b><b style="height:12px;background:#1d2432;opacity:0.623;animation-duration:2.4s;animation-delay:2.695s"></b><b style="height:14px;background:#1d2432;opacity:0.591;animation-duration:2.68s;animation-delay:2.75s"></b><b style="height:9px;background:#1d2432;opacity:0.556;animation-duration:2.96s;animation-delay:2.805s"></b><b style="height:11px;background:#1d2432;opacity:0.52;animation-duration:3.24s;animation-delay:2.86s"></b><b style="height:12px;background:#1d2432;opacity:0.482;animation-duration:3.52s;animation-delay:2.915s"></b><b style="height:8px;background:#1d2432;opacity:0.442;animation-duration:3.8s;animation-delay:2.97s"></b><b style="height:10px;background:#1d2432;opacity:0.401;animation-duration:4.08s;animation-delay:3.025s"></b><b style="height:11px;background:#1d2432;opacity:0.357;animation-duration:2.4s;animation-delay:3.08s"></b><b style="height:7px;background:#1d2432;opacity:0.312;animation-duration:2.68s;animation-delay:3.135s"></b><b style="height:8px;background:#1d2432;opacity:0.265;animation-duration:2.96s;animation-delay:3.19s"></b><b style="height:10px;background:#1d2432;opacity:0.216;animation-duration:3.24s;animation-delay:3.245s"></b><b style="height:5px;background:#1d2432;opacity:0.166;animation-duration:3.52s;animation-delay:3.3s"></b><b style="height:7px;background:#1d2432;opacity:0.12;animation-duration:3.8s;animation-delay:3.355s"></b><b style="height:8px;background:#1d2432;opacity:0.12;animation-duration:4.08s;animation-delay:3.41s"></b><b style="height:4px;background:#1d2432;opacity:0.12;animation-duration:2.4s;animation-delay:3.465s"></b></div>
   </header>
 
   <main id="main">
 
     <!-- ====================================================================
-         1. HERO
+         1. HERO  (neu 02.12.2026, Auswertung 01.12.2026 Punkt 1 bis 3 und 5)
+         Eine Aussage (was und fuer wen), Demo-Nummer, ein Haupt-Knopf,
+         Einstiegspreis. Die Gespraechskarte bleibt unveraendert.
          ==================================================================== -->
     <section id="hero" class="section section-dark" aria-labelledby="hero-title" data-section="01-hero">
       <div class="max-w-content mx-auto px-6">
-        <div data-slot="hero">
-          <div class="mx-auto max-w-6xl px-6 hero-grid">
-            <div class="hero-copy">
-            <h1 id="hero-title" class="max-w-3xl text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.1]">
-              Ein Gespräch.
-              <span class="mt-4 block text-2xl font-normal leading-snug text-zinc-600 sm:text-3xl">Kein Anrufbeantworter, kein Sprachmenü.</span>
-            </h1>
-            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600">
-              KI-Assistenten nehmen Anrufe an, beantworten den Website-Chat, formulieren E-Mail-Entwürfe und behalten Bewertungen im Blick. Sobald es darauf ankommt, übergeben sie das Gespräch an dein Team. Der Voice-Agent am Telefon, oft auch KI-Telefonie genannt, ist dabei der häufigste Einstieg.
-            </p>
-            <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--color-accent,#B54C14)] px-6 py-3 text-[15px] font-medium text-white shadow-sm transition hover:bg-[color:var(--color-accent-hover,#963F10)]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-                Erstgespräch buchen
-              </a>
-              <a href="tel:+4950319439008" data-la-call-open aria-haspopup="dialog" class="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-accent-subtle px-6 py-3 text-[15px] font-medium text-[color:var(--color-accent,#B54C14)] shadow-sm transition hover:border-zinc-300">
+        <div class="mx-auto max-w-6xl px-6 hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Ein Gespr&auml;ch. Kein Anrufbeantworter, kein Sprachmen&uuml;.</p>
+            <h1 id="hero-title">Der KI&#8209;Telefonassistent f&uuml;r kleine und mittlere Betriebe.</h1>
+            <p class="hero-lead">Er nimmt Anrufe an, wenn dein Team keine Zeit hat, rund um die Uhr. Anliegen und Terminw&uuml;nsche gibt er an dich weiter. Erprobt im <a href="#ueber-mich">eigenen Hotel am Steinhuder Meer</a>.</p>
+
+            <div id="ausprobieren" class="hero-demo">
+              <p class="hero-demo-label">Ruf an und h&ouml;r ihn dir selbst an</p>
+              <a class="hero-demo-nummer" href="tel:+4950319439008">+49&nbsp;5031&nbsp;9439008</a>
+              <a href="tel:+4950319439008" data-la-call-open aria-haspopup="dialog" class="hero-knopf">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 Testanruf starten
               </a>
-            </div>
-            <p class="mt-4 max-w-2xl text-sm text-zinc-500">30 Minuten, kostenlos und unverbindlich. Am Ende weißt du, ob sich das für deinen Betrieb lohnt, auch wenn die Antwort nein ist.</p>
-            <p class="mt-2 max-w-2xl text-sm text-zinc-500">Der Assistent ist rund um die Uhr erreichbar. Echtes Gespräch, keine Ansage vom Band.</p>
-            <div class="hero-beleg">
-              <picture><source srcset="assets/portrait.webp" type="image/webp"><img src="assets/portrait.jpg" alt="Pantelis Nanis am Empfang des Hotels Nanis" width="557" height="912" class="hero-beleg-bild"></picture>
-              <p class="hero-beleg-text"><strong>Pantelis Nanis, Hotelier am Steinhuder Meer.</strong> Was hier angeboten wird, l&auml;uft t&auml;glich im eigenen Hotel. <a href="#ueber-mich">Mehr &uuml;ber mich</a></p>
-            </div>
-            <ul class="mt-12 flex flex-col flex-wrap gap-x-8 gap-y-3 text-sm text-zinc-700 sm:flex-row">
-              <li class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[color:var(--color-accent,#B54C14)]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Angepasst an Branche, Betriebsgröße und Anwendungsfall</li>
-              <li class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[color:var(--color-accent,#B54C14)]" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Standard-Dienste, keine Plattform-Bindung</li>
-            </ul>
+              <p class="hero-demo-hinweis">Der Assistent sagt im ersten Satz, dass er eine KI ist. Keine Tonaufnahme. Es kostet dich nur die Geb&uuml;hren deines Anbieters.</p>
             </div>
 
-            <aside class="hero-proof" aria-label="Beispielhafter Gesprächsverlauf">
-              <div class="hp-head">
-                <span class="hp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="hp-title">Eingehender Anruf<em>Dienstag, 21:47 &middot; außerhalb der Öffnungszeiten</em></span>
-              </div>
-              <ol class="hp-log">
-                <li><span class="hp-who">Kunde</span><p>Ich wollte fragen, ob bei Ihnen nächste Woche noch was frei ist. Am liebsten nachmittags.</p></li>
-                <li><span class="hp-who hp-agent">KI-Assistent</span><p>Nachmittags nächste Woche, verstanden. Damit ich es richtig weitergebe: Geht es um einen neuen Termin oder um eine Verschiebung?</p></li>
-                <li><span class="hp-who">Kunde</span><p>Neu. Ein Erstgespr&auml;ch. Kostet das was?</p></li>
-                <li><span class="hp-who hp-agent">KI-Assistent</span><p>Das Erstgespr&auml;ch ist kostenfrei und dauert 30 Minuten. Den Termin nehme ich gleich für Sie auf. Soll ich Ihnen den Link per E-Mail schicken, oder möchten Sie jemanden aus dem Team sprechen?</p></li>
-              </ol>
-              <div class="hp-foot">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                Übergabe ans Team: Anliegen, Wunschzeitraum, gewählter Kontaktweg, Gesprächsnotiz
-              </div>
-              <p class="hp-note"><span>Dauer 0:52</span><span>Deutsch</span><span>Übergabe per E-Mail</span></p>
-              <p class="hp-legal">Beispielhafte Darstellung, kein aufgezeichnetes Gespräch.</p>
-            </aside>
+            <p class="hero-preis"><strong>Ab 199&nbsp;&euro; im Monat</strong>, Einrichtung ab 799&nbsp;&euro;. Netto, f&uuml;r Unternehmen. <a href="#preise">Was enthalten ist</a></p>
+          </div>
+
+          <aside class="hero-proof" aria-label="Beispielhafter Gesprächsverlauf">
+            <div class="hp-head">
+              <span class="hp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="hp-title">Eingehender Anruf<em>Dienstag, 21:47 &middot; außerhalb der Öffnungszeiten</em></span>
+            </div>
+            <ol class="hp-log">
+              <li><span class="hp-who">Kunde</span><p>Ich wollte fragen, ob bei Ihnen nächste Woche noch was frei ist. Am liebsten nachmittags.</p></li>
+              <li><span class="hp-who hp-agent">KI-Assistent</span><p>Nachmittags nächste Woche, verstanden. Damit ich es richtig weitergebe: Geht es um einen neuen Termin oder um eine Verschiebung?</p></li>
+              <li><span class="hp-who">Kunde</span><p>Neu. Ein Erstgespr&auml;ch. Kostet das was?</p></li>
+              <li><span class="hp-who hp-agent">KI-Assistent</span><p>Das Erstgespr&auml;ch ist kostenfrei und dauert 30 Minuten. Den Termin nehme ich gleich für Sie auf. Soll ich Ihnen den Link per E-Mail schicken, oder möchten Sie jemanden aus dem Team sprechen?</p></li>
+            </ol>
+            <div class="hp-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Übergabe ans Team: Anliegen, Wunschzeitraum, gewählter Kontaktweg, Gesprächsnotiz
+            </div>
+            <p class="hp-note"><span>Dauer 0:52</span><span>Deutsch</span><span>Übergabe per E-Mail</span></p>
+            <p class="hp-legal">Beispielhafte Darstellung, kein aufgezeichnetes Gespräch.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. LEISTUNGEN KURZ  (Telefon als Einstieg, Rest auf leistungen.html)
+         ==================================================================== -->
+    <section id="leistungen" class="section" aria-labelledby="leistungen-title" data-section="03-leistungen">
+      <div class="max-w-content mx-auto px-6">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mod-lead" style="margin-top:0">
+            <div class="mod-lead-text">
+              <p class="mod-lead-label">Der Einstieg ist meist das Telefon</p>
+              <h2 id="leistungen-title" class="mod-lead-titel">Was der Assistent am Telefon macht</h2>
+              <p class="mod-lead-beschr">Er spricht nat&uuml;rlich, ohne Sprachmen&uuml; und ohne Warteschleife, und versteht auch Dialekt und ungenaue Angaben. Was er nicht beantworten kann, gibt er an dein Team weiter.</p>
+            </div>
+            <ul class="mod-lead-punkte">
+              <li>Ausk&uuml;nfte, Anfragen und Terminw&uuml;nsche</li>
+              <li>Rund um die Uhr erreichbar, auch am Wochenende</li>
+              <li>&Uuml;bergabe mit Anliegen und Gespr&auml;chsnotiz</li>
+            </ul>
+          </div>
+          <div class="mehr-zeile">
+            <p><span class="mehr-titel">Was dazukommen kann:</span> Website-Chatbot, E-Mail-Assistent, Termin- und Buchungsanbindung, Prozess-Automatisierung, Onboarding-Assistent.</p>
+            <div class="mehr-links">
+              <a href="leistungen.html">Alle Leistungen</a>
+              <a href="branchen.html">Beispiele aus neun Branchen</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         3. OMNICHANNEL-GRID  (Voice · Chat · E-Mail · Reviews · Prozesse)
+         3. PREISE  (neu 02.12.2026, Vorgabe Pantelis: ab 199 Euro im Monat,
+         Einrichtung ab 799 Euro. Netto, nur B2B.)
          ==================================================================== -->
-    <section id="omnichannel" class="section" aria-labelledby="omnichannel-title" data-section="03-omnichannel">
-      <div class="max-w-content mx-auto px-6">
-        <h2 id="omnichannel-title" class="sr-only">Module</h2>
-        <div data-slot="omnichannel-grid">
-<!-- Module: Voice-Agent als Hauptmodul, Rest als Liste (13.11.2026) -->
-<div class="mx-auto max-w-6xl px-6">
-  <div class="max-w-3xl">
-    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Der Einstieg ist meist das Telefon.</h2>
-    <p class="mt-4 text-lg leading-relaxed text-zinc-600">Anfragen, Prozesse und internes Wissen. Was der Assistent sagt, wie er &uuml;bergibt und an welche Systeme er angebunden wird, entsteht beim Einrichten. Du w&auml;hlst, was du brauchst.</p>
-  </div>
-
-  <div class="mod-lead" role="group" aria-label="Voice-Agent">
-    <div class="mod-lead-text">
-      <p class="mod-lead-label">H&auml;ufigster Einstieg</p>
-      <h3 class="mod-lead-titel">Voice-Agent</h3>
-      <p class="mod-lead-beschr">Nimmt Anrufe rund um die Uhr an und spricht nat&uuml;rlich, ohne Sprachmen&uuml; und ohne Warteschleife. Versteht Dialekt und ungenaue Angaben. Nimmt Anliegen, Terminw&uuml;nsche und Buchungsanfragen auf.</p>
-      <div class="mod-lead-knoepfe">
-        <a class="mod-knopf" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-telefon-chat" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a>
-        <a class="mod-knopf-zwei" href="tel:+4950319439008" data-la-call-open aria-haspopup="dialog">Testanruf starten</a>
-      </div>
-    </div>
-    <ul class="mod-lead-punkte">
-      <li>Ausk&uuml;nfte, Anfragen und Terminw&uuml;nsche</li>
-      <li>Rund um die Uhr erreichbar, auch am Wochenende</li>
-      <li>&Uuml;bergabe mit Anliegen und Gespr&auml;chsnotiz</li>
-    </ul>
-  </div>
-
-  <h3 class="mod-liste-titel">Was dazukommen kann</h3>
-  <ul class="mod-liste">
-    <li><span class="mod-name">Website-Chatbot</span><span class="mod-text">Derselbe Assistent wie am Telefon, nur schriftlich. Antwortet aus dem hinterlegten Wissen deines Betriebs und holt dein Team dazu, wenn es pers&ouml;nlich wird.</span><a class="mod-link" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-website-chatbot" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a></li>
-    <li><span class="mod-name">E-Mail-Assistent</span><span class="mod-text">Liest eingehende Mails, schreibt Antwort-Entw&uuml;rfe in deinem Ton. Du pr&uuml;fst, gibst frei, schickst.</span><a class="mod-link" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-email-assistent" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a></li>
-    <li><span class="mod-name">Termin- und Buchungsanbindung</span><span class="mod-text">Der Assistent sieht freie Zeiten in deinem Kalender oder Buchungssystem und tr&auml;gt Termine ein. Gebucht wird in deinem System, nicht durch die KI.</span><a class="mod-link" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-terminanbindung" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a></li>
-    <li><span class="mod-name">Prozess-Automatisierung</span><span class="mod-text">Was ein Assistent aufnimmt, landet dort, wo es hingeh&ouml;rt, statt auf einem Zettel neben dem Telefon. Etwa Best&auml;tigungen, Erinnerungen und ein Monatsbericht.</span><a class="mod-link" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-automatisierung" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a></li>
-    <li><span class="mod-name">Onboarding-Assistent</span><span class="mod-text">Das Wissen deines Betriebs an einer Stelle. Neue Mitarbeiter fragen den Assistenten statt den Kollegen neben sich, auch in der Sp&auml;tschicht.</span><a class="mod-link" href="https://cal.com/pantelis-nanis-m54voh/erstgespraech-onboarding-assistent" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch dazu buchen</a></li>
-  </ul>
-
-  <div class="mod-zusatz">
-    <p class="mod-zusatz-titel">Zus&auml;tzlich zubuchbar</p>
-    <ul>
-      <li><strong>Bewertungs-Management:</strong> neue Google-Bewertungen erfassen, Antwort-Entw&uuml;rfe zur Freigabe</li>
-      <li><strong>Chatbot, der mehr kann als antworten:</strong> Buchungslink im Chat, Kontaktdaten erfassen, aktives Nachfragen</li>
-      <li><strong>Buchungsanfrage mit Verf&uuml;gbarkeitspr&uuml;fung:</strong> f&uuml;r Betriebe, bei denen eine Buchung Geld kostet, etwa Hotels, Ferienwohnungen und Restaurants</li>
-      <li><strong>Schnittstelle zu einem weiteren System:</strong> Kundenverwaltung, Warenwirtschaft und andere</li>
-    </ul>
-    <p class="mod-zusatz-hinweis">Ob dein Kalender- oder Buchungssystem angebunden werden kann, pr&uuml;fe ich vorab kostenlos. Was dein Betrieb davon braucht, kl&auml;ren wir im Erstgespr&auml;ch.</p>
-  </div>
-</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3b. BRANCHEN  (Anwendungsfaelle je Betriebsart)
-         ==================================================================== -->
-    <section id="branchen" class="section" aria-labelledby="branchen-title" data-section="03b-branchen">
+    <section id="preise" class="section section-alt" aria-labelledby="preise-title" data-section="04-preise">
       <div class="max-w-content mx-auto px-6">
         <div class="mx-auto max-w-6xl px-6">
           <div class="max-w-3xl">
-            <h2 id="branchen-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Wof&uuml;r Betriebe den Assistenten einsetzen.</h2>
-            <p class="mt-4 text-lg leading-relaxed text-zinc-600">Die Anliegen unterscheiden sich je Betrieb, der Ablauf dahinter ist derselbe: annehmen, verstehen, aufnehmen, an dein Team &uuml;bergeben.</p>
+            <h2 id="preise-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Was es kostet.</h2>
+            <p class="mt-4 text-lg leading-relaxed text-zinc-600">Der genaue Preis h&auml;ngt davon ab, wie viele Anrufe dein Betrieb hat und welche Module du nutzt. Du bekommst ihn schriftlich, bevor etwas beginnt.</p>
           </div>
-          <div class="branchen-filter mt-8 flex flex-wrap items-center gap-3">
-            <label for="branchen-auswahl" class="text-[15px] font-medium text-zinc-900">Deine Branche</label>
-            <select id="branchen-auswahl" class="branchen-select">
-              <option value="alle">Alle Branchen anzeigen</option>
-              <option value="hotel">Hotels, Pensionen &amp; Ferienwohnungen</option>
-              <option value="gastro">Restaurants, Caf&eacute;s &amp; Lieferdienste</option>
-              <option value="handwerk">Handwerk &amp; Notdienste</option>
-              <option value="kfz">Autohaus &amp; Kfz-Werkstatt</option>
-              <option value="immobilien">Immobilien &amp; Hausverwaltung</option>
-              <option value="fitness">Fitness- &amp; Sportstudios</option>
-              <option value="beauty">Kosmetik, Friseur &amp; Wellness</option>
-              <option value="handel">Einzelhandel &amp; Onlineshops</option>
-              <option value="bildung">Fahrschulen &amp; Bildungsanbieter</option>
-            </select>
+          <div class="preis-raster">
+            <div class="preis-karte">
+              <p class="preis-was">Einrichtung, einmalig</p>
+              <p class="preis-betrag"><span>ab</span> 799&nbsp;&euro;</p>
+              <p class="preis-text">Wissen, Gespr&auml;chsablauf und &Uuml;bergabe an dein Team einrichten, testen und korrigieren, bis du freigibst.</p>
+            </div>
+            <div class="preis-karte">
+              <p class="preis-was">Laufender Betrieb, im Monat</p>
+              <p class="preis-betrag"><span>ab</span> 199&nbsp;&euro;</p>
+              <p class="preis-text">Der Assistent im Betrieb, die Nummer f&uuml;r deine Weiterleitung, das Einpflegen deiner &Auml;nderungen und dein eigener Zugang zum Dashboard.</p>
+            </div>
           </div>
-          <div id="branchen-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="hotel">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Hotels, Pensionen &amp; Ferienwohnungen</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Buchungen &amp; G&auml;steservice</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Zimmeranfragen au&szlig;erhalb der Rezeptionszeiten</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>G&auml;stefragen aller Art, von Anreise und Parken bis Restaurantempfehlung</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Sonderw&uuml;nsche ans Team weitergeben</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="gastro">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Restaurants, Caf&eacute;s &amp; Lieferdienste</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Reservierungen &amp; Auskunft</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Tischreservierungen aufnehmen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fragen zu Karte, Zeiten und Anfahrt</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Nimmt das Telefon ab, w&auml;hrend dein Team am Gast ist</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="handwerk">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Handwerk &amp; Notdienste</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Termine &amp; St&ouml;rungen</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Erreichbar auch abends, am Wochenende und im Notdienst</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Dringlichkeit erfragen und einordnen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Terminwunsch und R&uuml;ckrufnummer aufnehmen</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="kfz">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Autohaus &amp; Kfz-Werkstatt</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Werkstatt &amp; Anfragen</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Werkstatttermine aufnehmen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fragen zu Service, Reifenwechsel, Abholung</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fahrzeuganfragen ans Verkaufsteam</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="immobilien">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Immobilien &amp; Hausverwaltung</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Anfragen &amp; Meldungen</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Interesse an einem Objekt aufnehmen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Besichtigungsw&uuml;nsche sammeln</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Sch&auml;den und St&ouml;rungen melden</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="fitness">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Fitness- &amp; Sportstudios</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Kurse &amp; Mitglieder</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fragen zu Kursplan und &Ouml;ffnungszeiten</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Probetraining vereinbaren</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Vertrags- und Mitgliedsfragen ans Team</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="beauty">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Kosmetik, Friseur &amp; Wellness</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Termine &amp; Beratung</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Terminw&uuml;nsche au&szlig;erhalb der &Ouml;ffnungszeiten</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Dauer, Preise und Leistungen erkl&auml;ren</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Absagen und Verschiebungen aufnehmen</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="handel">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Einzelhandel &amp; Onlineshops</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Service &amp; Bestellungen</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fragen zu Verf&uuml;gbarkeit und &Ouml;ffnungszeiten</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Auskunft zu Bestellungen und R&uuml;cksendungen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Beratungsw&uuml;nsche ans Team</li>
-        </ul>
-      </article>
-      <article class="branche-karte rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-300 sm:p-7" data-branche="bildung">
-        <h3 class="text-lg font-semibold tracking-tight text-zinc-900">Fahrschulen &amp; Bildungsanbieter</h3>
-        <div class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-500">Anmeldungen &amp; Auskunft</div>
-        <ul class="mt-4 space-y-2 text-sm text-zinc-600">
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Fragen zu Kursen, Preisen und Terminen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>Anmeldew&uuml;nsche aufnehmen</li>
-        <li class="flex items-start gap-2.5"><span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-accent,#B54C14)]" aria-hidden="true"></span>R&uuml;ckruf f&uuml;r die Beratung vereinbaren</li>
-        </ul>
-      </article>
-          </div>
-          <p id="branchen-mehr-zeile" class="mt-6" hidden>
-            <button type="button" id="branchen-mehr" class="text-[15px] font-medium text-[color:var(--color-accent,#B54C14)] underline underline-offset-4">Alle neun Branchen anzeigen</button>
-          </p>
-          <p class="mt-8 max-w-3xl text-[15px] leading-relaxed text-zinc-600">Deine Branche ist nicht dabei? Der Assistent wird ohnehin f&uuml;r jeden Betrieb einzeln eingerichtet.<br class="hidden sm:block"> Sag im Erstgespr&auml;ch, worum es bei dir geht.</p>
+          <p class="preis-klein">Alle Preise netto zuz&uuml;glich Umsatzsteuer. Angebote und Vertr&auml;ge ausschlie&szlig;lich f&uuml;r Unternehmen. Verbindlich ist das schriftliche Angebot.</p>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ABLAUF
+         4. ABLAUF  (vier Schritte statt fuenf, Texte gekuerzt)
          ==================================================================== -->
     <section id="ablauf" class="section section-dark" aria-labelledby="ablauf-title" data-section="ablauf">
       <div class="max-w-content mx-auto px-6">
-        <h2 id="ablauf-title" class="sr-only">Umsetzung</h2>
         <div class="mx-auto max-w-6xl px-6">
           <div class="max-w-3xl">
-            <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">In zwei bis drei Wochen einsatzbereit.</h2>
-            <p class="mt-4 text-lg leading-relaxed text-zinc-600">Die Umsetzung beginnt, sobald deine Angaben und die nötigen Zugänge vorliegen. Den Fragenkatalog gehen wir gemeinsam durch. Umfangreichere Anbindungen brauchen entsprechend länger.</p>
+            <h2 id="ablauf-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">In zwei bis drei Wochen einsatzbereit.</h2>
+            <p class="mt-4 text-lg leading-relaxed text-zinc-600">Gerechnet ab dem Moment, in dem deine Angaben und Zug&auml;nge vorliegen. Umfangreichere Anbindungen brauchen l&auml;nger.</p>
           </div>
-          <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-      <div><div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-subtle font-mono text-sm font-semibold text-[color:var(--color-accent,#B54C14)]">01</div><h3 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900">Erstgespräch, 30 Minuten</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Kostenlos und unverbindlich. Am Ende weißt du, ob sich das für deinen Betrieb lohnt. Passt es nicht, entscheidest du dich dagegen und es bleibt bei der halben Stunde.</p></div>
-      <div><div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-subtle font-mono text-sm font-semibold text-[color:var(--color-accent,#B54C14)]">02</div><h3 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900">Fragenkatalog prüfen</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Der Fragenkatalog sammelt, was der Assistent über deinen Betrieb wissen muss: deine Leistungen und Preise, Erreichbarkeiten und Terminvergabe, typische Kundenfragen, Abläufe und die Ansprechpartner für Übergaben. Nach dem Erstgespräch fülle ich ihn zum größten Teil schon vor. Du prüfst, korrigierst und ergänzt, meist in 15 bis 20 Minuten.</p></div>
-      <div><div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-subtle font-mono text-sm font-semibold text-[color:var(--color-accent,#B54C14)]">03</div><h3 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900">Einrichtung</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Aus deinen Angaben entstehen das Wissen des Assistenten über deinen Betrieb, der Gesprächsablauf und die Übergabe an dein Team. Das Einrichten und Einpflegen gehört dazu, ebenso der Test bis zum ersten Anruf. Du behältst deine eigene Rufnummer und leitest sie selbst auf eine Nummer um, die ich dir bereitstelle.</p></div>
-      <div><div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-subtle font-mono text-sm font-semibold text-[color:var(--color-accent,#B54C14)]">04</div><h3 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900">Testphase und Freigabe</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Zuerst teste ich ausführlich selbst, mit den Fällen, die bei dir typisch sind. Danach rufst du an und prüfst, was der Assistent sagt. Was nicht passt, wird korrigiert. <strong>Live geht das System erst, wenn du es freigibst</strong>, nicht vorher.</p></div>
-      <div><div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-subtle font-mono text-sm font-semibold text-[color:var(--color-accent,#B54C14)]">05</div><h3 class="mt-4 text-lg font-semibold tracking-tight text-zinc-900">Laufender Betrieb</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Änderungen meldest du per E-Mail, ich pflege sie ein. Dazu bekommst du einen eigenen Zugang zu deinem Dashboard, das dir jederzeit zeigt, wie der Assistent für dich arbeitet.</p></div>
-          </div>
+          <ol class="schritte">
+            <li><span class="schritt-nr">01</span><h3>Erstgespr&auml;ch</h3><p>30 Minuten, kostenlos und unverbindlich. Passt es nicht, bleibt es bei der halben Stunde.</p></li>
+            <li><span class="schritt-nr">02</span><h3>Fragenkatalog</h3><p>Ich f&uuml;lle ihn nach dem Gespr&auml;ch gr&ouml;&szlig;tenteils vor. Du pr&uuml;fst und erg&auml;nzt, meist in 15 bis 20 Minuten.</p></li>
+            <li><span class="schritt-nr">03</span><h3>Einrichtung und Test</h3><p>Du beh&auml;ltst deine Rufnummer und leitest sie auf eine Nummer um, die ich bereitstelle. Dann teste ich mit deinen typischen F&auml;llen.</p></li>
+            <li><span class="schritt-nr">04</span><h3>Deine Freigabe</h3><p>Du rufst selbst an und pr&uuml;fst. <strong>Live geht der Assistent erst, wenn du ihn freigibst.</strong></p></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         AUSPROBIEREN  (Testanruf + ROI-Rechner, zusammengelegt 2026-08-24)
+         5. UEBER MICH  (gekuerzt, Pressebericht verlinkt)
          ==================================================================== -->
-    <section id="ausprobieren" class="section" aria-labelledby="ausprobieren-title" data-section="05-ausprobieren">
+    <section id="ueber-mich" class="section" aria-labelledby="ueber-mich-title" data-section="09-ueber-mich">
       <div class="max-w-content mx-auto px-6">
         <div class="mx-auto max-w-6xl px-6">
-          <div class="max-w-3xl">
-            <h2 id="ausprobieren-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">H&ouml;r dir den Assistenten selbst an.</h2>
-            <p class="mt-4 text-lg leading-relaxed text-zinc-600">Ruf an und sprich mit dem Assistenten. Er stellt das Angebot vor und f&uuml;hrt dabei genau das vor, worum es geht. Der Anruf kostet dich nur die Geb&uuml;hren deines Anbieters.</p>
-          </div>
-        </div>
-        <div class="mx-auto max-w-6xl px-6 mt-10">
-          <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-            <div class="max-w-3xl">
-              <a href="tel:+4950319439008" class="font-mono text-2xl font-semibold tracking-tight text-zinc-900 underline-offset-4 hover:underline sm:text-3xl">+49&nbsp;5031&nbsp;9439008</a>
-              <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-                <a href="tel:+4950319439008" data-la-call-open aria-haspopup="dialog" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[color:var(--color-accent,#B54C14)] px-6 py-4 text-base font-medium text-white shadow-sm transition hover:bg-[color:var(--color-accent-hover,#963F10)]">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Testanruf starten
-                </a>
-                <p class="text-sm text-zinc-500">Rund um die Uhr erreichbar · Der Assistent sagt im ersten Satz, dass du mit einer KI sprichst · Keine Tonaufnahme, nur ein Text-Transkript</p>
-              </div>
+          <div class="ich-raster">
+            <picture><source srcset="assets/portrait.webp" type="image/webp"><img src="assets/portrait.jpg" alt="Pantelis Nanis am Empfang des Hotels Nanis" width="557" height="912" class="ich-bild" loading="lazy" /></picture>
+            <div>
+              <p class="ich-kicker">&Uuml;ber mich</p>
+              <h2 id="ueber-mich-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Hotelier am Steinhuder Meer. Und die Person hinter der Logik-Agentur.</h2>
+              <p class="ich-zitat">&bdquo;Ich empfehle nichts, was ich nicht selbst im Tagesgesch&auml;ft einsetze.&ldquo;</p>
+              <p class="mt-4 text-[17px] leading-relaxed text-zinc-600">Ich bin Pantelis Nanis, Mitinhaber des Hotels Nanis. Der Telefonassistent, den ich anbiete, nimmt dort t&auml;glich Anrufe an. &Auml;nderungen meldest du per E-Mail an eine Person, die deinen Betrieb kennt, kein Ticketsystem und kein Callcenter.</p>
+              <p class="mt-4 text-[17px] leading-relaxed text-zinc-600">Die Logik-Agentur sitzt in Wunstorf und arbeitet f&uuml;r Betriebe in der Region Hannover und bundesweit.</p>
+              <a class="ich-presse" href="presse.html">
+                <span class="ich-presse-quelle">Wunstorfer Stadtanzeiger, September 2026</span>
+                <span class="ich-presse-titel">&bdquo;Die KI hebt H&ouml;rer ab&ldquo;</span>
+                <span class="ich-presse-mehr">Zum Bericht &uuml;ber die KI-Telefonie im Hotel Nanis &rarr;</span>
+              </a>
             </div>
           </div>
         </div>
@@ -436,122 +307,15 @@
     </section>
 
     <!-- ====================================================================
-         9. ÜBER MICH
+         6. RECHNER  (unveraendert, Auswertung: nicht anfassen)
          ==================================================================== -->
-    <section id="ueber-mich" class="section section-dark" aria-labelledby="ueber-mich-title" data-section="09-ueber-mich">
-      <div class="max-w-content mx-auto px-6">
-        <h2 id="ueber-mich-title" class="sr-only">Über mich</h2>
-        <div data-slot="ueber-mich">
-<div class="mx-auto max-w-6xl px-6">
-  <div class="max-w-3xl">
-    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Hotelier am Steinhuder Meer. <br class="hidden sm:block">Und die Person hinter der Logik-Agentur.</h2>
-    <p class="mt-4 text-lg leading-relaxed text-zinc-600">Was hier angeboten wird, läuft täglich im eigenen Betrieb.</p>
-  </div>
-  <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:items-start md:gap-12">
-    <div>
-      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Wer ich bin</div>
-      <p class="mt-3 text-2xl font-semibold tracking-tight text-zinc-900">Pantelis Nanis</p>
-      <p class="mt-4 text-[15px] leading-relaxed text-zinc-600">Hotelier am Steinhuder Meer. Mitinhaber des Hotels Nanis. Der Umgang mit Computern und IT reicht bis in die Jugend zurück und begleitet die Arbeit seit Jahrzehnten. Aktive KI-Weiterbildung über KI-Campus, openHPI, Harvard Online und die KI-Wirtschaftsregion Hannover.</p>
-      <p class="mt-4 text-[15px] leading-relaxed text-zinc-600">Die Logik-Agentur sitzt in Wunstorf, arbeitet für Betriebe in der Region Hannover und bundesweit per Fernwartung.</p>
-      <p class="mt-4 text-[15px] leading-relaxed text-zinc-600">Im September 2026 hat der Wunstorfer Stadtanzeiger über die KI-Telefonie im Hotel Nanis berichtet: &bdquo;Die KI hebt H&ouml;rer ab&ldquo;.</p>
-      <div class="mt-10 text-xs font-medium uppercase tracking-wider text-zinc-500">Warum das relevant ist</div>
-      <p class="mt-3 text-2xl font-semibold tracking-tight text-zinc-900">Praxis statt Theorie.</p>
-      <p class="mt-4 text-[15px] leading-relaxed text-zinc-600">Was ich anbiete, ist vorher im eigenen Betrieb gelaufen. Ich empfehle nichts, was ich nicht selbst im Tagesgeschäft einsetze.</p>
-    </div>
-    <div>
-      <picture><source srcset="assets/portrait.webp" type="image/webp"><img src="assets/portrait.jpg" alt="Porträtfoto an einem Empfangstresen" width="557" height="912" class="w-full max-w-[14.7rem] rounded-2xl shadow-sm ring-1 ring-zinc-100 md:ml-auto md:mr-16" loading="lazy" /></picture>
-    </div>
-  </div>
-  <div class="mt-16 border-t border-zinc-200 pt-12">
-    <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Woran du die Zusammenarbeit messen kannst</div>
-    <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-      <div><h3 class="text-lg font-semibold tracking-tight text-zinc-900">Konfiguration statt Plattform.</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Ich verkaufe keine eigene Software, sondern die Konfiguration und Integration etablierter Standard-Dienste, alle einzeln dokumentiert und einzeln austauschbar. Keine eigenentwickelte KI und keine Bastell&ouml;sung, die nur einer versteht.</p></div>
-      <div><h3 class="text-lg font-semibold tracking-tight text-zinc-900">Zusammenarbeit ohne Umwege.</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Ich kenne den Druck im operativen Tagesgeschäft selbst: knappe Zeit, anspruchsvolle Kunden, schwankende Auslastung. &Auml;nderungen meldest du per E-Mail an eine Person, die deinen Betrieb kennt, kein Ticketsystem und kein Callcenter. Kleinigkeiten sind meist am selben Tag erledigt.</p></div>
-      <div><h3 class="text-lg font-semibold tracking-tight text-zinc-900">Dokumentierte Auftragsverarbeitung.</h3><p class="mt-2 text-[15px] leading-relaxed text-zinc-600">Den Datenschutz kl&auml;re ich beim Start, nicht erst im Verkaufsgespr&auml;ch. Auftragsverarbeitungsvertr&auml;ge mit allen eingesetzten Dienstleistern, dazu Datenschutzerkl&auml;rung vor Vertragsschluss und die vollst&auml;ndige Anbieter&uuml;bersicht auf Nachfrage.</p></div>
-    </div>
-  </div>
-  <div class="mt-16 rounded-2xl border border-zinc-200 bg-[color:var(--color-bg-subtle,#FAFAFA)] p-6 sm:p-8"><p class="max-w-2xl text-[15px] leading-relaxed text-zinc-700">Wenn du wissen willst, wie das im Alltag deines Betriebs konkret aussieht, <span class="font-semibold text-zinc-900">ist ein 30-Minuten-Gespräch der direkteste Weg.</span></p><a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[color:var(--color-accent,#B54C14)] px-5 py-2.5 text-[15px] font-medium text-white shadow-sm transition hover:bg-[color:var(--color-accent-hover,#963F10)]">Erstgespräch buchen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         TECHNIK & DATENSCHUTZ  (Integrationen + Compliance, zusammengelegt 2026-08-24)
-         ==================================================================== -->
-    <section id="technik" class="section" aria-labelledby="technik-title" data-section="12-technik">
-      <div class="max-w-content mx-auto px-6">
-        <h2 id="technik-title" class="sr-only">Technik und Datenschutz</h2>
-        <div data-slot="technik">
-<div class="mx-auto max-w-6xl px-6">
-  <div class="max-w-3xl">
-    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Bewährte Technik, jede Komponente austauschbar.</h2>
-    <p class="mt-4 text-lg leading-relaxed text-zinc-600">Hier stehen die Dienste, die ich tats&auml;chlich einsetze, mit Namen. Jede Komponente ist einzeln vertraglich geregelt und einzeln austauschbar. Du bekommst eine Konfiguration, keine Plattform-Bindung. Wo welche Daten verarbeitet werden, steht vollst&auml;ndig in der <a href="datenschutz.html" class="font-medium text-[color:var(--color-accent,#B54C14)] underline underline-offset-4 hover:text-[color:var(--color-accent-hover,#963F10)]">Datenschutzerkl&auml;rung</a>.</p>
-  </div>
-  <div class="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Sprache &amp; Telefonie</div><p class="mt-2 text-sm font-medium text-zinc-900">Eleven&nbsp;Labs &middot; Twilio</p><p class="mt-1 text-sm text-zinc-600">Spracherkennung, Sprachausgabe und Gespr&auml;chssteuerung des Telefonassistenten, dazu die Rufnummern.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Sprachmodelle</div><p class="mt-2 text-sm font-medium text-zinc-900">Anthropic &middot; Google &middot; Mistral &middot; OpenAI</p><p class="mt-1 text-sm text-zinc-600">Antworterzeugung im Gespr&auml;ch, Antwortentw&uuml;rfe f&uuml;r E-Mails, &Uuml;bersetzung und Zusammenfassung der Transkripte, Zuordnung des Anliegens.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Nachrichtenkan&auml;le</div><p class="mt-2 text-sm font-medium text-zinc-900">Twilio &middot; Brevo</p><p class="mt-1 text-sm text-zinc-600">Buchungslinks per SMS oder WhatsApp an den Gast, E-Mail-Versand an dein Team.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Chat auf der Website</div><p class="mt-2 text-sm font-medium text-zinc-900">Famulor</p><p class="mt-1 text-sm text-zinc-600">Der schriftliche Assistent, den du hier unten rechts selbst ausprobieren kannst.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Automatisierung</div><p class="mt-2 text-sm font-medium text-zinc-900">make.com &middot; n8n</p><p class="mt-1 text-sm text-zinc-600">Abl&auml;ufe verbinden, Dienste verketten, &Uuml;bergaben ausl&ouml;sen.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Hosting &amp; Infrastruktur</div><p class="mt-2 text-sm font-medium text-zinc-900">Hetzner &middot; Cloudflare &middot; GitHub&nbsp;Pages</p><p class="mt-1 text-sm text-zinc-600">Server, Transkript-Portal und diese Website. EU-Anbieter bevorzugt, nachvollziehbare &Auml;nderungsst&auml;nde.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Termine, Beratung, Reichweite</div><p class="mt-2 text-sm font-medium text-zinc-900">Cal.com &middot; Microsoft&nbsp;Teams &middot; Umami</p><p class="mt-1 text-sm text-zinc-600">Terminbuchung, Beratungsgespr&auml;ch und die cookielose Reichweitenmessung dieser Seite.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Systeme deines Betriebs</div><p class="mt-1 text-sm text-zinc-600">Termin- und Reservierungssysteme, Buchungssysteme, Kundenverwaltung, Warenwirtschaft. Ob sich ein System anbinden l&auml;sst, entscheidet seine Schnittstelle. Das wird vor dem Angebot gepr&uuml;ft.</p></div>
-    <div><div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Wissensbasis</div><p class="mt-1 text-sm text-zinc-600">Das Wissen deines Betriebs an einer Stelle gepflegt, Grundlage jeder Auskunft.</p></div>
-  </div>
-  <div class="mt-16 rounded-2xl border border-zinc-200 bg-[color:var(--color-bg-subtle,#FAFAFA)] p-6 sm:p-8"><div class="flex items-start gap-4"><div class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-subtle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[color:var(--color-accent,#B54C14)]"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M12 17v-3"/></svg></div><div><p class="text-[15px] font-semibold tracking-tight text-zinc-900">Keine Plattform-Bindung.</p><p class="mt-1 text-[15px] leading-relaxed text-zinc-600">Jede Komponente ist ein eigenständiger Standard-Dienst mit eigenem Vertrag, eigenem Datenexport und eigenem Wartungsmodell.</p></div></div></div>
-  <div class="mt-16 border-t border-zinc-200 pt-12">
-    <div class="max-w-3xl">
-      <h3 class="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">Klare Datenwege. Klare Verantwortung.</h3>
-      <p class="mt-4 text-lg leading-relaxed text-zinc-600">Ein KI-Agent verarbeitet personenbezogene Daten: Rufnummer, Anliegen, Gesprächstext. Vor dem Start bekommst du einen Auftragsverarbeitungsvertrag nach Art.&nbsp;28 DSGVO. Welche Dienste beteiligt sind, mit Hostingregion, Speicherdauer und den Stellen, an denen Daten das EU-Ausland berühren, erfährst du auf Nachfrage.</p>
-      <p class="mt-4 text-lg leading-relaxed text-zinc-600">Dein Betrieb legt Zweck und Rechtsgrundlage fest, die Logik-Agentur erfüllt die Pflichten als Auftragsverarbeiter. Was auf dieser Website selbst verarbeitet wird, steht in der <a href="datenschutz.html" class="font-medium text-[color:var(--color-accent,#B54C14)] underline underline-offset-4 hover:text-[color:var(--color-accent-hover,#963F10)]">Datenschutzerklärung</a>.</p>
-    </div>
-  </div>
-</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         11. FAQ
-         ==================================================================== -->
-    <section id="faq" class="section" aria-labelledby="faq-title" data-section="11-faq">
-      <div class="max-w-content mx-auto px-6">
-        <h2 id="faq-title" class="sr-only">FAQ</h2>
-        <div data-slot="faq">
-<div class="mx-auto max-w-4xl px-6">
-  <div class="max-w-3xl">
-    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">Häufige Fragen aus Erstgesprächen.</h2>
-    <p class="mt-4 text-lg leading-relaxed text-zinc-600">Wenn deine Frage hier nicht steht, <a href="mailto:kontakt@logik-agentur.de" class="font-medium text-[color:var(--color-accent,#B54C14)] underline underline-offset-4">schreib mir direkt</a>.</p>
-  </div>
-  <div class="mt-12 divide-y divide-zinc-200 border-y border-zinc-200">
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Wie schnell ist ein Voice-Agent einsatzbereit?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">In der Regel zwei bis drei Wochen, gerechnet ab dem Moment, in dem deine Angaben und Zugänge vorliegen. Eine Woche, um Wissen und Gesprächsablauf einzurichten, eine Woche zum Testen, dann geht der Assistent in Betrieb. Aufwendigere Anbindungen brauchen vier bis sechs Wochen.</p></details>
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Wie läuft der Start ab?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">Du erhältst den Fragenkatalog, nach dem Erstgespräch bereits zum größten Teil ausgefüllt. Er fragt alles ab, was der Assistent über deinen Betrieb wissen muss. Du prüfst und ergänzt, meist in 15 bis 20 Minuten. Danach richte ich die Module ein, du prüfst Testanrufe und gibst frei. Erst dann geht der Assistent in Betrieb.</p></details>
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Wo werden meine Daten verarbeitet?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">Welche Dienste beteiligt sind, wo ihre Server stehen und wem sie rechtlich gehören, steht in der Anbieterübersicht, die du auf Nachfrage bekommst, einschließlich der Stellen, an denen Daten das EU-Ausland berühren, und der Grundlage dafür. EU-Anbieter und EU-Hosting werden bevorzugt, wo es sie für die jeweilige Leistung gibt. Für Gesprächs-Transkripte ist eine Speicherdauer von 90 Tagen vorgesehen; die konkrete Frist je Dienst steht ebenfalls in dieser Anbieterübersicht.</p></details>
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Was passiert mit meinen Daten, wenn der Vertrag endet?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">Nach Vertragsende werden die personenbezogenen Daten nach deiner Wahl zurückgegeben oder gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Eine gesonderte Löschgebühr fällt nicht an.</p></details>
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Kann der Agent auf mein Buchungs- oder Terminsystem zugreifen?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">Optional, ja. Ob dein Reservierungs-, Termin- oder Warenwirtschaftssystem angebunden werden kann, hängt davon ab, welche Schnittstelle es bereitstellt. Vor dem Angebot wird das konkret für dein System geprüft, statt es pauschal zuzusagen. Ohne direkte Anbindung arbeitet der Agent mit den Informationen, die du bereitstellst und pflegst. Was sich täglich ändert, kann er nur nennen, wenn dafür eine Datenquelle angebunden oder regelmäßig aktualisiert wird: freie Termine, aktuelle Preise, Lagerbestände oder Kapazitäten. Eintragen kann er etwas erst, wenn die Schnittstelle dafür steht.</p></details>
-    <details class="group py-5"><summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left"><span class="text-[17px] font-semibold tracking-tight text-zinc-900">Was passiert, wenn die KI eine Frage nicht beantworten kann?</span><span class="mt-1 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="mt-3 pr-8 text-[15px] leading-relaxed text-zinc-600">Solche Fälle sind in der Konfiguration vorgesehen. Der Agent gibt eine sachliche Antwort und übergibt die Anfrage an dein Team, so wie die Übergabe vereinbart ist.</p></details>
-  </div>
-  <div class="mt-12 rounded-2xl border border-zinc-200 bg-[color:var(--color-bg-subtle,#FAFAFA)] p-6 sm:p-8"><p class="text-[15px] leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Frage nicht dabei?</span> <a href="mailto:kontakt@logik-agentur.de" class="font-medium text-[color:var(--color-accent,#B54C14)] underline underline-offset-4">Schreib mir direkt</a>. Die meisten Antworten brauchen keine 30-Minuten-Demo.</p><a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-[color:var(--color-accent,#B54C14)] hover:text-[color:var(--color-accent-hover,#963F10)]">Oder direkt einen Termin finden<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         13b. RECHNER  (16.09.2026 ans Seitenende verschoben, damit der
-              Mittelteil nicht mit Aufforderungen ueberladen ist; seit
-              13.11.2026 vor dem Abschluss, damit die Seite mit dem
-              Erstgespraech endet. Knopf darunter springt zu #final-cta.)
-         ==================================================================== -->
-    <section id="rechner" class="section" aria-labelledby="rechner-title" data-section="13b-rechner">
+    <section id="rechner" class="section section-alt" aria-labelledby="rechner-title" data-section="13b-rechner">
       <div class="max-w-content mx-auto px-6">
         <h2 id="rechner-title" class="sr-only">Rechenbeispiel</h2>
       <div class="mt-0">
         <!-- Mount-Point für widgets/roi-rechner/roi-rechner.jsx v2.
              Bundle (esbuild) wird am Ende des <body> als defer-Script geladen,
-             mountet sich self-acting auf dieses #roi-rechner-root.
-             Self-mounting Embed-Pattern. -->
+             mountet sich self-acting auf dieses #roi-rechner-root. -->
         <div id="roi-rechner-root"
              data-slot="roi-rechner-mount"
              aria-live="polite"></div>
@@ -568,18 +332,17 @@
     </section>
 
     <!-- ====================================================================
-         13. FINAL CTA
+         7. FINAL CTA
          ==================================================================== -->
     <section id="final-cta" class="section section-dark" aria-labelledby="cta-title" data-section="13-final-cta">
       <div class="max-w-content mx-auto px-6">
-        <h2 id="cta-title" class="sr-only">Erstgespräch vereinbaren</h2>
         <div data-slot="final-cta">
   <div class="mx-auto max-w-4xl px-6 text-center">
-    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">
-      30 Minuten reichen, <br class="hidden sm:block">um eine fundierte Entscheidung zu treffen.
+    <h2 id="cta-title" class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl sm:leading-tight">
+      30 Minuten reichen f&uuml;r eine Entscheidung.
     </h2>
     <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600">
-      Keine Verkaufspräsentation, kein Verkaufsdruck. Wir schauen uns gemeinsam deinen Betrieb an und besprechen ehrlich, ob und wie KI sinnvoll integrierbar ist. Jedes Angebot wird auf deine Branche und die Gr&ouml;&szlig;e deines Betriebs zugeschnitten.
+      Kein Verkaufsdruck. Wir schauen uns gemeinsam deinen Betrieb an und kl&auml;ren ehrlich, ob sich der Assistent f&uuml;r dich lohnt, auch wenn die Antwort nein ist.
     </p>
     <div class="mt-10 flex flex-col items-center gap-4">
       <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener noreferrer"
@@ -590,9 +353,10 @@
           <line x1="8" x2="8" y1="2" y2="6"/>
           <line x1="3" x2="21" y1="10" y2="10"/>
         </svg>
-        Kostenloses Erstgespräch buchen
+        Kostenloses Erstgespr&auml;ch buchen
       </a>
-      <p class="text-sm text-zinc-500">30 Minuten · Online via Video · unverbindlich</p>
+      <p class="text-sm text-zinc-500">30 Minuten &middot; Online per Video &middot; unverbindlich</p>
+      <p class="text-sm text-zinc-500">Vorher etwas kl&auml;ren? <a href="fragen.html" class="underline underline-offset-4">H&auml;ufige Fragen</a> oder <a href="mailto:kontakt@logik-agentur.de" class="underline underline-offset-4">kontakt@logik-agentur.de</a></p>
       <p class="max-w-xl text-sm text-zinc-500">Angebote und Vertr&auml;ge ausschlie&szlig;lich f&uuml;r Unternehmen, nicht f&uuml;r Verbraucher.</p>
     </div>
   </div>
@@ -600,11 +364,10 @@
       </div>
     </section>
 
-
   </main>
 
   <!-- ====================================================================
-       14. FOOTER
+       FUSSZEILE (gleich auf allen Seiten, Stand 02.12.2026)
        ==================================================================== -->
   <footer id="footer" class="border-t border-line" data-section="14-footer">
     <div class="max-w-content mx-auto px-6 py-12">
@@ -612,29 +375,28 @@
   <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
     <div>
       <div class="text-sm font-semibold tracking-tight text-zinc-900">Logik-Agentur</div>
-      <p class="mt-3 text-sm leading-relaxed text-zinc-600">KI-Assistenten für kleine und mittlere Betriebe. Konfiguration und Integration etablierter Standard-KI-Dienste.</p>
-      <p class="mt-3 text-sm text-zinc-500">Wunstorf · Niedersachsen</p>
+      <p class="mt-3 text-sm leading-relaxed text-zinc-600">KI-Assistenten f&uuml;r kleine und mittlere Betriebe. Konfiguration und Integration etablierter Standard-KI-Dienste.</p>
+      <p class="mt-3 text-sm text-zinc-500">Wunstorf &middot; Niedersachsen</p>
     </div>
     <div>
       <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Kontakt</div>
       <ul class="mt-3 space-y-2 text-sm text-zinc-700">
         <li><a href="mailto:kontakt@logik-agentur.de" class="hover:text-[color:var(--color-accent,#B54C14)]">kontakt@logik-agentur.de</a></li>
-        <li><a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Erstgespräch buchen →</a></li>
-        <li><a href="https://www.instagram.com/logikagentur/" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Instagram →</a></li>
+        <li><a href="tel:+4950319439008" class="hover:text-[color:var(--color-accent,#B54C14)]">Testanruf: +49 5031 9439008</a></li>
+        <li><a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Erstgespr&auml;ch buchen &rarr;</a></li>
+        <li><a href="https://www.instagram.com/logikagentur/" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Instagram &rarr;</a></li>
       </ul>
     </div>
     <div>
-      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Schnellnavigation</div>
+      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Seiten</div>
       <ul class="mt-3 space-y-2 text-sm text-zinc-700">
-        <li><a href="#omnichannel" class="hover:text-[color:var(--color-accent,#B54C14)]">Leistungen</a></li>
-        <li><a href="#branchen" class="hover:text-[color:var(--color-accent,#B54C14)]">Branchen</a></li>
-        <li><a href="#ablauf" class="hover:text-[color:var(--color-accent,#B54C14)]">Umsetzung</a></li>
-        <li><a href="#ausprobieren" class="hover:text-[color:var(--color-accent,#B54C14)]">Ausprobieren</a></li>
-        <li><a href="#ueber-mich" class="hover:text-[color:var(--color-accent,#B54C14)]">Über mich</a></li>
-        <li><a href="#technik" class="hover:text-[color:var(--color-accent,#B54C14)]">Technik &amp; Datenschutz</a></li>
-        <li><a href="#faq" class="hover:text-[color:var(--color-accent,#B54C14)]">Fragen</a></li>
-        <li><a href="#rechner" class="hover:text-[color:var(--color-accent,#B54C14)]">Rechenbeispiel</a></li>
-        <li><a href="#final-cta" class="hover:text-[color:var(--color-accent,#B54C14)]">Erstgespr&auml;ch</a></li>
+        <li><a href="/" class="hover:text-[color:var(--color-accent,#B54C14)]">Start</a></li>
+        <li><a href="leistungen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Leistungen</a></li>
+        <li><a href="branchen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Branchen</a></li>
+        <li><a href="/#preise" class="hover:text-[color:var(--color-accent,#B54C14)]">Preise</a></li>
+        <li><a href="technik.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Technik &amp; Datenschutz</a></li>
+        <li><a href="fragen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">H&auml;ufige Fragen</a></li>
+        <li><a href="/#rechner" class="hover:text-[color:var(--color-accent,#B54C14)]">Rechenbeispiel</a></li>
       </ul>
     </div>
     <div>
@@ -650,7 +412,7 @@
   </div>
 </div>
       <p class="mt-8 text-xs text-ink-subtle font-mono">
-        © <span id="footer-year">2026</span> Logik-Agentur · Pantelis Nanis
+        &copy; <span id="footer-year">2026</span> Logik-Agentur &middot; Pantelis Nanis
       </p>
     </div>
   </footer>
@@ -900,9 +662,18 @@
     /* Famulor-Fenster nach Einwilligung: ruht wie der eigene Knopf, aber
        nur zugeklappt (Klasse setzt das Skript unten, 14.11.2026). */
     iframe[src*="app.famulor.de/web-widget"] { transition: opacity 200ms ease, visibility 200ms; }
+    /* Seit 02.12.2026 auf allen Breiten: Der Chat-Knopf ruht, solange der
+       obere Bereich mit Gespraechskarte und Demo-Nummer zu sehen ist und
+       solange das Menue offen ist (Auswertung 01.12.2026, Punkt 4). */
+    #la-chat-consent.la-chat-ruht,
+    html.menu-offen #la-chat-consent { opacity: 0; visibility: hidden; pointer-events: none; }
+    html.la-famulor-ruht iframe[src*="app.famulor.de/web-widget"],
+    html.menu-offen iframe[src*="app.famulor.de/web-widget"] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    /* Am Handy nur ein runder Knopf ohne Text, damit er weniger verdeckt */
     @media (max-width: 639px) {
-      #la-chat-consent.la-chat-ruht { opacity: 0; visibility: hidden; pointer-events: none; }
-      html.la-famulor-ruht iframe[src*="app.famulor.de/web-widget"] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      #la-chat-consent { right: 14px; bottom: 14px; }
+      #la-chat-launcher { padding: 13px; }
+      #la-chat-launcher .la-chat-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     }
     #la-chat-card { display: none; max-width: 320px; background: #fff;
       border: 1px solid var(--color-border, #e4e4e7); border-radius: 14px;
@@ -930,7 +701,7 @@
     </div>
     <button id="la-chat-launcher" type="button" aria-haspopup="dialog">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      KI-Chat starten
+      <span class="la-chat-text">KI-Chat starten</span>
     </button>
   </div>
 
@@ -983,11 +754,12 @@
         });
       }
     })();
-    /* Chat-Knopf ruht am Handy, solange ein Testanruf-Knopf sichtbar ist
-       (CSS-Regel nur unter 640 px, Critique 13.11.2026). */
+    /* Chat-Knopf ruht, solange der obere Bereich oder ein Testanruf-Knopf
+       sichtbar ist (seit 02.12.2026 auf allen Breiten). */
     (function () {
       var box = document.getElementById('la-chat-consent');
-      var ziele = document.querySelectorAll('[data-la-call-open]');
+      // Ruht, solange der obere Bereich oder ein Testanruf-Knopf im Bild ist
+      var ziele = document.querySelectorAll('#hero, [data-la-call-open]');
       if (!box || !ziele.length || !('IntersectionObserver' in window)) return;
       var sichtbar = new Set();
       // Famulor-Fenster (nach Einwilligung) ruht nur, solange es zugeklappt
@@ -1030,12 +802,8 @@
   <script>
     (function () {
       if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
-      var sel = '#omnichannel .max-w-3xl, #ablauf .max-w-3xl, #ueber-mich .max-w-3xl,'
-              + '#technik .max-w-3xl, #ausprobieren .max-w-3xl,'
-              + '#faq .max-w-3xl, #value .text-center,'
-              + '#omnichannel article, #value article,'
-              + '#ablauf .grid > div,'
-              + '#technik .grid > div, #ueber-mich .grid > div';
+      var sel = '#preise .max-w-3xl, #ablauf .max-w-3xl,'
+              + '#preise .preis-karte, #ablauf .schritte > li';
       var els = [].slice.call(document.querySelectorAll(sel));
       els.forEach(function (el) {
         var i = [].indexOf.call(el.parentNode.children, el);
@@ -1062,6 +830,7 @@
         knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
         panel.hidden = !offen;
         knopf.querySelector('.sr-only').textContent = offen ? 'Men\u00fc schlie\u00dfen' : 'Men\u00fc \u00f6ffnen';
+        document.documentElement.classList.toggle('menu-offen', offen);
       }
 
       knopf.addEventListener('click', function () {
@@ -1109,42 +878,6 @@
     })();
   </script>
 
-  <script>
-    /* Branchen-Auswahl. Ohne JavaScript bleiben alle neun Karten sichtbar. */
-    (function () {
-      var wahl = document.getElementById('branchen-auswahl');
-      var grid = document.getElementById('branchen-grid');
-      if (!wahl || !grid) return;
-
-      var karten = Array.prototype.slice.call(grid.querySelectorAll('.branche-karte'));
-      var mehrZeile = document.getElementById('branchen-mehr-zeile');
-      var mehrKnopf = document.getElementById('branchen-mehr');
-      var ERST = 3;
-      var alleZeigen = false;
-
-      function zeichne() {
-        var w = wahl.value;
-        if (w === 'alle') {
-          karten.forEach(function (k, i) { k.hidden = !alleZeigen && i >= ERST; });
-          if (mehrZeile) mehrZeile.hidden = alleZeigen;
-        } else {
-          karten.forEach(function (k) { k.hidden = k.dataset.branche !== w; });
-          if (mehrZeile) mehrZeile.hidden = true;
-        }
-      }
-
-      wahl.addEventListener('change', function () {
-        if (wahl.value !== 'alle') alleZeigen = false;
-        zeichne();
-      });
-
-      if (mehrKnopf) {
-        mehrKnopf.addEventListener('click', function () { alleZeigen = true; zeichne(); });
-      }
-
-      zeichne();
-    })();
-  </script>
 
 <script>
   /* Kopfzeile ab 60 px Scrollweite klein, unter 10 px wieder gross (13.11.2026) */
