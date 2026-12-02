@@ -48,5 +48,5 @@ Datenschutzerklärung, AGB, Impressum, Presse-Seite, Rechner, Gesprächskarte, D
 
 * Erledigt: Freigabe Pantelis, Merge und Push, alle vier Unterseiten liefern 200, `docs/` und `CLAUDE.md` liefern 404, Handy-Ansicht live geprüft.
 * Hero nach Rückmeldung Pantelis geändert: Überschrift "Der KI-Telefonassistent, der rangeht, wenn du nicht kannst.", Fälle als Häkchen-Liste.
-* Offen: neue Sitemap in der Google Search Console einreichen.
+* Erledigt 02.12.2026: Sitemap in der Google Search Console neu eingereicht (Status erfolgreich, Google erkennt 10 statt 6 Seiten). Indexierung beantragt für Startseite, leistungen.html, branchen.html, technik.html und fragen.html. Erste Daten brauchen einige Tage.
 * Offen: Punkt 5 oben, Demo-Assistenten auf die Preise angleichen.
