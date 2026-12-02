@@ -648,11 +648,15 @@
   </script>
 
   <!-- =========================================================================
-       Famulor Chat — Consent-Gate (LA Web 06, 2026-06-02)
-       Default AUS: KEIN Kontakt zu Famulor/BEK beim Seitenaufruf.
-       embed.js wird erst nach aktiver Einwilligung geladen.
+       Website-Chat (ElevenLabs) mit Einwilligungs-Schranke, seit 02.12.2026
+       Vorher Famulor (LA Web 06, 2026-06-02), Famulor ist komplett raus.
+       Default AUS: KEIN Kontakt zu ElevenLabs beim Seitenaufruf.
+       Das Widget liegt als feste Kopie im Repo (widgets/elevenlabs-chat/,
+       ohne Google Fonts) und wird erst nach aktiver Einwilligung geladen.
        Einwilligung first-party gespeichert; Widerruf via Footer-Link.
-       Eigenes CSS (Tailwind-unabhaengig, uebersteht den spaeteren Tailwind-Umbau).
+       user-id mit Zufallskennung pro Seitenaufruf: Das Widget berechnet dann
+       keinen Geraete-Fingerabdruck (siehe widgets/elevenlabs-chat/README.md).
+       Eigenes CSS (Tailwind-unabhaengig).
        ========================================================================= -->
   <style>
     #la-chat-consent { position: fixed; right: 20px; bottom: 20px; z-index: 9998;
@@ -665,16 +669,17 @@
     /* Am Handy verdeckte der Chat-Knopf "Testanruf starten" (Critique
        13.11.2026). Solange ein Testanruf-Knopf im Bild ist, ruht er. */
     #la-chat-consent { transition: opacity 200ms ease, visibility 200ms; }
-    /* Famulor-Fenster nach Einwilligung: ruht wie der eigene Knopf, aber
-       nur zugeklappt (Klasse setzt das Skript unten, 14.11.2026). */
-    iframe[src*="app.famulor.de/web-widget"] { transition: opacity 200ms ease, visibility 200ms; }
+    /* Chat-Fenster nach Einwilligung: ruht wie der eigene Knopf, aber
+       nur zugeklappt (Klasse setzt das Skript unten). */
+    elevenlabs-convai { font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      transition: opacity 200ms ease, visibility 200ms; }
     /* Seit 02.12.2026 auf allen Breiten: Der Chat-Knopf ruht, solange der
        obere Bereich mit Gespraechskarte und Demo-Nummer zu sehen ist und
        solange das Menue offen ist (Auswertung 01.12.2026, Punkt 4). */
     #la-chat-consent.la-chat-ruht,
     html.menu-offen #la-chat-consent { opacity: 0; visibility: hidden; pointer-events: none; }
-    html.la-famulor-ruht iframe[src*="app.famulor.de/web-widget"],
-    html.menu-offen iframe[src*="app.famulor.de/web-widget"] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    html.la-widget-ruht elevenlabs-convai,
+    html.menu-offen elevenlabs-convai { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
     /* Am Handy nur ein runder Knopf ohne Text, damit er weniger verdeckt */
     @media (max-width: 639px) {
       #la-chat-consent { right: 14px; bottom: 14px; }
@@ -698,8 +703,8 @@
   <div id="la-chat-consent" hidden>
     <div id="la-chat-card" role="dialog" aria-label="Chat-Einwilligung">
       <p><strong>Hier antwortet ein KI-Assistent, keine Person.</strong> Beim Start des Chats wird eine Verbindung zum Dienstleister
-         <strong>Famulor</strong> (BEK Service GmbH, Kempten, Deutschland) aufgebaut. Der Gesprächsverlauf wird dabei verarbeitet. Details in der
-         <a href="datenschutz.html">Datenschutzerkl&auml;rung</a>.</p>
+         <strong>Eleven Labs</strong> (USA) aufgebaut. Ihre Nachrichten werden dort und vom Sprachmodell von Google in den USA verarbeitet. Details in der
+         <a href="datenschutz.html#chat">Datenschutzerkl&auml;rung</a>.</p>
       <div id="la-chat-actions">
         <button id="la-chat-load" type="button">Chat laden</button>
         <button id="la-chat-cancel" type="button">Abbrechen</button>
@@ -713,15 +718,29 @@
 
   <script>
     (function () {
-      var KEY = 'la_famulor_consent';                          // first-party, nur Ja/Nein
-      var ASSISTANT = 'aa2ea7ba-2175-4b7e-b283-18f4b7ceecf6';
+      var KEY = 'la_chat_consent';                             // first-party, nur Ja/Nein
+      var ALT = 'la_famulor_consent';                          // alter Schluessel, gilt nicht weiter
+      var AGENT = 'agent_6001kz1szdetf0fb4fkw3c8jyzft';
+      var SRC = 'widgets/elevenlabs-chat/convai-widget-embed-0.29.0.js';
 
-      function loadFamulor() {
-        if (document.getElementById('la-famulor-embed')) return;
+      try { localStorage.removeItem(ALT); } catch (e) {}
+
+      function zufallsKennung() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return 'la-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      }
+
+      function loadChat(aufklappen) {
+        if (document.querySelector('elevenlabs-convai')) return;
+        var w = document.createElement('elevenlabs-convai');
+        w.setAttribute('agent-id', AGENT);
+        w.setAttribute('user-id', zufallsKennung());
+        if (aufklappen) w.setAttribute('default-expanded', 'true');
+        document.body.appendChild(w);
         var s = document.createElement('script');
-        s.id = 'la-famulor-embed';
-        s.src = 'https://app.famulor.de/embed.js';
-        s.setAttribute('data-assistant-id', ASSISTANT);
+        s.id = 'la-chat-embed';
+        s.src = SRC;
+        s.async = true;
         document.body.appendChild(s);
       }
 
@@ -730,7 +749,7 @@
       var box = document.getElementById('la-chat-consent');
 
       if (consent === 'granted') {
-        loadFamulor();
+        loadChat(false);
         var fy = document.getElementById('footer-year');
         if (fy && fy.parentElement) {
           var w = document.createElement('a');
@@ -756,7 +775,7 @@
         document.getElementById('la-chat-load').addEventListener('click', function () {
           try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
           box.hidden = true;
-          loadFamulor();
+          loadChat(true);
         });
       }
     })();
@@ -764,19 +783,28 @@
        sichtbar ist (seit 02.12.2026 auf allen Breiten). */
     (function () {
       var box = document.getElementById('la-chat-consent');
-      // Ruht, solange der obere Bereich oder ein Testanruf-Knopf im Bild ist
       var ziele = document.querySelectorAll('#hero, [data-la-call-open]');
       if (!box || !ziele.length || !('IntersectionObserver' in window)) return;
       var sichtbar = new Set();
-      // Famulor-Fenster (nach Einwilligung) ruht nur, solange es zugeklappt
-      // ist. Ein offener Chat bleibt immer sichtbar.
-      function famulor() { return document.querySelector('iframe[src*="app.famulor.de/web-widget"]'); }
+      // Das Chat-Fenster (nach Einwilligung) ruht nur, solange es zugeklappt
+      // ist. Ein offener Chat bleibt immer sichtbar. Offen heisst: im
+      // Widget ist das Fenster (Klasse rounded-sheet) hoeher als 200 px.
+      // Die Ueberlagerung (Klasse overlay) ist immer bildschirmhoch und zaehlt nicht.
+      function widget() { return document.querySelector('elevenlabs-convai'); }
+      function istOffen(w) {
+        var root = w && w.shadowRoot;
+        if (!root) return false;
+        var teile = root.querySelectorAll('[class*="rounded-sheet"]');
+        for (var i = 0; i < teile.length; i++) {
+          if (teile[i].getBoundingClientRect().height > 200) return true;
+        }
+        return false;
+      }
       function aktualisiere() {
         var ruht = sichtbar.size > 0;
         box.classList.toggle('la-chat-ruht', ruht);
-        var f = famulor();
-        var zu = f && f.getBoundingClientRect().height < 200;
-        document.documentElement.classList.toggle('la-famulor-ruht', !!(ruht && zu));
+        var w = widget();
+        document.documentElement.classList.toggle('la-widget-ruht', !!(ruht && w && !istOffen(w)));
       }
       var io = new IntersectionObserver(function (eintraege) {
         eintraege.forEach(function (e) {
@@ -785,16 +813,18 @@
         aktualisiere();
       });
       ziele.forEach(function (z) { io.observe(z); });
-      // Das Famulor-Fenster kommt erst nach der Einwilligung und aendert seine
-      // Groesse beim Auf- und Zuklappen.
-      if ('ResizeObserver' in window) {
-        var ro = new ResizeObserver(aktualisiere);
-        var beobachtet = null;
-        new MutationObserver(function () {
-          var f = famulor();
-          if (f && f !== beobachtet) { beobachtet = f; ro.observe(f); aktualisiere(); }
-        }).observe(document.body, { childList: true });
+      // Beim Auf- und Zuklappen aendert sich der Inhalt des Widgets.
+      function beobachte() {
+        var w = widget();
+        if (w && w.shadowRoot && !w.dataset.laBeobachtet) {
+          w.dataset.laBeobachtet = '1';
+          new MutationObserver(aktualisiere).observe(w.shadowRoot, { childList: true, subtree: true, attributes: true });
+          aktualisiere();
+        }
       }
+      new MutationObserver(beobachte).observe(document.body, { childList: true });
+      if (window.customElements) customElements.whenDefined('elevenlabs-convai').then(function () { setTimeout(beobachte, 300); });
+      document.addEventListener('click', function () { setTimeout(aktualisiere, 350); }, true);
     })();
   </script>
   <!-- Reichweitenmessung: Umami, selbst gehostet auf eigenem Server, cookielos.

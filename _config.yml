@@ -14,6 +14,7 @@ exclude:
   - README.md
   - CLAUDE.md
   - widgets/roi-rechner/README.md
+  - widgets/elevenlabs-chat/README.md
 
   # Quelldateien und Build-Werkzeuge (ausgeliefert wird nur das Ergebnis)
   - package.json
