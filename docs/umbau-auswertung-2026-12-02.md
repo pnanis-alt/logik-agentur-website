@@ -1,6 +1,6 @@
 # Umbau nach der Auswertung vom 01.12.2026
 
-Stand 02.12.2026. Zweig `webseite-auswertung-2026-12`, nur lokal, nicht gepusht, nicht live.
+Stand 02.12.2026. **Live seit 02.12.2026** (main bis Commit 762116d, Pages-Build erfolgreich, live geprüft). Der Arbeitszweig `webseite-auswertung-2026-12` ist gelöscht.
 Grundlage: externe Auswertung `logik-agentur-website-auswertung.md` (lag in Pantelis' Downloads).
 
 ## Vorgaben von Pantelis
@@ -44,9 +44,9 @@ Höhe der Startseite: am Rechner 5,8 Bildschirme statt rund 12, am Handy 10,5 st
 
 Datenschutzerklärung, AGB, Impressum, Presse-Seite, Rechner, Gesprächskarte, Demo-Nummer, Testanruf-Fenster.
 
-## Vor dem Livegang
+## Nach dem Livegang (02.12.2026)
 
-* Pantelis sieht die Seite lokal an und gibt frei.
-* Merge auf `main` und Push sind ein Deploy, eigene Freigabe.
-* Danach live prüfen: alle vier Unterseiten, `curl -I` auf `docs/` liefert weiter 404, Cache beachten (600 s).
-* Danach in der Google Search Console die neue Sitemap einreichen.
+* Erledigt: Freigabe Pantelis, Merge und Push, alle vier Unterseiten liefern 200, `docs/` und `CLAUDE.md` liefern 404, Handy-Ansicht live geprüft.
+* Hero nach Rückmeldung Pantelis geändert: Überschrift "Der KI-Telefonassistent, der rangeht, wenn du nicht kannst.", Fälle als Häkchen-Liste.
+* Offen: neue Sitemap in der Google Search Console einreichen.
+* Offen: Punkt 5 oben, Demo-Assistenten auf die Preise angleichen.
