@@ -648,3 +648,131 @@ html.js .is-in { opacity: 1 !important; transform: none !important; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   UMBAU DEZEMBER 2026 (Auswertung 01.12.2026)
+   Kuerzere Startseite, Unterseiten, Preise, flachere Kopfzeile.
+   Steht absichtlich am Ende und ueberschreibt aeltere Regeln oben.
+   ========================================================================== */
+
+/* Kopfzeile flacher: kleineres Logo, ohne Claim und ohne Naht (Punkt 14) */
+#header .header-inner { padding-block: 8px; }
+#header .brand-logo { height: 44px; }
+@media (min-width: 640px)  { #header .brand-logo { height: 52px; } }
+@media (min-width: 1024px) { #header .brand-logo { height: 60px; } }
+#header.ist-klein .brand-logo { height: 40px; }
+#header.ist-klein .header-inner { padding-block: 4px; }
+/* Sprungmarken: Unterkante der Kopfzeile plus etwas Luft */
+:where(section[id]) { scroll-margin-top: 72px; }
+@media (min-width: 640px)  { :where(section[id]) { scroll-margin-top: 80px; } }
+@media (min-width: 1024px) { :where(section[id]) { scroll-margin-top: 88px; } }
+#header nav { font-size: 15px; }
+@media (min-width: 1280px) and (max-width: 1399px) { #header nav { gap: 22px; } }
+
+/* Hero: eine Aussage, Demo-Nummer, ein Knopf (Punkt 1 bis 3, 5, 13) */
+#hero { padding-block: clamp(28px, 4vw, 64px); }
+#hero .hero-kicker { margin: 0 0 12px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .02em;
+  color: #F6BC8C; }
+#hero-title { margin: 0; color: #FFFFFF; font-size: 30px; }
+@media (min-width: 640px) { #hero-title { font-size: 40px; } }
+@media (min-width: 1024px) { #hero-title { font-size: 46px; } }
+/* Hero-Text heller als der uebrige Text auf Dunkel: vorher 76 % Deckkraft,
+   wirkte blass. 92 % Weiss auf dem dunklen Blau. */
+#hero .hero-lead { margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.92); max-width: 34rem; }
+#hero .hero-lead a { color: #FFFFFF; text-decoration: underline; text-decoration-color: rgba(246,188,140,.7); text-underline-offset: 3px; }
+.hero-demo { margin-top: 24px; padding: 18px 20px; border-radius: 16px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); max-width: 34rem;
+  display: grid; gap: 10px; justify-items: start; }
+#hero .hero-demo-label { margin: 0; font-size: 14px; font-weight: 600; color: #FFFFFF; }
+.hero-demo-nummer { font-family: var(--font-mono); font-size: 26px; font-weight: 600; letter-spacing: -.01em;
+  color: #FFFFFF; text-decoration: none; }
+@media (min-width: 640px) { .hero-demo-nummer { font-size: 30px; } }
+.hero-demo-nummer:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Testanruf-Knopf voll im Akzent, Weiss auf #B54C14 hat 5,2 zu 1 (Punkt 2) */
+.hero-knopf { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+  padding: 12px 24px; border-radius: 10px; background: var(--color-accent, #B54C14); color: #FFFFFF;
+  font-size: 16px; font-weight: 600; text-decoration: none; border: 1px solid #F6BC8C;
+  box-shadow: 0 6px 16px -6px rgba(0,0,0,.45); }
+/* Helle Kante, weil Orange auf dem dunklen Blau nur 2,25 zu 1 hat; die
+   Kante #F6BC8C hebt den Knopf sichtbar ab. */
+.hero-knopf:hover { background: var(--color-accent-hover, #963F10); }
+.hero-knopf:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+#hero .hero-demo-hinweis { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.80); }
+#hero .hero-preis { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.88); }
+#hero .hero-preis strong { color: #FFFFFF; }
+#hero .hero-preis a { color: #F6BC8C; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 639px) {
+  #hero .hero-lead { font-size: 16px; }
+  .hero-knopf { width: 100%; }
+  .hero-demo { padding: 14px 16px; }
+}
+
+/* Leistungen kurz: Zeile mit Verweisen unter dem Hauptmodul */
+.mehr-zeile { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+.mehr-zeile p { margin: 0; max-width: 46rem; font-size: 16px; line-height: 1.6; color: #3F3F46; }
+.mehr-titel { font-weight: 600; color: #18181B; }
+.mehr-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.mehr-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 8px;
+  border: 1px solid rgba(47,54,72,0.30); color: #18181B; font-weight: 600; font-size: 15px; text-decoration: none; background: #FFFFFF; }
+.mehr-links a:hover { border-color: var(--color-accent, #B54C14); color: var(--color-accent, #B54C14); }
+.mehr-links a::after { content: "\2192"; margin-left: 8px; }
+
+/* Preise: zwei grosse Kacheln */
+.preis-raster { margin-top: 36px; display: grid; gap: 20px; }
+@media (min-width: 768px) { .preis-raster { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.preis-karte { padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid var(--color-border, #E4E4E7);
+  box-shadow: 0 18px 36px -28px rgba(46,56,73,0.45); }
+.preis-was { margin: 0; font-size: 14px; font-weight: 600; color: #7A3A0E; }
+.preis-betrag { margin: 8px 0 0; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: #18181B; }
+.preis-betrag span { font-size: 20px; font-weight: 500; color: #52525B; margin-right: 4px; }
+.preis-text { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #52525B; }
+.preis-klein { margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: #52525B; max-width: 60ch; }
+
+/* Ablauf als Zeitleiste statt Kartenraster (Punkt 15) */
+.schritte { margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 28px; counter-reset: none; }
+@media (min-width: 900px) { .schritte { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
+.schritte li { position: relative; padding-top: 22px; border-top: 2px solid rgba(255,255,255,0.18); }
+.schritte li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 999px;
+  background: #E67533; box-shadow: 0 0 0 4px var(--color-logo-navy, #2E3849); }
+.schritt-nr { font-family: var(--font-mono); font-size: 13px; color: #F6BC8C; }
+.schritte h3 { margin: 6px 0 0; font-size: 19px; font-weight: 600; color: #FFFFFF; }
+.section-dark .schritte p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.82); }
+
+/* Ueber mich: Foto neben Text, Zitat, Pressekarte (Punkt 12, 15) */
+.ich-raster { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 900px) { .ich-raster { grid-template-columns: 16rem 1fr; gap: 56px; } }
+.ich-bild { display: block; width: 100%; max-width: 16rem; height: auto; border-radius: 20px;
+  box-shadow: 0 18px 36px -24px rgba(46,56,73,0.55); }
+.ich-kicker { margin: 0 0 10px; font-family: var(--font-mono); font-size: 13px; color: #7A3A0E; }
+.ich-zitat { margin: 20px 0 0; padding-left: 16px; border-left: 3px solid var(--color-accent, #B54C14);
+  font-size: 20px; line-height: 1.45; font-weight: 500; color: #18181B; max-width: 40rem; }
+#ueber-mich p.text-zinc-600 { max-width: 40rem; }
+.ich-presse { margin-top: 24px; display: grid; gap: 4px; max-width: 34rem; padding: 18px 20px; border-radius: 14px;
+  background: var(--color-bg-band, #F7F5F2); border: 1px solid var(--color-border, #E4E4E7); text-decoration: none; }
+.ich-presse:hover { border-color: var(--color-accent, #B54C14); }
+.ich-presse-quelle { font-family: var(--font-mono); font-size: 12px; color: #52525B; }
+.ich-presse-titel { font-size: 19px; font-weight: 600; color: #18181B; }
+.ich-presse-mehr { font-size: 14px; font-weight: 600; color: var(--color-accent, #B54C14); }
+
+/* Unterseiten: kurzer dunkler Seitenkopf */
+.seiten-kopf { padding-block: clamp(36px, 5vw, 72px); }
+.seiten-kicker { margin: 0 0 10px; font-family: var(--font-mono); font-size: 13px; color: #F6BC8C !important; }
+.seiten-titel { margin: 0; max-width: 46rem; font-size: 32px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; }
+@media (min-width: 640px) { .seiten-titel { font-size: 42px; } }
+.section-dark .seiten-lead { margin: 16px 0 0; max-width: 40rem; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.90); }
+.seiten-lead a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.seiten-weiter { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between;
+  padding: 24px 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid var(--color-border, #E4E4E7); }
+.seiten-weiter > div { max-width: 40rem; }
+.unterseite .mod-liste-titel { display: none; }
+.fakten-liste { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 52rem; }
+.fakten-liste li { padding: 16px 18px; border-radius: 12px; background: var(--color-bg-band, #F7F5F2);
+  border: 1px solid var(--color-border, #E4E4E7); font-size: 16px; line-height: 1.6; color: #3F3F46; }
+.fakten-liste strong { color: #18181B; }
+.dienste-raster { margin: 32px 0 0; display: grid; gap: 28px 48px; }
+@media (min-width: 768px) { .dienste-raster { grid-template-columns: 1fr 1fr; } }
+.dienste-raster dt { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #52525B; }
+.dienste-raster dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: #52525B; }
+.dienste-raster dd.dienst-namen { font-weight: 600; color: #18181B; }
+.faq-antwort a { color: var(--color-accent, #B54C14); text-decoration: underline; text-underline-offset: 3px; }
+.schluss { padding-block: clamp(48px, 6vw, 88px); }

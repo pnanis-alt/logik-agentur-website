@@ -17,6 +17,10 @@ module.exports = {
     './ki-kompetenz.html',
     './stella.html',
     './presse.html',
+    './leistungen.html',
+    './branchen.html',
+    './technik.html',
+    './fragen.html',
     './widgets/**/*.{js,jsx}',
   ],
   theme: {
