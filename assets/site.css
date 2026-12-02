@@ -776,3 +776,16 @@ html.js .is-in { opacity: 1 !important; transform: none !important; }
 .dienste-raster dd.dienst-namen { font-weight: 600; color: #18181B; }
 .faq-antwort a { color: var(--color-accent, #B54C14); text-decoration: underline; text-underline-offset: 3px; }
 .schluss { padding-block: clamp(48px, 6vw, 88px); }
+
+/* Hero nach Rueckmeldung Pantelis 02.12.2026: Ueberschrift kleiner, die
+   Faelle als Haekchen-Liste statt langem Satz (marktueblich: kurze
+   Ueberschrift, wenige Punkte). */
+#hero-title { font-size: 28px; line-height: 1.12; }
+@media (min-width: 640px)  { #hero-title { font-size: 34px; } }
+@media (min-width: 1024px) { #hero-title { font-size: 38px; } }
+.hero-faelle { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 34rem; }
+#hero .hero-faelle li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: #FFFFFF; font-weight: 500; }
+.hero-faelle li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 16px; height: 16px; border-radius: 999px;
+  background: #E67533 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 10px no-repeat; }
+#hero .hero-faelle + .hero-lead { margin-top: 14px; font-size: 16px; color: rgba(255,255,255,0.85); }
+@media (max-width: 639px) { #hero .hero-faelle li { font-size: 16px; } }
