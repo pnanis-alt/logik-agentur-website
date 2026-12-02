@@ -36,7 +36,7 @@ Höhe der Startseite: am Rechner 5,8 Bildschirme statt rund 12, am Handy 10,5 st
 2. **Kundenstimme** (Punkt 11). Es gibt noch keine. Frühere Entscheidung: keine Kundenreferenzen auf der Startseite. Bei der ersten echten Stimme neu entscheiden.
 3. **Zeitungsausschnitt und Betriebsfotos** (Punkt 12). Der Artikel ist nur verlinkt, weil Text und Bild beim Verlag liegen. Ein Ausschnitt bräuchte die Erlaubnis des Verlags.
 4. **Vertretung bei Krankheit und Urlaub** (Punkt 17). Die neue Frage beantwortet nur Ausfall der Technik und Supportzeiten. Wer bei längerer Abwesenheit Änderungen einpflegt, steht nirgends. Antwort von Pantelis nötig.
-5. **Demo-Assistenten nennen keine Preise.** Chat (Famulor 18730 und ElevenLabs-Ersatz) und Telefon-Demo sind seit 18.09.2026 preisfrei. Die Seite nennt jetzt Preise. Vor dem Livegang die Prompts angleichen, sonst widerspricht der Assistent der Seite. Eigene Freigabe nötig.
+5. **Erledigt 02.12.2026: Demo-Assistenten nennen die Preise.** Telefon-Demo und Chat nennen ab 799 € und ab 199 € im Monat wie die Seite. Der Website-Chat läuft seit 02.12.2026 über den ElevenLabs-Chat-Agenten (Prompt v1.8), Famulor ist von der Seite entfernt (Commit 8dbf109, Datenschutz 2.6.0).
 6. **Gesprächskarte im Hero**: Der Assistent sagt dort, das Erstgespräch sei kostenfrei. Das bleibt richtig.
 7. **Preis knapp über der Untergrenze**: 199 € liegen über der internen Untergrenze für einen kleinen Kunden mit Vertriebspartner (Rechenstand 26.11.2026, Repo `ai-agency-clients-`, `docs/preise/`). Die Angebotsregel dort ist noch nicht beschlossen.
 
