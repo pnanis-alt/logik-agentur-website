@@ -34,6 +34,7 @@ Regel: Wer eine Quelldatei ändert, baut das Ergebnis neu und committet beides z
 - Bilder, Schriften, Logos, gebautes CSS: `assets/`.
 - Widgets: `widgets/<name>/`, Quelle und `dist.js` im selben Ordner.
 - Hoteldemos: `demo/<kennung>/index.html` je Hotel, gemeinsame Dateien in `demo/assets/`. Seiten mit `noindex`, nicht in `sitemap.xml`. Gateway und Agenten liegen im privaten Repo.
+- Portal-Demo: `portal-demo/` (Seite, `demo-daten.js`, `demo-ersatz.js`, zwei Logos). Kopie der Portal-Oberfläche aus dem privaten Repo mit erfundenen Daten, `noindex`, nicht verlinkt, nicht in `sitemap.xml`. Ändert sich die echte Oberfläche, wird die Kopie nachgezogen. Spec im privaten Repo: `docs/architektur/spec-portal-demo-ohne-login-2026-12-04.md`.
 - Interne Arbeitsunterlagen: `docs/`. Neue interne Datei außerhalb von `docs/` gehört zusätzlich in die `exclude`-Liste in `_config.yml`.
 - Rechtstexte werden versioniert im Text selbst (Stand und Versionsnummer auf der Seite), nicht über Dateinamen.
 - Einmalige Patch-Skripte (`patch_*.py`) und `*.bak` bleiben lokal, sie stehen in `.gitignore`. Nicht mit `git add -f` erzwingen.

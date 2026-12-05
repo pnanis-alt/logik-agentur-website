@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Transkript-Portal Demo, Hotel Nanis</title>
+  <style>
+    :root {
+      --primary:       #1e3a5f;
+      --primary-light: #2d5f9e;
+      --accent:        #c8963e;
+      --bg:            #f5f7fa;
+      --sidebar-bg:    #ffffff;
+      --border:        #e5e7eb;
+      --text:          #1a1a2e;
+      --text-muted:    #4b5563;
+
+      --badge-preis:   #b45309;
+      --badge-offen:   #b91c1c;
+      --stand-gruen:   #15803d;
+
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .demo-hinweis {
+      background: #fff7e0;
+      border-bottom: 1px solid #e6c766;
+      color: #4a3b00;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      padding: 0.45rem 1rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .demo-hinweis a { color: inherit; text-decoration: underline; }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 0 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 31px;
+      height: 31px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .header-name  { font-size: 1rem; font-weight: 700; }
+    .header-sub   { font-size: 0.75rem; opacity: 0.9; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.75rem;
+      opacity: 0.95;
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.12s;
+    }
+
+    .header-right:hover  { opacity: 1; }
+    .header-right strong { font-weight: 700; }
+    .agentur-logo        { height: 40px; width: auto; display: block; }
+
+    .tel-zeile a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tel-zeile a:hover { text-decoration: underline; }
+
+    .layout { display: flex; flex: 1; overflow: hidden; }
+
+    .sidebar {
+      width: 300px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-head {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .call-count {
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .sidebar-list { overflow-y: auto; flex: 1; }
+
+    .call-item {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+      border-left: 3px solid transparent;
+    }
+
+    .call-item:hover  { background: #f9fafb; }
+    .call-item.active { background: #eff6ff; border-left-color: var(--primary-light); }
+
+    .call-item-row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .call-guest { font-weight: 600; font-size: 0.875rem; }
+    .call-time  { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; margin-left: 0.5rem; }
+
+    .call-item-row2 { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .call-duration  { font-size: 0.75rem; color: var(--text-muted); }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      color: white;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-neutral { background: #eef0f3; color: #1f2937; }
+    .badge svg     { vertical-align: -1px; margin-right: 3px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.3rem;
+      padding: 0.55rem 1.25rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .filter-btn {
+      flex: 1;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.2rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .filter-btn:hover  { background: #f9fafb; }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .kurz-schalter {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .list-status {
+      padding: 0.9rem 1.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .ladehinweis { color: var(--text-muted); font-size: 0.875rem; }
+
+    .transcript-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .transcript-placeholder {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      gap: 0.5rem;
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .transcript-header {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .transcript-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .transcript-meta {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .transcript-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .summary-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-text { font-size: 0.875rem; line-height: 1.6; }
+
+    .chat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0;
+    }
+
+    .bubble-wrap { display: flex; flex-direction: column; }
+
+    .bubble-row { display: flex; }
+    .bubble-row.agent { justify-content: flex-start; }
+    .bubble-row.user  { justify-content: flex-end; }
+
+    .bubble {
+      max-width: 68%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 16px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .bubble.agent {
+      background: #f3f4f6;
+      color: #1f2937;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.user {
+      background: #d1fae5;
+      color: #065f46;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0.2rem 0.2rem 0.6rem;
+    }
+
+    .bubble-row.user + .bubble-meta  { text-align: right; }
+
+    .suchzeile {
+      padding: 0.6rem 1.25rem 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .suchfeld {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9fafb;
+      padding: 0.45rem 0.6rem;
+    }
+
+    .suchfeld input {
+      border: none;
+      background: transparent;
+      font: inherit;
+      font-size: 0.8rem;
+      color: var(--text);
+      width: 100%;
+      outline: none;
+    }
+
+    .auswahlzeile {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.5rem 1.25rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .auswahl {
+      flex: 1;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.35rem;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .auswahl.aktiv { color: var(--primary); border-color: var(--primary-light); }
+
+    .badge-geloest      { background: var(--stand-gruen); }
+    .badge-nichtgeloest { background: var(--badge-offen); }
+    .badge-offenefrage { background: var(--badge-preis); }
+
+    .angaben-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .angabe { display: flex; flex-direction: column; gap: 0.15rem; }
+
+    .angabe-titel {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .angabe-wert { font-size: 0.82rem; }
+
+    .rolle-anzeige {
+      font-size: 0.75rem;
+      opacity: 1;
+    }
+
+    [hidden] { display: none !important; }
+
+    .summary-label, .chat-label, .angabe-titel {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .reiter {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.25rem;
+      padding: 0 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .reiter button {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-radius: 6px;
+      margin: 0.4rem 0;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .reiter button.aktiv { background: var(--primary); color: #fff; font-weight: 700; }
+    .reiter button:focus-visible { outline: 3px solid #f2a93b; outline-offset: 1px; }
+
+    .reiter-zahl {
+      display: inline-block;
+      margin-left: 0.4rem;
+      background: var(--badge-offen);
+      color: #fff;
+      border-radius: 20px;
+      padding: 0.05rem 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .aufgabe-alt { border-left: 3px solid var(--badge-offen); }
+    .aufgabe-erledigt { background: #f3f4f6; }
+
+    .abhaken-knopf {
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.7rem;
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+    }
+
+    .abhaken-knopf:disabled { opacity: 0.6; cursor: default; }
+    .abhaken-fehler { color: var(--badge-offen); font-size: 0.78rem; margin-top: 0.4rem; }
+
+    .verbessern-knopf { margin-top: 0; background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .aufgabe-kopf .abhaken-knopf { margin-top: 0; }
+
+    .begruendung-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .antrag-form {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .antrag-form label { font-size: 0.78rem; font-weight: 600; display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .antrag-form select,
+    .antrag-form textarea {
+      font: inherit;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.6rem;
+      width: 100%;
+      box-sizing: border-box;
+      background: white;
+    }
+
+    .antrag-form textarea { min-height: 4.5rem; resize: vertical; }
+
+    .art-wahl { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .art-wahl button {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+    }
+
+    .art-wahl button.aktiv { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .antrag-knoepfe { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+    .antrag-knoepfe .abhaken-knopf { margin-top: 0; }
+
+    .knopf-leise {
+      font: inherit;
+      font-size: 0.78rem;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .antrag-warnung { font-size: 0.78rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 0.5rem 0.7rem; }
+    .antrag-erfolg  { font-size: 0.85rem; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 0.7rem 0.9rem; }
+
+    .status-marke {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 0.1rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-left: 0.4rem;
+    }
+
+    .status-offen     { background: var(--badge-offen); }
+    .status-in_arbeit { background: var(--badge-preis); }
+    .status-erledigt  { background: var(--stand-gruen); }
+    .status-abgelehnt { background: #6b7280; }
+    .status-aktiv      { background: var(--stand-gruen); }
+    .status-wartet     { background: var(--badge-preis); }
+    .status-abgelaufen { background: var(--badge-offen); }
+
+    .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+    .kachel-zahl { font-size: 1.9rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .kachel-zahl.leise { font-size: 0.95rem; font-weight: 600; color: var(--text-muted); }
+    .kachel-balken { height: 0.55rem; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .kachel-balken span { display: block; height: 100%; background: var(--primary); }
+    .anliegen-zeile { display: grid; grid-template-columns: 8.5rem 1fr 2rem; gap: 0.5rem; align-items: center; font-size: 0.8rem; }
+    .anliegen-zeile b { text-align: right; }
+    .kachel-link { font: inherit; font-size: 0.85rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+
+    .empf-zeile { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+                  border-top: 1px solid var(--border); padding-top: 0.6rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+    .empf-neu { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .empf-neu input { font: inherit; font-size: 0.85rem; border: 1px solid var(--border); border-radius: 6px;
+                      padding: 0.45rem 0.6rem; flex: 1 1 14rem; min-width: 0; }
+    .empf-neu .abhaken-knopf { margin-top: 0; }
+    .empf-meldung { font-size: 0.78rem; }
+    .empf-meldung.fehler { color: var(--badge-offen); }
+
+    .ferien-form { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: flex-end; }
+    .ferien-form label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; color: var(--text-muted); }
+    .ferien-form input { font: inherit; font-size: 0.85rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.55rem; }
+    .ferien-form .abhaken-knopf, .ferien-form .knopf-leise { margin-top: 0; }
+    .ferien-satz { font-size: 0.82rem; background: var(--bg, #f8fafc); border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.7rem; }
+    .status-geplant   { background: var(--badge-preis); }
+    .status-bestaetigt { background: var(--stand-gruen); }
+    .status-uebertragen { background: var(--badge-preis); }
+    .status-unbekannt { background: var(--badge-offen); }
+
+    .verbrauch-seite {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .karte {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .karte-titel {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .grosse-zahl { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+
+    .zahl-zusatz { font-size: 0.95rem; color: var(--text-muted); }
+
+    .balken-huelle {
+      height: 14px;
+      background: #eef1f5;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .balken { height: 100%; background: var(--primary); }
+    .balken.warnung { background: var(--badge-preis); }
+    .balken.voll    { background: var(--badge-offen); }
+
+    .verlauf {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.1rem;
+      min-height: 150px;
+      padding-top: 0.5rem;
+    }
+
+    .verlauf-monat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .verlauf-saeule {
+      width: 100%;
+      background: var(--primary-light);
+      border-radius: 6px 6px 0 0;
+      min-height: 3px;
+    }
+
+    .verlauf-saeule.jetzt { background: var(--accent); }
+    .verlauf-wert  { font-size: 0.75rem; font-weight: 700; }
+    .verlauf-name  { font-size: 0.75rem; color: var(--text-muted); }
+    .hinweis-text  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      gap: 1rem;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text { font-size: 0.875rem; color: var(--text-muted); }
+
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    footer a { color: var(--primary); text-decoration: underline; }
+    footer a:hover { color: var(--primary-light); }
+
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; }
+
+      body { height: auto; min-height: 100vh; overflow: visible; }
+      .layout, .transcript-area { overflow: visible; }
+      .transcript-scroll { overflow: visible; }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar-list { flex: none; max-height: 55vh; }
+
+      .reiter { padding: 0 0.5rem; overflow-x: auto; }
+      .reiter button { padding: 0.5rem 0.55rem; }
+
+      .bubble { max-width: 85%; }
+
+      .transcript-meta { gap: 0.6rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="demo-hinweis" role="note">
+  <strong>Demo:</strong> Alle Gespräche, Personen und Zahlen sind erfunden. Eingaben werden nicht gesendet und sind nach dem Neuladen weg.
+  <a href="https://logik-agentur.de/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
+  &middot; <a href="https://logik-agentur.de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+</div>
+
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner"></div>
+  <span class="loading-text">Gespräche werden geladen …</span>
+</div>
+
+<header>
+  <div class="header-logo">
+    <div class="logo-mark"><img src="logo-nanis.jpg" alt="Hotel Nanis"></div>
+    <div>
+      <div class="header-name">Hotel Nanis</div>
+      <div class="header-sub">Gespräche und Transkripte<span class="rolle-anzeige" id="rolle-anzeige"></span></div>
+    </div>
+  </div>
+  <a class="header-right" href="https://logik-agentur.de" target="_blank" rel="noopener noreferrer">
+    <img class="agentur-logo" src="logo-agentur.svg" alt="Logik-Agentur">
+    <span>Powered by <strong>Logik-Agentur</strong></span>
+  </a>
+</header>
+
+<nav class="reiter" id="reiter">
+  <button type="button" data-seite="uebersicht" id="reiter-uebersicht" hidden>Übersicht</button>
+  <button type="button" class="aktiv" data-seite="gespraeche">Gespräche</button>
+  <button type="button" data-seite="aufgaben" id="reiter-aufgaben">Aufgaben<span class="reiter-zahl" id="aufgaben-zahl" hidden>0</span></button>
+  <button type="button" data-seite="verbrauch" id="reiter-verbrauch" hidden>Verbrauch</button>
+  <button type="button" data-seite="antraege" id="reiter-antraege" title="Deine Änderungswünsche an die Agentur" hidden>Anträge</button>
+  <button type="button" data-seite="einstellungen" id="reiter-einstellungen" hidden>Einstellungen</button>
+  <button type="button" data-seite="agentur" id="reiter-agentur" title="Übersicht der Agentur über alle Kunden" hidden>Agentur</button>
+</nav>
+
+<div class="layout" id="seite-gespraeche">
+
+    <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Gespräche</span>
+      <span class="call-count" id="call-count">0</span>
+    </div>
+    <div class="suchzeile">
+      <label class="suchfeld">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" id="suche" placeholder="Im Gespräch suchen" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="alle">Alle</button>
+      <button type="button" class="filter-btn" data-filter="anruf">Anrufe</button>
+      <button type="button" class="filter-btn" data-filter="chat">Chats</button>
+    </div>
+    <div class="auswahlzeile">
+      <select class="auswahl" id="wahl-anliegen" aria-label="Nach Anliegen filtern">
+        <option value="">Alle Anliegen</option>
+      </select>
+      <select class="auswahl" id="wahl-loesung" aria-label="Nach Ergebnis filtern">
+        <option value="">Gelöst und offen</option>
+        <option value="nicht_geloest">Nur nicht gelöst</option>
+        <option value="geloest">Nur gelöst</option>
+        <option value="offene_frage">Nur mit offener Frage</option>
+      </select>
+    </div>
+    <label class="kurz-schalter"><input type="checkbox" id="kurz-schalter"> Kurzanrufe anzeigen</label>
+    <div class="sidebar-list" id="call-list">
+          </div>
+  </aside>
+
+    <section class="transcript-area" id="transcript-area">
+    <div class="transcript-placeholder">
+      <div class="placeholder-icon">
+        <svg width="22" height="22" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/>
+        </svg>
+      </div>
+      <span style="font-size:0.9rem;">Gespräch aus der Liste auswählen</span>
+    </div>
+  </section>
+
+</div>
+
+<section class="verbrauch-seite" id="seite-uebersicht" hidden>
+  <div class="hinweis-text" id="uebersicht-inhalt">Übersicht wird geladen …</div>
+</section>
+
+<section class="verbrauch-seite" id="seite-aufgaben" hidden>
+  <div class="hinweis-text" id="aufgaben-inhalt">Aufgaben werden geladen …</div>
+</section>
+
+<section class="verbrauch-seite" id="seite-verbrauch" hidden>
+  <div class="hinweis-text" id="verbrauch-inhalt">Verbrauch wird geladen …</div>
+</section>
+
+<section class="verbrauch-seite" id="seite-antraege" hidden>
+  <div class="hinweis-text" id="antraege-inhalt">Anträge werden geladen …</div>
+</section>
+
+<section class="verbrauch-seite" id="seite-einstellungen" hidden>
+  <div class="hinweis-text" id="einstellungen-inhalt">Einstellungen werden geladen …</div>
+    <div id="ferien-inhalt" hidden></div>
+</section>
+
+<section class="verbrauch-seite" id="seite-agentur" hidden>
+  <div class="hinweis-text" id="agentur-inhalt">Übersicht wird geladen …</div>
+</section>
+
+<footer>
+  <a href="https://logik-agentur.de/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
+  &nbsp;·&nbsp; <a href="https://logik-agentur.de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+</footer>
+
+<script src="demo-daten.js"></script>
+<script src="demo-ersatz.js"></script>
+<script>
+  const API = '/api/calls';
+  const NACHLADE_ABSTAND = 120;
+
+  const ICON_ANRUF = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>';
+  const ICON_CHAT  = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H9.5L4 21V5c0-1.1.9-2 2-2z"/></svg>';
+
+  let calls = [];
+  const gesehen = new Set();
+  let cursor = null;
+  let hatMehr = true;
+  let laedt = false;
+  let abruf = null;
+  let filter = 'alle';
+  let activeId = null;
+
+  let suche = '';
+  let anliegen = '';
+  let loesung = '';
+  let suchTimer = null;
+
+  let rolle = null;
+  let ichFertig = Promise.resolve();
+
+  let aufgabenNachId = new Map();
+  let aufgabenGeladenUm = 0;
+  let aufgabenAbrufNr = 0;
+  let aufgabenLaeuft = 0;
+  const kopfZustand = new Map();
+
+  const KURZ_SEK = 10;
+  let kurzZeigen = false;
+  let aufgabenBekannt = false;
+  const abgehakt = new Set();
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtDate(ts) {
+    try {
+      return new Date(Number(ts) * 1000).toLocaleString('de-DE', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit',
+      });
+    } catch { return String(ts); }
+  }
+
+  function fmtDuration(sec) {
+    const n = Number(sec);
+    if (!n) return '';
+    const m = Math.floor(n / 60), s = n % 60;
+    return m > 0 ? `${m} min ${s} s` : `${s} s`;
+  }
+
+  function fmtCallTime(secs) {
+    const n = Number(secs) || 0;
+    const m = Math.floor(n / 60), s = n % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function kanalBadge(call) {
+    const chat = call.kanal === 'chat';
+    return `<span class="badge badge-neutral">${chat ? ICON_CHAT : ICON_ANRUF}${esc(call.kanal_label || (chat ? 'Chat' : 'Anruf'))}</span>`;
+  }
+
+  function titelVon(call) {
+    if (call.category) return call.category + (call.guest_name ? ' · ' + call.guest_name : '');
+    return call.guest_name || kiText(call.title) || 'Ohne Titel';
+  }
+
+  function ausgeblendet(c) {
+    if (kurzZeigen || !aufgabenBekannt || c.kanal !== 'anruf') return false;
+    if (c.duration_sec === null || c.duration_sec === undefined || !(Number(c.duration_sec) < KURZ_SEK)) return false;
+    const a = aufgabenNachId.get(c.call_id);
+    return !(a && a.status === 'offen' && !abgehakt.has(c.call_id));
+  }
+
+  function sichtbare() {
+    return calls.filter(c => (filter === 'alle' || c.kanal === filter) && !ausgeblendet(c));
+  }
+
+  function loesungBadge(call) {
+    if (!call) return '';
+
+    const frage = call.felder && String(call.felder.unbeantwortete_frage || '').trim()
+      ? '<span class="badge badge-offenefrage">! offene Frage</span>'
+      : '';
+    if (call.loesung === 'geloest') return '<span class="badge badge-geloest">✓ gelöst</span>' + frage;
+    if (call.loesung === 'nicht_geloest') return '<span class="badge badge-nichtgeloest">✕ nicht gelöst</span>' + frage;
+    return frage;
+  }
+
+  function datumText(wert) {
+    return String(wert ?? '').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (alles, j, m, t) => {
+      const d = new Date(Date.UTC(Number(j), Number(m) - 1, Number(t)));
+      return d.getUTCMonth() === Number(m) - 1 && d.getUTCDate() === Number(t) ? `${t}.${m}.${j}` : alles;
+    });
+  }
+
+  function kiText(wert) {
+    const wort = (muster) => new RegExp('(?<![\\p{L}-])' + muster + '(?![\\p{L}-])', 'gu');
+    return datumText(wert)
+      .replace(wort('den Nutzern'), 'den Gästen')
+      .replace(wort('Nutzern'), 'Gästen')
+      .replace(wort('Nutzers'), 'Gastes')
+      .replace(wort('Nutzer'), 'Gast');
+  }
+
+  const ANGABEN_TITEL = {
+    guest_name: 'Name',
+    check_in_date: 'Anreise',
+    check_out_date: 'Abreise',
+    number_of_adults: 'Personen',
+    room_type_preference: 'Zimmerwunsch',
+    anruf_anliegen: 'Anliegen',
+    kanal_gewaehlt: 'Rückkanal',
+    nummer_erfasst: 'Kontaktwunsch',
+    rueckrufnummer: 'Rückrufnummer',
+    kontakt_email: 'E-Mail',
+    unbeantwortete_frage: 'Offene Frage',
+  };
+
+  function angabenHtml(d) {
+    const f = (d && d.felder) || {};
+    const teile = Object.entries(ANGABEN_TITEL)
+      .filter(([k]) => f[k] !== undefined && f[k] !== null && String(f[k]).trim() !== ''
+        && !(k === 'kanal_gewaehlt' && String(f[k]).trim().toLowerCase() === 'keiner'))
+      .map(([k, titel]) => `
+        <div class="angabe">
+          <span class="angabe-titel">${esc(titel)}</span>
+          <span class="angabe-wert">${esc(datumText(f[k]))}</span>
+        </div>`);
+    if (!teile.length) return '';
+    return `<div class="angaben-box">${teile.join('')}</div>`;
+  }
+
+  function statusText() {
+    if (laedt) return 'Weitere Gespräche werden geladen …';
+    if (hatMehr) return 'Zum Nachladen weiter nach unten scrollen';
+    if (!sichtbare().length) return 'Keine Gespräche in dieser Auswahl.';
+    return 'Alle Gespräche der letzten 90 Tage geladen.';
+  }
+
+  function renderStatus() {
+    const el = document.getElementById('list-status');
+    if (el) el.textContent = statusText();
+  }
+
+  function renderListe() {
+    const liste = sichtbare();
+    document.getElementById('call-count').textContent = liste.length + (hatMehr ? '+' : '');
+
+    const el = document.getElementById('call-list');
+    const stand = el.scrollTop;
+    el.innerHTML = '';
+
+    liste.forEach(call => {
+      const item = document.createElement('div');
+      item.className = 'call-item' + (call.call_id === activeId ? ' active' : '');
+      item.dataset.id = call.call_id;
+      item.innerHTML = `
+        <div class="call-item-row1">
+          <span class="call-guest">${esc(titelVon(call))}</span>
+          <span class="call-time">${fmtDate(call.timestamp)}</span>
+        </div>
+        <div class="call-item-row2">
+          ${kanalBadge(call)}
+          ${loesungBadge(call)}
+          <span class="call-duration">${fmtDuration(call.duration_sec)}</span>
+        </div>`;
+
+      item.addEventListener('click', () => zeigeGespraech(call.call_id, true));
+      el.appendChild(item);
+    });
+
+    const status = document.createElement('div');
+    status.className = 'list-status';
+    status.id = 'list-status';
+    status.textContent = statusText();
+    el.appendChild(status);
+    el.scrollTop = stand;
+  }
+
+  function listeNeuRechnen() {
+    renderListe();
+    pruefeNachladen();
+  }
+
+  function markiereAktiv(id) {
+    if (activeId) {
+      const prev = document.querySelector(`.call-item[data-id="${CSS.escape(activeId)}"]`);
+      if (prev) prev.classList.remove('active');
+    }
+    activeId = id;
+    const jetzt = document.querySelector(`.call-item[data-id="${CSS.escape(id)}"]`);
+    if (jetzt) jetzt.classList.add('active');
+  }
+
+  function telefonHtml(d) {
+    const nr = d && d.felder && d.felder.rueckrufnummer;
+    if (!nr) return '';
+    const waehlbar = String(nr).replace(/[^\d+]/g, '');
+    return `<span class="tel-zeile">Rückruf laut Gespräch: <a href="tel:${esc(waehlbar)}">${esc(nr)}</a></span>`;
+  }
+
+  function aufgabeImKopfHtml(callId) {
+    const z = kopfZustand.get(callId) || {};
+    if (z.laeuft) {
+      return '<button type="button" class="abhaken-knopf aufgabe-kopf-knopf" disabled>wird eingetragen …</button>';
+    }
+    if (z.bestaetigt) {
+      return '<span class="hinweis-text">Aufgabe erledigt'
+        + (z.veraltet ? '. Die Aufgabenliste wird beim nächsten Öffnen aktualisiert.' : '')
+        + '</span>';
+    }
+    const a = aufgabenNachId.get(callId);
+    if (!a) return '';
+    if (a.status === 'offen') {
+      return `<button type="button" class="abhaken-knopf aufgabe-kopf-knopf" data-id="${esc(callId)}">Aufgabe erledigt</button>`
+        + (z.fehler ? '<div class="abhaken-fehler">Das Abhaken hat nicht geklappt. Bitte später erneut versuchen.</div>' : '');
+    }
+    const am = a.erledigt_am
+      ? ' am ' + new Date(a.erledigt_am).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      : '';
+    return `<span class="hinweis-text">Aufgabe erledigt${esc(am)}${a.erledigt_von ? ' von ' + esc(a.erledigt_von) : ''}</span>`;
+  }
+
+  function aktualisiereAufgabeImKopf() {
+    const platz = document.querySelector('#transcript-area .aufgabe-kopf');
+    if (platz) platz.innerHTML = aufgabeImKopfHtml(platz.dataset.id);
+  }
+
+  function kopfHtml(call, d) {
+    const verbessern = d && rolle === 'chef'
+      ? `<button type="button" class="abhaken-knopf verbessern-knopf" data-id="${esc(call.call_id)}" title="Öffnet ein Formular für einen Änderungswunsch an die Agentur. Es ändert sich nichts sofort.">Agent-Antwort verbessern</button>`
+      : '';
+    return `
+      <div class="transcript-header">
+        <h2>${esc(titelVon(call))}</h2>
+        <div class="transcript-meta">
+          <span>${fmtDate(call.timestamp)}</span>
+          <span>${fmtDuration(call.duration_sec)}</span>
+          ${kanalBadge(call)}
+          ${loesungBadge(d || call)}
+          ${telefonHtml(d)}
+          ${verbessern}
+          <span class="aufgabe-kopf" data-id="${esc(call.call_id)}">${aufgabeImKopfHtml(call.call_id)}</span>
+        </div>
+      </div>`;
+  }
+
+  function begruendungHtml(d) {
+    if (!d || d.loesung !== 'nicht_geloest') return '';
+    const e = d.bewertung && d.bewertung.anfrage_gelst;
+    const grund = e && typeof e === 'object' ? e.rationale : null;
+    if (!grund) return '';
+    return `
+      <div class="begruendung-box">
+        <div class="summary-label">Warum nicht gelöst</div>
+        ${esc(kiText(grund))}
+      </div>`;
+  }
+
+  function verlaufHtml(d) {
+    const turns = Array.isArray(d.transcript) ? d.transcript : [];
+    const bubbles = turns.map(turn => {
+      const role  = turn.role === 'agent' ? 'agent' : 'user';
+      const label = role === 'agent' ? 'Agent' : 'Gast';
+      return `
+        <div class="bubble-wrap">
+          <div class="bubble-row ${role}">
+            <div class="bubble ${role}">${esc(turn.message || '')}</div>
+          </div>
+          <div class="bubble-meta" style="${role === 'user' ? 'text-align:right' : ''}">${label} · ${fmtCallTime(turn.time_in_call_secs)}</div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="transcript-scroll">
+        <div id="antrag-platz"></div>
+        ${d.summary ? `
+          <div class="summary-box">
+            <div class="summary-label">KI-Zusammenfassung</div>
+            <div class="summary-text">${esc(kiText(d.summary))}</div>
+          </div>` : ''}
+        ${begruendungHtml(d)}
+        ${angabenHtml(d)}
+        ${turns.length ? `<div class="chat-label">Gesprächsverlauf</div>${bubbles}` : '<p class="ladehinweis">Kein Verlauf vorhanden.</p>'}
+      </div>`;
+  }
+
+  function springeZumGespraech(springen) {
+    if (springen && window.matchMedia('(max-width: 768px)').matches) {
+      document.getElementById('transcript-area').scrollIntoView({ block: 'start' });
+    }
+  }
+
+  async function zeigeGespraech(id, springen, eintrag) {
+    const call = calls.find(c => c.call_id === id) || eintrag;
+    if (!call) return;
+    markiereAktiv(id);
+
+    if (aufgabenLaeuft === 0 && Date.now() - aufgabenGeladenUm > 60000) ladeAufgaben();
+
+    const area = document.getElementById('transcript-area');
+    area.innerHTML = kopfHtml(call) + '<div class="transcript-scroll"><p class="ladehinweis">Gespräch wird geladen …</p></div>';
+
+    try {
+      const res = await fetch(`${API}/${encodeURIComponent(id)}`, {
+        credentials: 'include', headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      await ichFertig;
+      if (activeId !== id) return;
+      area.innerHTML = kopfHtml(call, d) + verlaufHtml(d);
+      springeZumGespraech(springen);
+    } catch {
+      if (activeId !== id) return;
+      area.innerHTML = kopfHtml(call) +
+        '<div class="transcript-scroll"><div class="error-banner">Das Gespräch konnte momentan nicht geladen werden. Das ist kein Datenverlust. Bitte später erneut versuchen.</div></div>';
+      springeZumGespraech(springen);
+    }
+  }
+
+  function zeigeFehler(msg) {
+    document.getElementById('loading-overlay').style.display = 'none';
+    const area = document.getElementById('transcript-area');
+    area.innerHTML = `<div class="error-banner">${esc(msg)}</div>`;
+  }
+
+  async function ladeSeite() {
+    if (laedt || !hatMehr) return;
+    laedt = true;
+
+    const meins = new AbortController();
+    abruf = meins;
+    renderStatus();
+    let erfolg = false;
+
+    try {
+      const p = new URLSearchParams();
+      if (cursor) p.set('cursor', cursor);
+      if (suche) p.set('q', suche);
+      if (anliegen) p.set('anliegen', anliegen);
+      if (loesung) p.set('loesung', loesung);
+      const url = p.toString() ? `${API}?${p}` : API;
+      const res = await fetch(url, { credentials: 'include', headers: { Accept: 'application/json' }, signal: meins.signal });
+      if (abruf !== meins) return;
+
+      if (res.status === 401 || res.status === 403) {
+        hatMehr = false;
+        zeigeFehler('Die Sitzung ist abgelaufen. Bitte die Seite neu laden und erneut anmelden.');
+        return;
+      }
+      if (!res.ok) {
+
+        zeigeFehler('Daten konnten momentan nicht geladen werden. Bitte später erneut versuchen.');
+        return;
+      }
+
+      const d = await res.json();
+      if (abruf !== meins) return;
+      (d.calls || []).forEach(c => {
+        if (gesehen.has(c.call_id)) return;
+        gesehen.add(c.call_id);
+        calls.push(c);
+      });
+
+      const vorher = cursor;
+      cursor = d.next_cursor || null;
+
+      hatMehr = Boolean(d.has_more && cursor && cursor !== vorher);
+      renderListe();
+
+      if (!activeId && sichtbare().length) zeigeGespraech(sichtbare()[0].call_id);
+      erfolg = true;
+    } catch {
+      if (abruf === meins) zeigeFehler('Verbindung zum Server fehlgeschlagen.');
+    } finally {
+
+      if (abruf !== meins) return;
+      abruf = null;
+      laedt = false;
+      document.getElementById('loading-overlay').style.display = 'none';
+      renderStatus();
+
+      if (erfolg) pruefeNachladen();
+    }
+  }
+
+  function pruefeNachladen() {
+    const el = document.getElementById('call-list');
+
+    if (!el || !el.clientHeight) return;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - NACHLADE_ABSTAND) ladeSeite();
+  }
+
+  const MONATSNAMEN = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
+                       'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+  function monatsName(schluessel) {
+    const [j, m] = String(schluessel).split('-');
+    return (MONATSNAMEN[Number(m) - 1] || schluessel) + ' ' + j;
+  }
+
+  function verbrauchHtml(d) {
+    const a = d.aktuell || { minuten: 0, anrufe: 0, chats: 0, kurz: 0 };
+    const grenze = d.fair_use_minuten;
+    const anteil = grenze ? Math.min(100, Math.round((a.minuten / grenze) * 100)) : 0;
+    const balkenKlasse = anteil >= 100 ? 'balken voll' : anteil >= 80 ? 'balken warnung' : 'balken';
+    const hoechster = Math.max(1, ...(d.verlauf || []).map(m => m.minuten));
+
+    const kopf = grenze
+      ? `<div class="balken-huelle"><div class="${balkenKlasse}" style="width:${anteil}%"></div></div>
+         <span class="hinweis-text">${anteil} Prozent der vereinbarten Fair-Use-Grenze von ${grenze} Minuten.</span>`
+      : `<span class="hinweis-text">Fair-Use-Grenze nicht aktiv. Die Minuten stehen hier nur zur Information.</span>`;
+
+    const saeulen = (d.verlauf || []).map((m, i, alle) => `
+      <div class="verlauf-monat">
+        <span class="verlauf-wert">${m.minuten}</span>
+        <div class="verlauf-saeule ${i === alle.length - 1 ? 'jetzt' : ''}" style="height:${Math.round((m.minuten / hoechster) * 120)}px"></div>
+        <span class="verlauf-name">${esc(monatsName(m.monat).split(' ')[0].slice(0, 3))}</span>
+      </div>`).join('');
+
+    const stand = d.stand ? new Date(d.stand).toLocaleString('de-DE', {
+      day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+    }) : '';
+
+    const kurzDatum = (w) => w ? new Date(w).toLocaleDateString('de-DE', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+    }) : '';
+
+    const w = d.warnungen || {};
+    const warnung = w.p100
+      ? `<div class="karte"><span class="karte-titel">Hinweis zur Fair-Use-Grenze</span>
+           <span class="hinweis-text">Die vereinbarte Grenze ist in diesem Monat erreicht. Wir haben dich am ${esc(kurzDatum(w.p100))} per E-Mail informiert. Am Betrieb ändert sich nichts, es wird nichts nachberechnet.</span></div>`
+      : w.p80
+        ? `<div class="karte"><span class="karte-titel">Hinweis zur Fair-Use-Grenze</span>
+             <span class="hinweis-text">80 Prozent der vereinbarten Grenze sind erreicht. Wir haben dich am ${esc(kurzDatum(w.p80))} per E-Mail informiert. Das ist nur ein Hinweis.</span></div>`
+        : '';
+
+    const fertige = Object.entries(d.berichte || {})
+      .filter(([, b]) => b && b.zahlen)
+      .sort((a, b) => b[0].localeCompare(a[0]));
+
+    const berichtKarte = fertige.length
+      ? `<div class="karte">
+           <span class="karte-titel">Monatsberichte</span>
+           ${fertige.map(([monat, b]) => `
+             <details>
+               <summary>${esc(monatsName(monat))}</summary>
+               <span class="hinweis-text">
+                 Eingegangene Kontakte: ${b.zahlen.kontakte} (${b.zahlen.anrufe} Anrufe, ${b.zahlen.chats} Chats)<br>
+                 Übergaben an das Team: ${b.zahlen.uebergaben}<br>
+                 Telefonminuten: ${b.zahlen.minuten}<br>
+                 Nicht gezählte Kurzanrufe: ${b.zahlen.kurz}<br>
+                 ${b.zahlen.fair_use_minuten
+                   ? `Fair-Use-Grenze: ${b.zahlen.fair_use_minuten} Minuten, genutzt ${b.zahlen.fair_use_anteil} Prozent<br>`
+                   : 'Fair-Use-Grenze: nicht aktiv<br>'}
+                 Verfügbarkeit und Störungen: werden ab dem nächsten Bericht ausgewiesen.<br>
+                 ${b.versandt ? 'Per E-Mail verschickt am ' + esc(kurzDatum(b.versandt)) : 'Noch nicht per E-Mail verschickt.'}
+               </span>
+             </details>`).join('')}
+         </div>`
+      : `<div class="karte">
+           <span class="karte-titel">Monatsberichte</span>
+           <span class="hinweis-text">Der erste Bericht entsteht am ersten Tag des nächsten Monats und kommt zusätzlich per E-Mail.</span>
+         </div>`;
+
+    return `
+      <div class="karte">
+        <span class="karte-titel">Telefonminuten im ${esc(monatsName(a.monat))}</span>
+        <div style="display:flex;align-items:baseline;gap:0.6rem;">
+          <span class="grosse-zahl">${a.minuten}</span>
+          <span class="zahl-zusatz">Minuten aus ${a.anrufe} Anrufen</span>
+        </div>
+        ${kopf}
+      </div>
+
+      ${warnung}
+
+      <div class="karte">
+        <span class="karte-titel">Die letzten sechs Monate</span>
+        <div class="verlauf">${saeulen}</div>
+      </div>
+
+      <div class="karte">
+        <span class="karte-titel">Chat auf der Website</span>
+        <div style="display:flex;align-items:baseline;gap:0.6rem;">
+          <span class="grosse-zahl">${a.chats}</span>
+          <span class="zahl-zusatz">Gespräche in diesem Monat</span>
+        </div>
+      </div>
+
+      ${berichtKarte}
+
+      <span class="hinweis-text">
+        Stand ${esc(stand)}, die Zahl wächst im Lauf des Monats mit.
+        Anrufe unter ${d.mindestdauer_sek || 10} Sekunden zählen nicht mit, in diesem Monat ${a.kurz} Stück.
+        Sie stehen trotzdem in der Gesprächsliste.
+      </span>`;
+  }
+
+  async function ladeVerbrauch() {
+    const ziel = document.getElementById('verbrauch-inhalt');
+    try {
+      const res = await fetch('/api/verbrauch', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (res.status === 403) {
+        ziel.textContent = 'Der Verbrauch ist dem Chef-Zugang vorbehalten.';
+        return;
+      }
+      if (!res.ok) {
+        ziel.textContent = 'Der Verbrauch konnte momentan nicht geladen werden. Bitte später erneut versuchen.';
+        return;
+      }
+      ziel.innerHTML = verbrauchHtml(await res.json());
+    } catch {
+      ziel.textContent = 'Verbindung zum Server fehlgeschlagen.';
+    }
+  }
+
+  function aufgabeZeile(a) {
+    const zeit = a.zeitpunkt
+      ? new Date(a.zeitpunkt * 1000).toLocaleString('de-DE', {
+          day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+        })
+      : '';
+    const roh = String(a.rueckrufnummer || '').trim();
+    const nummer = roh
+      ? `<a href="tel:${esc(roh.replace(/[^\d+]/g, ''))}">${esc(roh)}</a>`
+      : 'keine Nummer erfasst';
+    const klasse = 'karte' + (a.status !== 'offen' ? ' aufgabe-erledigt' : a.alt ? ' aufgabe-alt' : '');
+    const erledigt = a.status !== 'offen' && a.erledigt_am
+      ? `<br>Erledigt am ${esc(new Date(a.erledigt_am).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}${a.erledigt_von ? ' von ' + esc(a.erledigt_von) : ''}`
+      : '';
+
+    const hinweis = a.gespraech_vorhanden
+      ? `<br><a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a>`
+      : a.gespraech_stand === 'fehler'
+        ? `<br><em>Die Angaben zum Gespräch sind gerade nicht abrufbar. Bitte später erneut öffnen.</em> <a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a>`
+        : '<br><em>Das Gespräch ist nicht mehr verfügbar, die Aufbewahrungsfrist ist abgelaufen.</em>';
+
+    return `
+      <div class="${klasse}">
+        <span class="karte-titel">${esc(a.anliegen || 'Rückruf')}${a.alt && a.status === 'offen' ? ' · seit über 24 Stunden offen' : ''}</span>
+        <span class="hinweis-text">
+          ${esc(a.name || 'Name nicht erfasst')} · ${nummer}<br>
+          ${esc(a.kanal_label || 'Gespräch')} vom ${esc(zeit)}${erledigt}${hinweis}
+        </span>
+        ${a.status === 'offen'
+          ? `<button type="button" class="abhaken-knopf" data-id="${esc(a.call_id)}">Erledigt</button>`
+          : ''}
+      </div>`;
+  }
+
+  function aufgabenHtml(d) {
+    const alle = d.aufgaben || [];
+    const offen = alle.filter((a) => a.status === 'offen');
+    const fertig = alle.filter((a) => a.status !== 'offen');
+
+    if (!alle.length) {
+      return `<div class="karte">
+          <span class="karte-titel">Keine Aufgaben</span>
+          <span class="hinweis-text">Sobald ein Gast um Rückruf bittet oder eine Nummer hinterlässt, erscheint hier eine Aufgabe.</span>
+        </div>`;
+    }
+
+    return `
+      <div class="karte">
+        <span class="karte-titel">Offen</span>
+        <span class="hinweis-text">${offen.length} ${offen.length === 1 ? 'Aufgabe' : 'Aufgaben'}. Nach ${d.alt_ab_stunden || 24} Stunden wird eine Aufgabe auffällig markiert.</span>
+      </div>
+      ${offen.map(aufgabeZeile).join('')}
+      ${fertig.length ? `<div class="karte"><span class="karte-titel">Erledigt</span></div>${fertig.map(aufgabeZeile).join('')}` : ''}`;
+  }
+
+  function setzeAufgabenZahl(anzahl) {
+    const el = document.getElementById('aufgaben-zahl');
+    if (!el) return;
+    el.textContent = String(anzahl);
+    el.hidden = anzahl === 0;
+  }
+
+  async function ladeAufgaben() {
+    const ziel = document.getElementById('aufgaben-inhalt');
+    const nr = ++aufgabenAbrufNr;
+    aufgabenLaeuft++;
+    let fehlerText = null;
+    try {
+      const res = await fetch('/api/aufgaben', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) {
+        fehlerText = 'Aufgaben konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
+      } else {
+        const d = await res.json();
+        if (nr !== aufgabenAbrufNr) return null;
+        ziel.innerHTML = aufgabenHtml(d);
+        setzeAufgabenZahl((d.aufgaben || []).filter((a) => a.status === 'offen').length);
+        aufgabenNachId = new Map((d.aufgaben || []).map((a) => [a.call_id, a]));
+        aufgabenGeladenUm = Date.now();
+        aufgabenBekannt = true;
+        abgehakt.clear();
+        for (const z of kopfZustand.values()) { delete z.bestaetigt; delete z.veraltet; }
+        aktualisiereAufgabeImKopf();
+        listeNeuRechnen();
+        return true;
+      }
+    } catch {
+      fehlerText = 'Verbindung zum Server fehlgeschlagen.';
+    } finally {
+      aufgabenLaeuft--;
+    }
+    if (nr !== aufgabenAbrufNr) return null;
+    ziel.textContent = fehlerText;
+    for (const z of kopfZustand.values()) { if (z.bestaetigt) z.veraltet = true; }
+    aktualisiereAufgabeImKopf();
+    return false;
+  }
+
+  document.getElementById('aufgaben-inhalt').addEventListener('click', async (e) => {
+    const knopf = e.target.closest('.abhaken-knopf');
+    if (!knopf) return;
+
+    knopf.disabled = true;
+    const alterText = knopf.textContent;
+    knopf.textContent = 'wird eingetragen …';
+
+    try {
+      const res = await fetch('/api/aufgaben/abhaken', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ call_id: knopf.dataset.id }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      abgehakt.add(knopf.dataset.id);
+      listeNeuRechnen();
+      await ladeAufgaben();
+    } catch {
+      knopf.disabled = false;
+      knopf.textContent = alterText;
+      const hinweis = document.createElement('div');
+      hinweis.className = 'abhaken-fehler';
+      hinweis.textContent = 'Das Abhaken hat nicht geklappt. Bitte später erneut versuchen.';
+      knopf.insertAdjacentElement('afterend', hinweis);
+    }
+  });
+
+  async function aufgabeImKopfAbhaken(id) {
+    if ((kopfZustand.get(id) || {}).laeuft) return;
+    kopfZustand.set(id, { laeuft: true });
+    aktualisiereAufgabeImKopf();
+    let res = null;
+    try {
+      res = await fetch('/api/aufgaben/abhaken', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ call_id: id }),
+      });
+    } catch {  }
+
+    if (res && res.ok) {
+      kopfZustand.set(id, { bestaetigt: true });
+      aktualisiereAufgabeImKopf();
+      abgehakt.add(id);
+      listeNeuRechnen();
+      await ladeAufgaben();
+    } else if (res && res.status === 404) {
+
+      kopfZustand.delete(id);
+      aufgabenNachId.delete(id);
+      aktualisiereAufgabeImKopf();
+      listeNeuRechnen();
+      await ladeAufgaben();
+    } else {
+      kopfZustand.set(id, { fehler: true });
+      aktualisiereAufgabeImKopf();
+    }
+  }
+
+  const ANTRAG_STATUS_TEXT = {
+    offen: 'Offen',
+    in_arbeit: 'In Arbeit',
+    erledigt: 'Erledigt',
+    abgelehnt: 'Abgelehnt',
+  };
+  let antragVorgaben = null;
+
+  async function holeAntraege() {
+    const res = await fetch('/api/antraege', { credentials: 'include', headers: { Accept: 'application/json' } });
+    if (!res.ok) {
+      const e = new Error('HTTP ' + res.status);
+      e.status = res.status;
+      throw e;
+    }
+    const d = await res.json();
+    antragVorgaben = { themen: d.themen || {}, text_max: d.text_max || 1000 };
+    return d;
+  }
+
+  function antragFormHtml(id) {
+    const max = antragVorgaben.text_max;
+    const themen = Object.entries(antragVorgaben.themen)
+      .map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
+    return `
+      <form class="karte antrag-form" data-id="${esc(id)}" novalidate>
+        <span class="karte-titel">Antrag an die Agentur</span>
+        <div class="antrag-warnung">Bitte keine Gästedaten eintragen: keine Namen, keine Telefonnummern, keine E-Mail-Adressen. Die Texte werden nach 90 Tagen gelöscht.</div>
+        <div>
+          <div class="angabe-titel" style="margin-bottom:0.3rem;">Art</div>
+          <div class="art-wahl">
+            <button type="button" data-art="fehler">Fehler</button>
+            <button type="button" data-art="wunsch">Wunsch</button>
+          </div>
+        </div>
+        <label>Thema
+          <select name="thema"><option value="">Bitte wählen</option>${themen}</select>
+        </label>
+        <label>Was ist passiert? <span class="hinweis-text">Pflicht bei "Sonstiges"</span>
+          <textarea name="was_passiert" maxlength="${max}"></textarea>
+        </label>
+        <label>So sollte die Antwort lauten <span class="hinweis-text">freiwillig</span>
+          <textarea name="soll_antwort" maxlength="${max}"></textarea>
+        </label>
+        <div class="antrag-knoepfe">
+          <button type="submit" class="abhaken-knopf">Antrag senden</button>
+          <button type="button" class="knopf-leise" data-abbrechen="1">Abbrechen</button>
+        </div>
+        <div class="abhaken-fehler" data-meldung="1" hidden></div>
+      </form>`;
+  }
+
+  async function oeffneAntragForm(id) {
+    const platz = document.getElementById('antrag-platz');
+    if (!platz) return;
+    if (platz.querySelector('form')) return;
+    try {
+      if (!antragVorgaben) await holeAntraege();
+    } catch {
+      platz.innerHTML = '<div class="error-banner">Das Formular konnte momentan nicht geladen werden. Bitte später erneut versuchen.</div>';
+      return;
+    }
+    platz.innerHTML = antragFormHtml(id);
+
+    platz.scrollIntoView({ block: "start" });
+  }
+
+  document.getElementById('transcript-area').addEventListener('click', (e) => {
+    const ak = e.target.closest('.aufgabe-kopf-knopf');
+    if (ak) { if (ak.dataset.id) aufgabeImKopfAbhaken(ak.dataset.id); return; }
+
+    const knopf = e.target.closest('.verbessern-knopf');
+    if (knopf) { oeffneAntragForm(knopf.dataset.id); return; }
+
+    const form = e.target.closest('.antrag-form');
+    if (!form) return;
+    const art = e.target.closest('[data-art]');
+    if (art) {
+      form.dataset.art = art.dataset.art;
+      form.querySelectorAll('[data-art]').forEach((b) => b.classList.toggle('aktiv', b === art));
+      return;
+    }
+    if (e.target.closest('[data-abbrechen]')) {
+      document.getElementById('antrag-platz').innerHTML = '';
+    }
+  });
+
+  document.getElementById('transcript-area').addEventListener('submit', async (e) => {
+    const form = e.target.closest('.antrag-form');
+    if (!form) return;
+    e.preventDefault();
+
+    const meldung = form.querySelector('[data-meldung]');
+    const zeige = (text) => { meldung.textContent = text; meldung.hidden = false; };
+    meldung.hidden = true;
+
+    const werte = {
+      call_id: form.dataset.id,
+      art: form.dataset.art || '',
+      thema: form.elements.thema.value,
+      was_passiert: form.elements.was_passiert.value.trim(),
+      soll_antwort: form.elements.soll_antwort.value.trim(),
+    };
+
+    if (!werte.art) return zeige('Bitte Fehler oder Wunsch wählen.');
+    if (!werte.thema) return zeige('Bitte ein Thema wählen.');
+    if (werte.thema === 'sonstiges' && !werte.was_passiert) return zeige('Bei "Sonstiges" bitte kurz beschreiben, was passiert ist.');
+
+    const senden = form.querySelector('button[type="submit"]');
+    senden.disabled = true;
+    senden.textContent = 'wird gesendet …';
+
+    try {
+      const res = await fetch('/api/antraege', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(werte),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        senden.disabled = false;
+        senden.textContent = 'Antrag senden';
+        return zeige(res.status === 400 && d.error
+          ? d.error + '.'
+          : 'Der Antrag konnte nicht gesendet werden. Bitte später erneut versuchen.');
+      }
+      document.getElementById('antrag-platz').innerHTML =
+        `<div class="antrag-form"><div class="antrag-erfolg">Antrag Nr. ${esc(d.nummer)} ist bei der Agentur. Den Stand siehst du im Reiter "Anträge".</div></div>`;
+    } catch {
+      senden.disabled = false;
+      senden.textContent = 'Antrag senden';
+      zeige('Verbindung zum Server fehlgeschlagen.');
+    }
+  });
+
+  function zeilen(t) { return esc(t).replace(/\n/g, "<br>"); }
+
+  function antragZeile(a) {
+    const datum = (w) => w ? new Date(w).toLocaleString('de-DE', {
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    }) : '';
+    const status = ANTRAG_STATUS_TEXT[a.status] ? a.status : 'offen';
+    const rueck = a.rueckmeldung
+      ? `<br><strong>${status === 'abgelehnt' ? 'Begründung' : status === 'erledigt' ? 'Geändert' : 'Rückmeldung'}:</strong> ${zeilen(a.rueckmeldung)}`
+      : '';
+    const texte = a.freitext_geloescht
+      ? '<br><em>Die Freitexte wurden nach 90 Tagen gelöscht.</em>'
+      : `${a.was_passiert ? `<br><strong>Was ist passiert:</strong> ${zeilen(a.was_passiert)}` : ''}${a.soll_antwort ? `<br><strong>So sollte die Antwort lauten:</strong> ${zeilen(a.soll_antwort)}` : ''}`;
+
+    return `
+      <div class="karte${status === 'erledigt' || status === 'abgelehnt' ? ' aufgabe-erledigt' : ''}">
+        <span class="karte-titel">Antrag Nr. ${esc(a.nummer)} · ${a.art === 'wunsch' ? 'Wunsch' : 'Fehler'}<span class="status-marke status-${status}">${esc(ANTRAG_STATUS_TEXT[status])}</span></span>
+        <span class="hinweis-text">${esc(a.thema_label || a.thema)} · gestellt am ${esc(datum(a.erstellt))}${status !== 'offen' ? ' · Stand vom ' + esc(datum(a.status_am)) : ''}${texte}${rueck}
+          <br><a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a></span>
+      </div>`;
+  }
+
+  async function ladeAntraege() {
+    const ziel = document.getElementById('antraege-inhalt');
+    try {
+      const d = await holeAntraege();
+      const alle = d.antraege || [];
+      ziel.innerHTML = alle.length
+        ? `<div class="karte"><span class="karte-titel">Anträge an die Agentur</span>
+             <span class="hinweis-text">Einen Antrag stellst du im Gespräch über den Knopf "Agent-Antwort verbessern". Die Agentur setzt ihn um und trägt hier den Stand ein.</span></div>
+           ${alle.map(antragZeile).join('')}`
+        : `<div class="karte"><span class="karte-titel">Noch keine Anträge</span>
+             <span class="hinweis-text">Hat der Assistent etwas falsch gemacht oder soll er etwas anders machen, öffne das Gespräch und klicke auf "Agent-Antwort verbessern".</span></div>`;
+    } catch (err) {
+      ziel.textContent = err && err.status === 403
+        ? 'Anträge sind dem Chef-Zugang vorbehalten.'
+        : 'Anträge konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
+    }
+  }
+
+  let eigenerKunde = null;
+
+  function agenturKundeZeile(k) {
+    const zahlen = k.fehler
+      ? `<em>${esc(k.fehler)}</em>`
+      : `${esc(k.minuten)} Minuten · ${esc(k.anrufe)} Anrufe · ${esc(k.chats)} Chats im laufenden Monat`
+        + `<br>Nicht gelöst: ${esc(k.nicht_geloest)}${k.nicht_geloest_anteil !== null ? ' (' + esc(k.nicht_geloest_anteil) + ' Prozent)' : ''}`
+        + `<br>Fair-Use-Grenze: ${k.fair_use_minuten ? esc(k.fair_use_minuten) + ' Minuten, ' + esc(k.fair_use_anteil) + ' Prozent verbraucht' : 'keine festgelegt'}`
+        + `${k.vollstaendig === false ? '<br><em>Zahlen unvollständig, zu viele Gespräche für einen Abruf.</em>' : ''}`;
+    const hinweise = (k.hinweise || []).map((h) => `<br><strong>${esc(h)}</strong>`).join('');
+    return `
+      <div class="karte${(k.hinweise || []).length ? ' aufgabe-alt' : ''}">
+        <span class="karte-titel">${esc(k.name)} · ${esc(k.antraege_offen)} offene ${k.antraege_offen === 1 ? 'Antrag' : 'Anträge'}</span>
+        <span class="hinweis-text">${zahlen}${hinweise}</span>
+      </div>`;
+  }
+
+  function agenturAntragZeile(a) {
+    const tage = Math.floor((Date.now() - Date.parse(a.erstellt)) / 86400000);
+    const wahl = Object.entries(ANTRAG_STATUS_TEXT)
+      .map(([w, t]) => `<option value="${esc(w)}"${w === a.status ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    const link = a.kunde_id === eigenerKunde
+      ? `<br><a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a>` : '';
+    return `
+      <div class="karte">
+        <span class="karte-titel">${esc(a.kunde)} · Antrag Nr. ${esc(a.nummer)} · ${a.art === 'wunsch' ? 'Wunsch' : 'Fehler'}<span class="status-marke status-${esc(a.status)}">${esc(ANTRAG_STATUS_TEXT[a.status] || a.status)}</span></span>
+        <span class="hinweis-text">${esc(a.thema_label || a.thema)} · seit ${esc(tage)} ${tage === 1 ? 'Tag' : 'Tagen'}
+          ${a.was_passiert ? `<br><strong>Was ist passiert:</strong> ${zeilen(a.was_passiert)}` : ''}${a.soll_antwort ? `<br><strong>So sollte die Antwort lauten:</strong> ${zeilen(a.soll_antwort)}` : ''}${link}</span>
+        <form class="antrag-form agentur-status" data-kunde="${esc(a.kunde_id)}" data-nummer="${esc(a.nummer)}">
+          <select class="auswahl" name="status" aria-label="Status">${wahl}</select>
+          <textarea name="rueckmeldung" rows="2" maxlength="2000" placeholder="Rückmeldung an den Kunden">${esc(a.rueckmeldung || '')}</textarea>
+          <button type="submit">Speichern</button>
+          <span class="hinweis-text agentur-meldung"></span>
+        </form>
+      </div>`;
+  }
+
+  async function ladeAgentur() {
+    const ziel = document.getElementById('agentur-inhalt');
+    ziel.textContent = 'Übersicht wird geladen …';
+    try {
+      const res = await fetch('/api/agentur/uebersicht', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) {
+        ziel.textContent = res.status === 403
+          ? 'Diese Übersicht ist der Agentur vorbehalten.'
+          : 'Die Übersicht konnte momentan nicht geladen werden. Bitte später erneut versuchen.';
+        return;
+      }
+      const d = await res.json();
+      const antraege = d.antraege || [];
+      ziel.innerHTML = `
+        <div class="karte"><span class="karte-titel">Kunden</span>
+          <span class="hinweis-text">Rot markiert: über 80 Prozent der Fair-Use-Grenze oder seit mehr als ${esc(d.pause_stunden)} Stunden kein Anruf.</span></div>
+        ${(d.kunden || []).map(agenturKundeZeile).join('')}
+        <div class="karte"><span class="karte-titel">Offene Anträge, älteste zuerst</span>
+          <span class="hinweis-text">${antraege.length ? antraege.length + (antraege.length === 1 ? ' Antrag' : ' Anträge') : 'Keine offenen Anträge.'}</span></div>
+        ${antraege.map(agenturAntragZeile).join('')}`;
+    } catch {
+      ziel.textContent = 'Verbindung zum Server fehlgeschlagen.';
+    }
+  }
+
+  document.getElementById('agentur-inhalt').addEventListener('submit', async (e) => {
+    const form = e.target.closest('form.agentur-status');
+    if (!form) return;
+    e.preventDefault();
+    const knopf = form.querySelector('button');
+    const meldung = form.querySelector('.agentur-meldung');
+    knopf.disabled = true;
+    meldung.textContent = '';
+    try {
+      const res = await fetch('/api/agentur/antraege/status', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          kunde_id: form.dataset.kunde,
+          nummer: Number(form.dataset.nummer),
+          status: form.elements.status.value,
+          rueckmeldung: form.elements.rueckmeldung.value,
+        }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        knopf.disabled = false;
+        meldung.textContent = d.error ? d.error + '.' : 'Speichern fehlgeschlagen.';
+        return;
+      }
+      await ladeAgentur();
+    } catch {
+      knopf.disabled = false;
+      meldung.textContent = 'Verbindung zum Server fehlgeschlagen.';
+    }
+  });
+
+  const EMPF_STATUS = { aktiv: 'Aktiv', wartet: 'Wartet auf Bestätigung', abgelaufen: 'Link abgelaufen' };
+  let empfMeldung = null;
+
+  function empfZeile(liste, x) {
+    let zusatz = '';
+    const bis = x.bis ? new Date(x.bis).toLocaleString('de-DE', {
+      day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+    }) : '';
+    if (x.status === 'wartet' && bis) zusatz = ` bis ${esc(bis)}`;
+    if (x.status === 'wartet' && x.mail_ok === false) zusatz += ' · Bestätigungs-Mail konnte nicht verschickt werden, bitte entfernen und neu eintragen';
+    if (x.status === 'abgelaufen') zusatz = ' · bitte entfernen und neu eintragen';
+    return `
+      <div class="empf-zeile">
+        <span>${esc(x.adresse)}<span class="status-marke status-${esc(x.status)}">${esc(EMPF_STATUS[x.status] || x.status)}</span><span class="hinweis-text">${zusatz}</span></span>
+        <button type="button" class="knopf-leise" data-liste="${esc(liste)}" data-entfernen="${esc(x.adresse)}">Entfernen</button>
+      </div>`;
+  }
+
+  function empfKarte(liste, d) {
+    const eintraege = (d.listen && d.listen[liste]) || [];
+    const regel = liste === 'aufgaben'
+      ? 'Mindestens eine bestätigte Adresse muss bleiben. Zum Wechseln erst die neue Adresse bestätigen lassen, dann die alte entfernen.'
+      : 'Die Agentur bekommt Warnung und Monatsbericht immer zusätzlich.';
+    const meldung = empfMeldung && empfMeldung.liste === liste
+      ? `<span class="empf-meldung${empfMeldung.fehler ? ' fehler' : ''}">${esc(empfMeldung.text)}</span>` : '';
+    return `
+      <div class="karte">
+        <span class="karte-titel">${esc(d.namen[liste])}</span>
+        <span class="hinweis-text">${esc(regel)}</span>
+        ${eintraege.length ? eintraege.map((x) => empfZeile(liste, x)).join('') : '<span class="hinweis-text">Noch keine Adresse eingetragen.</span>'}
+        <form class="empf-neu" data-liste="${esc(liste)}">
+          <input type="email" name="adresse" required maxlength="254" placeholder="neue Mailadresse" aria-label="Neue Mailadresse" autocomplete="off">
+          <button type="submit" class="abhaken-knopf">Hinzufügen</button>
+        </form>
+        ${meldung}
+      </div>`;
+  }
+
+  async function ladeEinstellungen() {
+    const ziel = document.getElementById('einstellungen-inhalt');
+    try {
+      const res = await fetch('/api/einstellungen', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) {
+        ziel.textContent = res.status === 403
+          ? 'Die Einstellungen sind dem Chef-Zugang vorbehalten.'
+          : 'Die Einstellungen konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
+        return;
+      }
+      zeigeEinstellungen(await res.json());
+    } catch {
+      ziel.textContent = 'Verbindung zum Server fehlgeschlagen.';
+    }
+  }
+
+  function zeigeEinstellungen(d) {
+    const ziel = document.getElementById('einstellungen-inhalt');
+    if (d.zustand === 'kaputt') {
+      ziel.innerHTML = `<div class="karte"><span class="karte-titel">Einstellungen gesperrt</span>
+        <span class="hinweis-text">Die gespeicherten Mail-Empfänger sind beschädigt. Aufgaben-Mails sind deshalb angehalten. Bitte die Agentur verständigen.</span></div>`;
+      return;
+    }
+    ziel.innerHTML = `
+      <div class="karte"><span class="karte-titel">Mail-Empfänger</span>
+        <span class="hinweis-text">Eine neue Adresse bekommt zuerst eine Bestätigungs-Mail. Erst nach dem Klick dort gehen Mails an sie. Der Link gilt ${esc(d.gueltig_stunden)} Stunden. Entfernen wirkt sofort. Höchstens ${esc(d.max_adressen)} Adressen je Liste.</span></div>
+      ${empfKarte('aufgaben', d)}
+      ${empfKarte('berichte', d)}`;
+  }
+
+  async function aendereEmpfaenger(liste, aktion, adresse) {
+    try {
+      const res = await fetch('/api/einstellungen', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ liste, aktion, adresse }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        empfMeldung = { liste, fehler: true, text: d.error ? d.error + '.' : 'Speichern fehlgeschlagen.' };
+        await ladeEinstellungen();
+        return;
+      }
+      empfMeldung = aktion === 'entfernen'
+        ? { liste, text: 'Entfernt. Die Adresse bekommt ab sofort keine Mails mehr.' }
+        : d.mail_ok === false
+          ? { liste, fehler: true, text: 'Eingetragen, aber die Bestätigungs-Mail konnte nicht verschickt werden.' }
+          : { liste, text: 'Bestätigungs-Mail ist unterwegs. Erst nach dem Klick dort ist die Adresse aktiv.' };
+      zeigeEinstellungen(d);
+    } catch {
+      empfMeldung = { liste, fehler: true, text: 'Verbindung zum Server fehlgeschlagen.' };
+      await ladeEinstellungen();
+    }
+  }
+
+  document.getElementById('einstellungen-inhalt').addEventListener('submit', (e) => {
+    const form = e.target.closest('form.empf-neu');
+    if (!form) return;
+    e.preventDefault();
+    form.querySelector('button').disabled = true;
+    aendereEmpfaenger(form.dataset.liste, 'hinzufuegen', form.elements.adresse.value.trim());
+  });
+
+  document.getElementById('einstellungen-inhalt').addEventListener('click', (e) => {
+    const knopf = e.target.closest('button[data-entfernen]');
+    if (!knopf) return;
+    knopf.disabled = true;
+    aendereEmpfaenger(knopf.dataset.liste, 'entfernen', knopf.dataset.entfernen);
+  });
+
+  let ferienMeldung = null;
+
+  function datumDe(s) { return s ? s.split('-').reverse().join('.') : ''; }
+
+  function ferienStatus(d) {
+    if (d.zustand === 'kaputt') return ['unbekannt', 'Gespeicherte Ferien beschädigt'];
+    if (d.phase === 'aktiv') return ['aktiv', 'Hinweis aktiv bis ' + datumDe(d.ferien.bis)];
+    if (d.phase === 'geplant') return ['geplant', 'Geplant ab ' + datumDe(d.ferien.von)];
+    return ['abgelehnt', 'Keine Betriebsferien'];
+  }
+
+  function ferienUebertragung(d) {
+    if (d.uebertragung === 'nicht_eingerichtet') return ['unbekannt', 'Übertragung nicht eingerichtet, bitte die Agentur verständigen'];
+    if (d.uebertragung === 'bestaetigt') return ['bestaetigt', 'Stand bei den Assistenten bestätigt'];
+    if (d.uebertragung === 'fehler') return ['uebertragen', 'Änderung wird übertragen (letzter Versuch fehlgeschlagen, das Portal versucht es alle 15 Minuten erneut)'];
+    if (d.uebertragung === 'unbekannt') return ['unbekannt', 'Stand bei den Assistenten unbekannt'];
+    return ['uebertragen', 'Änderung wird übertragen'];
+  }
+
+  function ferienHtml(d) {
+    const meldung = ferienMeldung
+      ? `<span class="empf-meldung${ferienMeldung.fehler ? ' fehler' : ''}">${esc(ferienMeldung.text)}</span>` : '';
+    if (d.zustand === 'kaputt') {
+      return `<div class="karte"><span class="karte-titel">Betriebsferien</span>
+        <span class="hinweis-text">Die gespeicherten Betriebsferien sind beschädigt. Die Assistenten behalten den zuletzt übertragenen Stand. Bitte die Agentur verständigen.</span>${meldung}</div>`;
+    }
+    const [sKlasse, sText] = ferienStatus(d);
+    const [uKlasse, uText] = ferienUebertragung(d);
+    const f = d.ferien || {};
+    const vorbei = d.phase === 'vorbei' || d.phase === 'keine';
+
+    const vonMin = d.phase === 'aktiv' && f.von && f.von < d.heute ? f.von : d.heute;
+    return `
+      <div class="karte">
+        <span class="karte-titel">Betriebsferien</span>
+        <span class="hinweis-text">Vom ersten bis zum letzten Ferientag sagen Telefon- und Chat-Assistent den Gästen, dass das Hotel geschlossen ist und ab wann es wieder erreichbar ist. Danach verschwindet der Hinweis von selbst. <b>Bitte die Ferientage zusätzlich in eviivo sperren</b>, nur dann sind Buchungen in der Ferienzeit sicher ausgeschlossen.</span>
+        <span><span class="status-marke status-${esc(sKlasse)}">${esc(sText)}</span><span class="status-marke status-${esc(uKlasse)}">${esc(uText)}</span></span>
+        ${d.satz && !vorbei ? `<span class="hinweis-text">Diesen Satz bekommen die Assistenten${d.phase === 'geplant' ? ' ab dem ersten Ferientag' : ''}:</span><span class="ferien-satz">${esc(d.satz)}</span>` : ''}
+        <form class="ferien-form" id="ferien-form">
+          <label>Erster Ferientag<input type="date" name="von" required min="${esc(vonMin)}" value="${vorbei ? '' : esc(f.von || '')}"></label>
+          <label>Letzter Ferientag<input type="date" name="bis" required min="${esc(d.heute)}" value="${vorbei ? '' : esc(f.bis || '')}"></label>
+          <button type="submit" class="abhaken-knopf">Speichern</button>
+          ${!vorbei ? '<button type="button" class="knopf-leise" id="ferien-entfernen">Betriebsferien entfernen</button>' : ''}
+        </form>
+        ${meldung}
+      </div>`;
+  }
+
+  async function ladeFerien() {
+    const ziel = document.getElementById('ferien-inhalt');
+    try {
+      const res = await fetch('/api/betriebsferien', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) { ziel.hidden = true; return; }
+      ziel.innerHTML = ferienHtml(await res.json());
+      ziel.hidden = false;
+    } catch {
+      ziel.hidden = true;
+    }
+  }
+
+  async function aendereFerien(rumpf) {
+    const ziel = document.getElementById('ferien-inhalt');
+    try {
+      const res = await fetch('/api/betriebsferien', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(rumpf),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        ferienMeldung = { fehler: true, text: d.error ? d.error + '.' : 'Speichern fehlgeschlagen.' };
+        await ladeFerien();
+        return;
+      }
+      ferienMeldung = rumpf.aktion === 'entfernen'
+        ? { text: 'Betriebsferien entfernt.' }
+        : { text: 'Gespeichert.' };
+      ziel.innerHTML = ferienHtml(d);
+    } catch {
+      ferienMeldung = { fehler: true, text: 'Verbindung zum Server fehlgeschlagen.' };
+      await ladeFerien();
+    }
+  }
+
+  document.getElementById('ferien-inhalt').addEventListener('submit', (e) => {
+    const form = e.target.closest('#ferien-form');
+    if (!form) return;
+    e.preventDefault();
+    form.querySelector('button[type="submit"]').disabled = true;
+    aendereFerien({ aktion: 'speichern', von: form.elements.von.value, bis: form.elements.bis.value });
+  });
+
+  document.getElementById('ferien-inhalt').addEventListener('click', (e) => {
+    const knopf = e.target.closest('#ferien-entfernen');
+    if (!knopf) return;
+    knopf.disabled = true;
+    aendereFerien({ aktion: 'entfernen' });
+  });
+
+  const startMitGespraech = /^#gespraech=/.test(location.hash || '');
+
+  function kachel(titel, inhalt) {
+    return `<div class="karte"><span class="karte-titel">${esc(titel)}</span>${inhalt}</div>`;
+  }
+  function zahlHtml(wert) { return `<span class="kachel-zahl">${esc(wert)}</span>`; }
+  function leiseHtml(text) { return `<span class="kachel-zahl leise">${esc(text)}</span>`; }
+  function infoHtml(text) { return `<span class="hinweis-text">${text}</span>`; }
+
+  function uebersichtHtml(d) {
+    const a = d.anbieter || {};
+    const tagBis = d.vormonat_bis ? new Date(d.vormonat_bis).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
+    const stand = d.stand ? new Date(d.stand).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
+    const sperre = a.fehler ? a.fehler + '.' : (a.unvollstaendig ? 'Zahlen unvollständig, zu viele Gespräche für einen Abruf. Bitte die Agentur verständigen.' : null);
+    const anbieterKachel = (titel, f) => kachel(titel, sperre ? leiseHtml(sperre) : f());
+
+    const k1 = anbieterKachel('Gespräche diesen Monat', () => zahlHtml(a.gespraeche.aktuell)
+      + infoHtml(`${esc(a.gespraeche.anrufe)} Anrufe, ${esc(a.gespraeche.chats)} Chats<br>Gleicher Zeitraum im Vormonat (bis ${esc(tagBis)}): ${esc(a.gespraeche.vormonat)}`));
+
+    const g = (x) => x.anteil === null ? 'noch keine bewerteten Gespräche' : x.anteil + ' Prozent';
+    const k2 = anbieterKachel('Gelöst diesen Monat', () => (a.geloest.aktuell.anteil === null ? leiseHtml(g(a.geloest.aktuell)) : zahlHtml(g(a.geloest.aktuell)))
+      + infoHtml(`${esc(a.geloest.aktuell.geloest)} von ${esc(a.geloest.aktuell.bewertet)} bewerteten Gesprächen`
+        + `${a.geloest.aktuell.ohne_bewertung ? ', ' + esc(a.geloest.aktuell.ohne_bewertung) + ' ohne Bewertung' : ''}`
+        + `<br>Gleicher Zeitraum im Vormonat (bis ${esc(tagBis)}): ${esc(g(a.geloest.vormonat))}`));
+
+    const k3 = anbieterKachel('Außerhalb der Rezeptionszeiten', () => {
+      const x = a.ausserhalb;
+      if (x.zustand === 'fehlt') return leiseHtml('Keine Rezeptionszeiten hinterlegt');
+      if (x.zustand === 'ungueltig') return leiseHtml('Rezeptionszeiten ungültig, bitte die Agentur verständigen');
+      if (!x.anrufe) return leiseHtml('Noch keine Anrufe in diesem Monat');
+      return zahlHtml(x.ausserhalb) + infoHtml(`von ${esc(x.anrufe)} Anrufen diesen Monat (${esc(x.anteil)} Prozent) kamen, als die Rezeption geschlossen war`);
+    });
+
+    const k4 = anbieterKachel('Häufigste Anliegen, letzte ' + (d.anliegen_tage || 30) + ' Tage', () => {
+      const liste = a.anliegen || [];
+      if (!liste.length) return leiseHtml('Noch keine Gespräche');
+      const max = Math.max(...liste.map((x) => x.anzahl));
+      return liste.map((x) => `<div class="anliegen-zeile"><span>${esc(x.name)}</span>`
+        + `<div class="kachel-balken"><span style="width:${Math.round((x.anzahl / max) * 100)}%"></span></div><b>${esc(x.anzahl)}</b></div>`).join('');
+    });
+
+    const o = d.offen || {};
+    const k5 = kachel('Offen', o.fehler ? leiseHtml(o.fehler + '. Bitte die Agentur verständigen.')
+      : `<button type="button" class="kachel-link" data-gehe="aufgaben">Offene Aufgaben: ${esc(o.aufgaben)}</button>`
+        + `<button type="button" class="kachel-link" data-gehe="antraege">Offene Anträge: ${esc(o.antraege)}</button>`);
+
+    const k6 = anbieterKachel('Telefonminuten diesen Monat', () => {
+      const m = a.minuten;
+      if (!m.fair_use_minuten) return zahlHtml(m.minuten) + infoHtml('Fair-Use-Grenze nicht aktiv');
+      return zahlHtml(m.minuten) + `<div class="kachel-balken"><span style="width:${Math.min(100, m.anteil)}%"></span></div>`
+        + infoHtml(`${esc(m.anteil)} Prozent von ${esc(m.fair_use_minuten)} Minuten Fair-Use-Grenze`);
+    });
+
+    return `<div class="karte"><span class="karte-titel">Übersicht</span>
+        ${infoHtml(`Stand ${esc(stand)} Uhr. Anrufe unter 10 Sekunden zählen nicht mit. Verglichen wird mit dem Vormonat bis zum selben Tag.`)}</div>
+      <div class="kacheln">${k1}${k2}${k3}${k4}${k5}${k6}</div>`;
+  }
+
+  async function ladeUebersicht() {
+    const ziel = document.getElementById('uebersicht-inhalt');
+    try {
+      const res = await fetch('/api/uebersicht', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) {
+        ziel.textContent = res.status === 403
+          ? 'Die Übersicht ist dem Chef-Zugang vorbehalten.'
+          : 'Die Übersicht konnte momentan nicht geladen werden. Bitte später erneut versuchen.';
+        return;
+      }
+      ziel.innerHTML = uebersichtHtml(await res.json());
+    } catch {
+      ziel.textContent = 'Verbindung zum Server fehlgeschlagen.';
+    }
+  }
+
+  document.getElementById('uebersicht-inhalt').addEventListener('click', (e) => {
+    const knopf = e.target.closest('button[data-gehe]');
+    if (knopf) zeigeSeite(knopf.dataset.gehe);
+  });
+
+  function zeigeSeite(name) {
+    document.getElementById('seite-uebersicht').hidden = name !== 'uebersicht';
+    document.getElementById('seite-gespraeche').hidden = name !== 'gespraeche';
+    document.getElementById('seite-aufgaben').hidden = name !== 'aufgaben';
+    document.getElementById('seite-verbrauch').hidden = name !== 'verbrauch';
+    document.getElementById('seite-antraege').hidden = name !== 'antraege';
+    document.getElementById('seite-einstellungen').hidden = name !== 'einstellungen';
+    document.getElementById('seite-agentur').hidden = name !== 'agentur';
+    document.querySelectorAll('#reiter button').forEach((b) => {
+      b.classList.toggle('aktiv', b.dataset.seite === name);
+    });
+    if (name === 'gespraeche') pruefeNachladen();
+    if (name === 'uebersicht') ladeUebersicht();
+    if (name === 'aufgaben') ladeAufgaben();
+    if (name === 'verbrauch') ladeVerbrauch();
+    if (name === 'antraege') ladeAntraege();
+    if (name === 'einstellungen') { ladeEinstellungen(); ladeFerien(); }
+    if (name === 'agentur') ladeAgentur();
+  }
+
+  document.querySelectorAll('#reiter button').forEach((b) => {
+    b.addEventListener('click', () => zeigeSeite(b.dataset.seite));
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      listeNeuRechnen();
+    });
+  });
+
+  document.getElementById('kurz-schalter').addEventListener('change', (e) => {
+    kurzZeigen = e.target.checked;
+    listeNeuRechnen();
+  });
+
+  document.getElementById('call-list').addEventListener('scroll', pruefeNachladen);
+
+  function neuLaden() {
+    if (abruf) abruf.abort();
+    abruf = null;
+    laedt = false;
+    calls = [];
+    gesehen.clear();
+    cursor = null;
+    hatMehr = true;
+    activeId = null;
+    document.getElementById('transcript-area').innerHTML =
+      '<div class="transcript-placeholder"><span style="font-size:0.9rem;">Gespräch aus der Liste auswählen</span></div>';
+    renderListe();
+    ladeSeite();
+  }
+
+  document.getElementById('suche').addEventListener('input', (e) => {
+    const wert = e.target.value.trim();
+    clearTimeout(suchTimer);
+
+    suchTimer = setTimeout(() => {
+      if (wert === suche) return;
+      if (wert && wert.length < 2) return;
+      suche = wert;
+      neuLaden();
+    }, 450);
+  });
+
+  document.getElementById('wahl-anliegen').addEventListener('change', (e) => {
+    anliegen = e.target.value;
+    e.target.classList.toggle('aktiv', Boolean(anliegen));
+    neuLaden();
+  });
+
+  document.getElementById('wahl-loesung').addEventListener('change', (e) => {
+    loesung = e.target.value;
+    e.target.classList.toggle('aktiv', Boolean(loesung));
+    neuLaden();
+  });
+
+  async function ich() {
+    try {
+      const res = await fetch('/api/me', { credentials: 'include', headers: { Accept: 'application/json' } });
+      if (!res.ok) return;
+      const d = await res.json();
+      const rolleEl = document.getElementById('rolle-anzeige');
+      if (rolleEl && d.rolle) {
+        rolleEl.textContent = d.rolle === 'chef' ? ' · Chef' : ' · Empfang';
+      }
+
+      const reiterV = document.getElementById('reiter-verbrauch');
+      if (reiterV) reiterV.hidden = d.rolle !== 'chef';
+
+      rolle = d.rolle || null;
+      const reiterA = document.getElementById('reiter-antraege');
+      if (reiterA) reiterA.hidden = d.rolle !== 'chef';
+
+      const reiterU = document.getElementById('reiter-uebersicht');
+      if (reiterU) reiterU.hidden = d.rolle !== 'chef';
+      if (d.rolle === 'chef' && !startMitGespraech) zeigeSeite('uebersicht');
+
+      const reiterE = document.getElementById('reiter-einstellungen');
+      if (reiterE) reiterE.hidden = d.rolle !== 'chef';
+
+      eigenerKunde = d.kunde_id || null;
+      const reiterG = document.getElementById('reiter-agentur');
+      if (reiterG) reiterG.hidden = !d.agentur;
+      const wahl = document.getElementById('wahl-anliegen');
+      (d.anliegen || []).forEach((a) => {
+        const o = document.createElement('option');
+        o.value = a;
+        o.textContent = a;
+        wahl.appendChild(o);
+      });
+    } catch {  }
+  }
+
+  async function oeffneAusAdresse() {
+    const treffer = /^#gespraech=([A-Za-z0-9_-]{1,64})$/.exec(location.hash || '');
+    if (!treffer) return;
+    const id = treffer[1];
+
+    history.replaceState(null, '', location.pathname + location.search);
+
+    if (calls.some((c) => c.call_id === id)) {
+      zeigeSeite('gespraeche');
+      zeigeGespraech(id);
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API}/${encodeURIComponent(id)}`, {
+        credentials: 'include', headers: { Accept: 'application/json' },
+      });
+      zeigeSeite('gespraeche');
+      if (res.status === 404) {
+        zeigeFehler('Das Gespräch wurde nicht gefunden. Es ist entweder älter als die Aufbewahrungsfrist oder gehört zu einem anderen Betrieb.');
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      const f = d.felder || {};
+      zeigeGespraech(id, undefined, { ...d, category: f.anruf_anliegen || null, guest_name: f.guest_name || null });
+    } catch {
+      zeigeSeite('gespraeche');
+      zeigeFehler('Das Gespräch konnte momentan nicht geladen werden. Das ist kein Datenverlust. Bitte später erneut versuchen.');
+    }
+  }
+
+  ichFertig = ich();
+  renderListe();
+  ladeSeite().then(oeffneAusAdresse);
+
+  window.addEventListener('hashchange', oeffneAusAdresse);
+
+  ladeAufgaben();
+</script>
+<script src="demo-hilfe.js"></script>
+</body>
+</html>
