@@ -697,11 +697,11 @@ html.js .is-in { opacity: 1 !important; transform: none !important; }
    Kante #F6BC8C hebt den Knopf sichtbar ab. */
 .hero-knopf:hover { background: var(--color-accent-hover, #963F10); }
 .hero-knopf:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-#hero .hero-demo-hinweis { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.80); }
-/* Zweite Demo-Nummer: Hotel Nanis als Praxisbeispiel, ruhiger als die Hauptnummer */
-.hero-demo-hotel { margin-top: 12px; gap: 6px; background: rgba(255,255,255,0.04); }
-.hero-demo-nummer-hotel { font-size: 22px; }
-@media (min-width: 640px) { .hero-demo-nummer-hotel { font-size: 24px; } }
+#hero .hero-demo-hinweis { margin: 2px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.92); }
+/* Zweite Demo: Hotel Nanis als Praxisbeispiel, gleich gross wie die erste (Pruefung 06.12.2026) */
+.hero-demo-hotel { margin-top: 12px; background: rgba(255,255,255,0.07); }
+.hero-demo-icon { flex: none; margin-right: 10px; vertical-align: -3px; color: #F6BC8C; }
+.hero-demo-nummer { display: inline-flex; align-items: center; }
 #hero .hero-preis { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.88); }
 #hero .hero-preis strong { color: #FFFFFF; }
 #hero .hero-preis a { color: #F6BC8C; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -709,6 +709,7 @@ html.js .is-in { opacity: 1 !important; transform: none !important; }
   #hero .hero-lead { font-size: 16px; }
   .hero-knopf { width: 100%; }
   .hero-demo { padding: 14px 16px; }
+  .hero-demo-nummer { font-size: 22px; }
 }
 
 /* Leistungen kurz: Zeile mit Verweisen unter dem Hauptmodul */
