@@ -698,6 +698,10 @@ html.js .is-in { opacity: 1 !important; transform: none !important; }
 .hero-knopf:hover { background: var(--color-accent-hover, #963F10); }
 .hero-knopf:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 #hero .hero-demo-hinweis { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.80); }
+/* Zweite Demo-Nummer: Hotel Nanis als Praxisbeispiel, ruhiger als die Hauptnummer */
+.hero-demo-hotel { margin-top: 12px; gap: 6px; background: rgba(255,255,255,0.04); }
+.hero-demo-nummer-hotel { font-size: 22px; }
+@media (min-width: 640px) { .hero-demo-nummer-hotel { font-size: 24px; } }
 #hero .hero-preis { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.88); }
 #hero .hero-preis strong { color: #FFFFFF; }
 #hero .hero-preis a { color: #F6BC8C; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
