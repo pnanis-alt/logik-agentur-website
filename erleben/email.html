@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/fonts.css" />
   <link rel="stylesheet" href="/assets/tailwind.css" />
   <link rel="stylesheet" href="/assets/site.css?v=2026-12-06c" />
-  <link rel="stylesheet" href="/erleben/erleben.css?v=2026-12-08a" />
+  <link rel="stylesheet" href="/erleben/erleben.css?v=2026-12-08b" />
 </head>
 
 <body class="bg-base text-ink antialiased unterseite erleben ">
@@ -72,17 +72,41 @@
       <div class="max-w-content mx-auto px-6">
         <div class="mx-auto max-w-6xl px-6">
           <p class="seiten-kicker">Station 4 von 5 &middot; E-Mail-Assistent</p>
-          <h1 id="seite-titel" class="seiten-titel">Aus einer G&auml;ste-Mail wird ein Antwortentwurf.</h1>
-          <p class="seiten-lead">W&auml;hlen Sie eine Beispiel-Mail und lassen Sie den Entwurf schreiben. So findet Ihre Rezeption morgens ihre Antworten vor.</p>
+          <h1 id="seite-titel" class="seiten-titel">Aus einer G&auml;ste-Mail wird eine fertige Antwort.</h1>
+          <p class="seiten-lead">Buchungsanfrage, Rechnungskopie oder G&auml;stefrage: W&auml;hlen Sie eine Beispiel-Mail und lassen Sie die Antwort schreiben. So findet Ihre Rezeption morgens alles vorbereitet.</p>
         </div>
       </div>
     </section>
 
     <section class="section ">
       <div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6">
-        <div class="erl-tabs" role="tablist" aria-label="Beispiel-Mails"><button type="button" role="tab" id="erl-tab-0" aria-controls="erl-mail-0" aria-selected="true" class="erl-tab">Sp&auml;te Anreise</button><button type="button" role="tab" id="erl-tab-1" aria-controls="erl-mail-1" aria-selected="false" class="erl-tab">Stornierung</button><button type="button" role="tab" id="erl-tab-2" aria-controls="erl-mail-2" aria-selected="false" class="erl-tab">Fr&uuml;hst&uuml;ck</button></div>
+        <div class="erl-tabs" role="tablist" aria-label="Beispiel-Mails"><button type="button" role="tab" id="erl-tab-0" aria-controls="erl-mail-0" aria-selected="true" class="erl-tab">Buchungsanfrage</button><button type="button" role="tab" id="erl-tab-1" aria-controls="erl-mail-1" aria-selected="false" class="erl-tab">Rechnungskopie</button><button type="button" role="tab" id="erl-tab-2" aria-controls="erl-mail-2" aria-selected="false" class="erl-tab">Sp&auml;te Anreise</button><button type="button" role="tab" id="erl-tab-3" aria-controls="erl-mail-3" aria-selected="false" class="erl-tab">Stornierung</button><button type="button" role="tab" id="erl-tab-4" aria-controls="erl-mail-4" aria-selected="false" class="erl-tab">Fr&uuml;hst&uuml;ck</button></div>
 
           <div class="erl-mail-paar" role="tabpanel" id="erl-mail-0" aria-labelledby="erl-tab-0">
+            <div class="erl-mail">
+              <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Familie Beispiel</span><span>Betreff: Zimmer im Mai frei?</span></p>
+              <div class="erl-mail-text">Guten Tag,<br><br>wir m&ouml;chten vom 15. bis 18. Mai mit zwei Erwachsenen an den See. Haben Sie ein Doppelzimmer frei, am liebsten mit Balkon? Was w&uuml;rde das kosten?<br><br>Viele Gr&uuml;&szlig;e<br>Erika Beispiel</div>
+            </div>
+            <div class="erl-mail erl-mail-entwurf" data-entwurf>
+              <p class="erl-mail-kopf"><span class="erl-mail-label erl-mail-label-ki">Entwurf vom Assistenten</span><span>An: Familie Beispiel</span><span>Betreff: AW: Zimmer im Mai frei?</span></p>
+              <div class="erl-mail-leer"><button type="button" class="mod-knopf" data-zeigen>Entwurf schreiben lassen</button></div>
+              <div class="erl-mail-text" data-text hidden>Guten Tag Frau Beispiel,<br><br>vielen Dank f&uuml;r Ihre Anfrage. Vom 15. bis 18. Mai ist ein Doppelzimmer mit Balkon f&uuml;r Sie frei.<br><br><mark>Preis f&uuml;r drei N&auml;chte laut Buchungssystem</mark>, Fr&uuml;hst&uuml;ck k&ouml;nnen Sie dazubuchen.<br><br>&Uuml;ber diesen Link buchen Sie direkt bei uns, Ihre Daten sind schon eingetragen: <span class="erl-link-attrappe">Jetzt buchen</span><br><br>Wir freuen uns auf Sie.<br><br>Herzliche Gr&uuml;&szlig;e<br>Ihr Team vom Hotel Nanis</div>
+              <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live im Buchungssystem gepr&uuml;ft: Doppelzimmer mit Balkon frei</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Buchungslink mit Zeitraum und Personen vorausgef&uuml;llt</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Preis kommt direkt aus Ihrem System</li></ul>
+            </div>
+          </div>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-1" aria-labelledby="erl-tab-1" hidden>
+            <div class="erl-mail">
+              <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Thomas Test</span><span>Betreff: Rechnung f&uuml;r meinen Arbeitgeber</span></p>
+              <div class="erl-mail-text">Hallo,<br><br>ich war vom 3. bis 5. November bei Ihnen. Mein Arbeitgeber braucht die Rechnung noch einmal, auf die Firma ausgestellt. K&ouml;nnen Sie mir eine Kopie schicken?<br><br>Danke und Gru&szlig;<br>Thomas Test</div>
+            </div>
+            <div class="erl-mail erl-mail-entwurf" data-entwurf>
+              <p class="erl-mail-kopf"><span class="erl-mail-label erl-mail-label-ki">Entwurf vom Assistenten</span><span>An: Thomas Test</span><span>Betreff: AW: Rechnung f&uuml;r meinen Arbeitgeber</span></p>
+              <div class="erl-mail-leer"><button type="button" class="mod-knopf" data-zeigen>Entwurf schreiben lassen</button></div>
+              <div class="erl-mail-text" data-text hidden>Guten Tag Herr Test,<br><br>gern. Im Anhang finden Sie die Rechnung f&uuml;r Ihren Aufenthalt vom 3. bis 5. November.<br><br><mark>Die Rechnung ist auf Ihren Namen ausgestellt. Auf die Firma &auml;ndern wir sie gern, nennen Sie uns dazu bitte Firmenname und Anschrift.</mark><br><br>Herzliche Gr&uuml;&szlig;e<br>Ihr Team vom Hotel Nanis<div class="erl-anhang"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>Rechnung_Aufenthalt_03-05_November.pdf</div></div>
+              <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rechnung &uuml;ber die Schnittstelle aus dem Buchungssystem geholt und angeh&auml;ngt</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Einfache Kopien kann der Assistent auf Wunsch ohne Freigabe schicken</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Umschreiben auf die Firma entscheidet Ihr Team</li></ul>
+            </div>
+          </div>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-2" aria-labelledby="erl-tab-2" hidden>
             <div class="erl-mail">
               <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Familie Beispiel</span><span>Betreff: Anreise erst gegen 22 Uhr</span></p>
               <div class="erl-mail-text">Guten Tag,<br><br>wir haben f&uuml;r Freitag ein Doppelzimmer bei Ihnen gebucht. Leider schaffen wir es erst gegen 22 Uhr. Ist das ein Problem? Wie kommen wir dann ins Zimmer?<br><br>Viele Gr&uuml;&szlig;e<br>Erika Beispiel</div>
@@ -94,7 +118,7 @@
               <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: Nachttresor mit PIN nach 18 Uhr</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: wann der PIN kommt, legt Ihr Team fest</li></ul>
             </div>
           </div>
-          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-1" aria-labelledby="erl-tab-1" hidden>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-3" aria-labelledby="erl-tab-3" hidden>
             <div class="erl-mail">
               <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Max Muster</span><span>Betreff: Wir m&uuml;ssen leider absagen</span></p>
               <div class="erl-mail-text">Hallo,<br><br>leider m&uuml;ssen wir unseren Aufenthalt in drei Wochen absagen, meine Frau ist krank geworden. Kostet das etwas?<br><br>Gru&szlig;<br>Max Muster</div>
@@ -106,7 +130,7 @@
               <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: bis 14 Tage vorher kostenfrei</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Stornierung im Buchungssystem ausf&uuml;hren</li></ul>
             </div>
           </div>
-          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-2" aria-labelledby="erl-tab-2" hidden>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-4" aria-labelledby="erl-tab-4" hidden>
             <div class="erl-mail">
               <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Petra Probe</span><span>Betreff: Fr&uuml;hst&uuml;ck vor der Abreise?</span></p>
               <div class="erl-mail-text">Guten Tag,<br><br>wir reisen am Montag sehr fr&uuml;h ab, weil wir um 9 Uhr einen Termin in Hannover haben. Bekommen wir vorher noch Fr&uuml;hst&uuml;ck?<br><br>Freundliche Gr&uuml;&szlig;e<br>Petra Probe</div>
@@ -118,7 +142,7 @@
               <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: werktags auf Anfrage ab 7 Uhr</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Fr&uuml;hst&uuml;ck ab 7 Uhr in der K&uuml;che eintragen</li></ul>
             </div>
           </div>
-        <p class="erl-fussnote">Gelb markiert: Stellen, die Ihr Team vor dem Absenden pr&uuml;ft. Diese Station ist ein Nachbau mit Beispielen, hier rechnet keine KI. Im echten Betrieb liegt der Entwurf in Ihrem Postfach, und abgeschickt wird erst, wenn Sie freigeben.</p>
+        <p class="erl-fussnote">Gelb markiert: Stellen, die Ihr Team vor dem Absenden pr&uuml;ft. Diese Station ist ein Nachbau mit Beispielen, hier rechnet keine KI. Im echten Betrieb liegt der Entwurf in Ihrem Postfach. Freie Zimmer und Rechnungen kommen &uuml;ber eine Schnittstelle aus Ihrem Buchungssystem, wenn es eine hat. Das pr&uuml;fen wir vorab kostenlos.</p>
       </div></div>
     </section>
     <section class="section ">
@@ -126,8 +150,8 @@
         <h2 class="erl-h2">So l&auml;uft es in Ihrem Hotel</h2>
         <div class="erl-drei">
           <div class="erl-schritt"><p class="erl-schritt-nr">1</p><p class="erl-schritt-titel">Mail kommt an</p><p>Der Assistent liest neue G&auml;ste-Mails in Ihrem Postfach mit.</p></div>
-          <div class="erl-schritt"><p class="erl-schritt-nr">2</p><p class="erl-schritt-titel">Entwurf liegt bereit</p><p>Er schreibt einen Antwortentwurf im Ton Ihres Hauses, mit dem Wissen &uuml;ber Ihr Hotel.</p></div>
-          <div class="erl-schritt"><p class="erl-schritt-nr">3</p><p class="erl-schritt-titel">Sie geben frei</p><p>Ihr Team pr&uuml;ft, &auml;ndert bei Bedarf und schickt ab. Von allein verschickt er nichts.</p></div>
+          <div class="erl-schritt"><p class="erl-schritt-nr">2</p><p class="erl-schritt-titel">Entwurf liegt bereit</p><p>Er schreibt im Ton Ihres Hauses, pr&uuml;ft freie Zimmer und holt Rechnungen aus Ihrem Buchungssystem.</p></div>
+          <div class="erl-schritt"><p class="erl-schritt-nr">3</p><p class="erl-schritt-titel">Sie geben frei</p><p>Ihr Team pr&uuml;ft, &auml;ndert bei Bedarf und schickt ab. Einfache F&auml;lle wie Rechnungskopien darf er auf Wunsch allein erledigen.</p></div>
         </div>
       </div></div>
     </section>
@@ -136,7 +160,7 @@
       <div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6">
         <a class="erl-weiter" href="automatisierung.html">
           <span class="erl-kachel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h5a4 4 0 0 1 4 4v5"/><path d="m15 12 3 3 3-3"/></svg></span>
-          <span class="erl-weiter-text"><span class="erl-weiter-label">Weiter: Station 5 von 5</span><span class="erl-weiter-titel">Automatisierung</span><span class="erl-weiter-beschr">Klicken Sie durch, was nach einem Anruf von allein passiert.</span></span>
+          <span class="erl-weiter-text"><span class="erl-weiter-label">Weiter: Station 5 von 5</span><span class="erl-weiter-titel">Automatisierung</span><span class="erl-weiter-beschr">Ein Gast von der Buchung bis zur Bewertung, ohne dass jemand tippt.</span></span>
           <svg class="erl-weiter-pfeil" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
       </div></div>
