@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#2E3849" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>E-Mail-Assistent | Hotel erleben | Logik-Agentur</title>
+  <meta name="description" content="Probieren Sie KI-Assistenten f&uuml;r Hotels selbst aus: Telefon, Chat, Portal, E-Mail und Automatisierung am Beispiel des Hotel Nanis." />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-06c" />
+  <link rel="stylesheet" href="/erleben/erleben.css?v=2026-12-08a" />
+</head>
+
+<body class="bg-base text-ink antialiased unterseite erleben ">
+
+  <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <!-- Erlebnisseite fuer Hotel-Interessenten (Stand 08.12.2026). Nicht verlinkt, noindex,
+       nicht in sitemap.xml. Kopf- und Fusszeile gleich wie leistungen.html, Links absolut. -->
+  <header id="header" class="sticky top-0 z-50 bg-base/80 backdrop-blur border-b border-line">
+    <div class="header-inner max-w-content mx-auto px-4 sm:px-12 flex items-center justify-between">
+      <a href="/" class="inline-flex items-center" aria-label="Logik-Agentur, Startseite">
+        <img src="/assets/logo-wortmarke.svg" alt="Logik-Agentur" class="brand-logo" />
+      </a>
+      <div class="flex items-center gap-6 lg:gap-8">
+        <nav aria-label="Hauptnavigation" class="hidden xl:flex items-center gap-7 whitespace-nowrap text-[15px] font-medium text-ink">
+          <a href="/leistungen.html" class="hover:text-accent transition-colors">Leistungen</a>
+          <a href="/branchen.html" class="hover:text-accent transition-colors">Branchen</a>
+          <a href="/#preise" class="hover:text-accent transition-colors">Preise</a>
+          <a href="/#ablauf" class="hover:text-accent transition-colors">Ablauf</a>
+          <a href="/#ueber-mich" class="hover:text-accent transition-colors">&Uuml;ber mich</a>
+          <a href="/technik.html" class="hover:text-accent transition-colors">Technik &amp; Datenschutz</a>
+          <a href="/fragen.html" class="hover:text-accent transition-colors">Fragen</a>
+        </nav>
+        <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center whitespace-nowrap rounded-md bg-accent text-white text-[15px] font-medium px-5 py-3 shadow-sm hover:bg-accent-hover transition-colors lg:px-6">
+          Erstgespr&auml;ch buchen
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle inline-flex xl:hidden" aria-expanded="false" aria-controls="menu-panel">
+          <span class="menu-toggle-bars" aria-hidden="true"><b></b><b></b><b></b></span>
+          <span class="sr-only">Men&uuml; &ouml;ffnen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Aufklapp-Menue fuer Handy und Tablet -->
+    <div id="menu-panel" class="menu-panel xl:hidden" hidden>
+      <nav aria-label="Men&uuml;" class="max-w-content mx-auto px-4 sm:px-12 py-3">
+        <ul class="menu-list">
+          <li><a href="/leistungen.html">Leistungen</a></li>
+          <li><a href="/branchen.html">Branchen</a></li>
+          <li><a href="/#preise">Preise</a></li>
+          <li><a href="/#ablauf">Ablauf</a></li>
+          <li><a href="/#ueber-mich">&Uuml;ber mich</a></li>
+          <li><a href="/technik.html">Technik &amp; Datenschutz</a></li>
+          <li><a href="/fragen.html">Fragen</a></li>
+        </ul>
+        <a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener"
+           class="mt-3 inline-flex w-full items-center justify-center rounded-md bg-accent px-6 py-3 text-[15px] font-medium text-white shadow-sm transition-colors hover:bg-accent-hover">
+          Erstgespr&auml;ch buchen
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="erl-zurueck" aria-label="Zur&uuml;ck"><div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6"><a href="./"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Zur &Uuml;bersicht</a></div></div></nav>
+    <section class="section section-dark seiten-kopf" aria-labelledby="seite-titel">
+      <div class="max-w-content mx-auto px-6">
+        <div class="mx-auto max-w-6xl px-6">
+          <p class="seiten-kicker">Station 4 von 5 &middot; E-Mail-Assistent</p>
+          <h1 id="seite-titel" class="seiten-titel">Aus einer G&auml;ste-Mail wird ein Antwortentwurf.</h1>
+          <p class="seiten-lead">W&auml;hlen Sie eine Beispiel-Mail und lassen Sie den Entwurf schreiben. So findet Ihre Rezeption morgens ihre Antworten vor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ">
+      <div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6">
+        <div class="erl-tabs" role="tablist" aria-label="Beispiel-Mails"><button type="button" role="tab" id="erl-tab-0" aria-controls="erl-mail-0" aria-selected="true" class="erl-tab">Sp&auml;te Anreise</button><button type="button" role="tab" id="erl-tab-1" aria-controls="erl-mail-1" aria-selected="false" class="erl-tab">Stornierung</button><button type="button" role="tab" id="erl-tab-2" aria-controls="erl-mail-2" aria-selected="false" class="erl-tab">Fr&uuml;hst&uuml;ck</button></div>
+
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-0" aria-labelledby="erl-tab-0">
+            <div class="erl-mail">
+              <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Familie Beispiel</span><span>Betreff: Anreise erst gegen 22 Uhr</span></p>
+              <div class="erl-mail-text">Guten Tag,<br><br>wir haben f&uuml;r Freitag ein Doppelzimmer bei Ihnen gebucht. Leider schaffen wir es erst gegen 22 Uhr. Ist das ein Problem? Wie kommen wir dann ins Zimmer?<br><br>Viele Gr&uuml;&szlig;e<br>Erika Beispiel</div>
+            </div>
+            <div class="erl-mail erl-mail-entwurf" data-entwurf>
+              <p class="erl-mail-kopf"><span class="erl-mail-label erl-mail-label-ki">Entwurf vom Assistenten</span><span>An: Familie Beispiel</span><span>Betreff: AW: Anreise erst gegen 22 Uhr</span></p>
+              <div class="erl-mail-leer"><button type="button" class="mod-knopf" data-zeigen>Entwurf schreiben lassen</button></div>
+              <div class="erl-mail-text" data-text hidden>Guten Tag Frau Beispiel,<br><br>vielen Dank f&uuml;r Ihre Nachricht. Eine sp&auml;te Anreise ist kein Problem.<br><br>Nach 18 Uhr ist unsere Rezeption nicht mehr besetzt. Damit Sie trotzdem ins Zimmer kommen, geben wir Ihnen vorab einen pers&ouml;nlichen PIN f&uuml;r unseren Nachttresor. Darin liegt Ihr Schl&uuml;ssel bereit. <mark>Den PIN senden wir Ihnen am Anreisetag.</mark><br><br>Wir w&uuml;nschen Ihnen eine gute Fahrt und freuen uns auf Sie.<br><br>Herzliche Gr&uuml;&szlig;e<br>Ihr Team vom Hotel Nanis</div>
+              <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: Nachttresor mit PIN nach 18 Uhr</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: wann der PIN kommt, legt Ihr Team fest</li></ul>
+            </div>
+          </div>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-1" aria-labelledby="erl-tab-1" hidden>
+            <div class="erl-mail">
+              <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Max Muster</span><span>Betreff: Wir m&uuml;ssen leider absagen</span></p>
+              <div class="erl-mail-text">Hallo,<br><br>leider m&uuml;ssen wir unseren Aufenthalt in drei Wochen absagen, meine Frau ist krank geworden. Kostet das etwas?<br><br>Gru&szlig;<br>Max Muster</div>
+            </div>
+            <div class="erl-mail erl-mail-entwurf" data-entwurf>
+              <p class="erl-mail-kopf"><span class="erl-mail-label erl-mail-label-ki">Entwurf vom Assistenten</span><span>An: Max Muster</span><span>Betreff: AW: Wir m&uuml;ssen leider absagen</span></p>
+              <div class="erl-mail-leer"><button type="button" class="mod-knopf" data-zeigen>Entwurf schreiben lassen</button></div>
+              <div class="erl-mail-text" data-text hidden>Guten Tag Herr Muster,<br><br>das tut uns leid zu h&ouml;ren, wir w&uuml;nschen Ihrer Frau gute Besserung.<br><br>Ihre Anreise liegt mehr als 14 Tage in der Zukunft. Damit k&ouml;nnen Sie kostenfrei stornieren. <mark>Wir haben die Stornierung f&uuml;r Sie vorgemerkt und schicken Ihnen eine Best&auml;tigung.</mark><br><br>Wir w&uuml;rden uns freuen, Sie zu einem sp&auml;teren Zeitpunkt bei uns begr&uuml;&szlig;en zu d&uuml;rfen.<br><br>Herzliche Gr&uuml;&szlig;e<br>Ihr Team vom Hotel Nanis</div>
+              <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: bis 14 Tage vorher kostenfrei</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Stornierung im Buchungssystem ausf&uuml;hren</li></ul>
+            </div>
+          </div>
+          <div class="erl-mail-paar" role="tabpanel" id="erl-mail-2" aria-labelledby="erl-tab-2" hidden>
+            <div class="erl-mail">
+              <p class="erl-mail-kopf"><span class="erl-mail-label">Eingang</span><span>Von: Petra Probe</span><span>Betreff: Fr&uuml;hst&uuml;ck vor der Abreise?</span></p>
+              <div class="erl-mail-text">Guten Tag,<br><br>wir reisen am Montag sehr fr&uuml;h ab, weil wir um 9 Uhr einen Termin in Hannover haben. Bekommen wir vorher noch Fr&uuml;hst&uuml;ck?<br><br>Freundliche Gr&uuml;&szlig;e<br>Petra Probe</div>
+            </div>
+            <div class="erl-mail erl-mail-entwurf" data-entwurf>
+              <p class="erl-mail-kopf"><span class="erl-mail-label erl-mail-label-ki">Entwurf vom Assistenten</span><span>An: Petra Probe</span><span>Betreff: AW: Fr&uuml;hst&uuml;ck vor der Abreise?</span></p>
+              <div class="erl-mail-leer"><button type="button" class="mod-knopf" data-zeigen>Entwurf schreiben lassen</button></div>
+              <div class="erl-mail-text" data-text hidden>Guten Tag Frau Probe,<br><br>vielen Dank f&uuml;r Ihre Nachricht.<br><br>Unser Fr&uuml;hst&uuml;cksbuffet gibt es t&auml;glich von 8 bis 10:30 Uhr. Werktags k&ouml;nnen wir auf Anfrage schon ab 7 Uhr f&uuml;r Sie decken. <mark>Wir haben Montag, 7 Uhr, f&uuml;r Sie notiert.</mark><br><br>Herzliche Gr&uuml;&szlig;e<br>Ihr Team vom Hotel Nanis</div>
+              <ul class="erl-mail-notizen" data-text hidden><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fakt aus dem Hotelwissen: werktags auf Anfrage ab 7 Uhr</li><li><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Markiert: Fr&uuml;hst&uuml;ck ab 7 Uhr in der K&uuml;che eintragen</li></ul>
+            </div>
+          </div>
+        <p class="erl-fussnote">Gelb markiert: Stellen, die Ihr Team vor dem Absenden pr&uuml;ft. Diese Station ist ein Nachbau mit Beispielen, hier rechnet keine KI. Im echten Betrieb liegt der Entwurf in Ihrem Postfach, und abgeschickt wird erst, wenn Sie freigeben.</p>
+      </div></div>
+    </section>
+    <section class="section ">
+      <div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6">
+        <h2 class="erl-h2">So l&auml;uft es in Ihrem Hotel</h2>
+        <div class="erl-drei">
+          <div class="erl-schritt"><p class="erl-schritt-nr">1</p><p class="erl-schritt-titel">Mail kommt an</p><p>Der Assistent liest neue G&auml;ste-Mails in Ihrem Postfach mit.</p></div>
+          <div class="erl-schritt"><p class="erl-schritt-nr">2</p><p class="erl-schritt-titel">Entwurf liegt bereit</p><p>Er schreibt einen Antwortentwurf im Ton Ihres Hauses, mit dem Wissen &uuml;ber Ihr Hotel.</p></div>
+          <div class="erl-schritt"><p class="erl-schritt-nr">3</p><p class="erl-schritt-titel">Sie geben frei</p><p>Ihr Team pr&uuml;ft, &auml;ndert bei Bedarf und schickt ab. Von allein verschickt er nichts.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section section-alt erl-weiter-sektion" aria-label="N&auml;chste Station">
+      <div class="max-w-content mx-auto px-6"><div class="mx-auto max-w-6xl px-6">
+        <a class="erl-weiter" href="automatisierung.html">
+          <span class="erl-kachel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h5a4 4 0 0 1 4 4v5"/><path d="m15 12 3 3 3-3"/></svg></span>
+          <span class="erl-weiter-text"><span class="erl-weiter-label">Weiter: Station 5 von 5</span><span class="erl-weiter-titel">Automatisierung</span><span class="erl-weiter-beschr">Klicken Sie durch, was nach einem Anruf von allein passiert.</span></span>
+          <svg class="erl-weiter-pfeil" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="border-t border-line" data-section="14-footer">
+    <div class="max-w-content mx-auto px-6 py-12">
+      <div data-slot="footer">
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
+    <div>
+      <div class="text-sm font-semibold tracking-tight text-zinc-900">Logik-Agentur</div>
+      <p class="mt-3 text-sm leading-relaxed text-zinc-600">KI-Assistenten f&uuml;r kleine und mittlere Betriebe. Konfiguration und Integration etablierter Standard-KI-Dienste.</p>
+      <p class="mt-3 text-sm text-zinc-500">Wunstorf &middot; Niedersachsen</p>
+    </div>
+    <div>
+      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Kontakt</div>
+      <ul class="mt-3 space-y-2 text-sm text-zinc-700">
+        <li><a href="mailto:kontakt@logik-agentur.de" class="hover:text-[color:var(--color-accent,#B54C14)]">kontakt@logik-agentur.de</a></li>
+        <li><a href="tel:+4950319439008" class="hover:text-[color:var(--color-accent,#B54C14)]">Testanruf: +49 5031 9439008</a></li>
+        <li><a href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Erstgespr&auml;ch buchen &rarr;</a></li>
+        <li><a href="https://www.instagram.com/logikagentur/" target="_blank" rel="noopener" class="hover:text-[color:var(--color-accent,#B54C14)]">Instagram &rarr;</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Seiten</div>
+      <ul class="mt-3 space-y-2 text-sm text-zinc-700">
+        <li><a href="/" class="hover:text-[color:var(--color-accent,#B54C14)]">Start</a></li>
+        <li><a href="/leistungen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Leistungen</a></li>
+        <li><a href="/branchen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Branchen</a></li>
+        <li><a href="/#preise" class="hover:text-[color:var(--color-accent,#B54C14)]">Preise</a></li>
+        <li><a href="/technik.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Technik &amp; Datenschutz</a></li>
+        <li><a href="/fragen.html" class="hover:text-[color:var(--color-accent,#B54C14)]">H&auml;ufige Fragen</a></li>
+        <li><a href="/#rechner" class="hover:text-[color:var(--color-accent,#B54C14)]">Rechenbeispiel</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Rechtliches</div>
+      <ul class="mt-3 space-y-2 text-sm text-zinc-700">
+        <li><a href="/impressum.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Impressum</a></li>
+        <li><a href="/datenschutz.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Datenschutz</a></li>
+        <li><a href="/agb.html" class="hover:text-[color:var(--color-accent,#B54C14)]">AGB</a></li>
+        <li><a href="/ki-kompetenz.html" class="hover:text-[color:var(--color-accent,#B54C14)]">KI-Kompetenz</a></li>
+        <li><a href="/presse.html" class="hover:text-[color:var(--color-accent,#B54C14)]">Presse</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+      <p class="mt-8 text-xs text-ink-subtle font-mono">
+        &copy; <span id="footer-year">2026</span> Logik-Agentur &middot; Pantelis Nanis
+      </p>
+    </div>
+  </footer>
+
+  <div class="erl-leiste" role="complementary" aria-label="Erstgespr&auml;ch">
+    <span class="erl-leiste-text">30 Minuten, kostenlos und unverbindlich</span>
+    <a class="erl-leiste-knopf" href="https://cal.com/pantelis-nanis-m54voh/30min" target="_blank" rel="noopener noreferrer">Erstgespr&auml;ch buchen</a>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.erl-tab');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) {
+            var an = x === t;
+            x.setAttribute('aria-selected', an ? 'true' : 'false');
+            document.getElementById(x.getAttribute('aria-controls')).hidden = !an;
+          });
+        });
+      });
+      document.querySelectorAll('[data-zeigen]').forEach(function (k) {
+        k.addEventListener('click', function () {
+          var box = k.closest('[data-entwurf]');
+          k.parentNode.hidden = true;
+          box.querySelectorAll('[data-text]').forEach(function (el) { el.hidden = false; });
+          box.classList.add('erl-mail-da');
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+  <script defer src="/assets/umami.js" data-website-id="5981dae0-1ad6-4c3a-a36e-c8c22c982030" data-host-url="https://stats.logik-agentur.de" data-do-not-track="true" data-domains="logik-agentur.de"></script>
+  <script>
+    /* Aufklapp-Menue fuer Handy und Tablet. Ohne JavaScript bleibt das Menue
+       zu, die Seite ist aber vollstaendig scrollbar und der CTA sichtbar. */
+    (function () {
+      var knopf = document.getElementById('menu-toggle');
+      var panel = document.getElementById('menu-panel');
+      if (!knopf || !panel) return;
+      function setze(offen) {
+        knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+        panel.hidden = !offen;
+        knopf.querySelector('.sr-only').textContent = offen ? 'Menü schließen' : 'Menü öffnen';
+        document.documentElement.classList.toggle('menu-offen', offen);
+      }
+      knopf.addEventListener('click', function () {
+        setze(knopf.getAttribute('aria-expanded') !== 'true');
+      });
+      panel.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setze(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && knopf.getAttribute('aria-expanded') === 'true') {
+          setze(false);
+          knopf.focus();
+        }
+      });
+      var gross = window.matchMedia('(min-width: 1280px)');
+      var beiWechsel = function (e) { if (e.matches) setze(false); };
+      if (gross.addEventListener) gross.addEventListener('change', beiWechsel);
+      else if (gross.addListener) gross.addListener(beiWechsel);
+    })();
+  </script>
+  <script>
+    /* Kopfzeile ab 60 px Scrollweite flacher, unter 10 px wieder normal */
+    (function () {
+      var h = document.getElementById('header'); if (!h) return;
+      function f() { var y = window.scrollY;
+        if (y > 60) h.classList.add('ist-klein'); else if (y < 10) h.classList.remove('ist-klein'); }
+      f(); window.addEventListener('scroll', f, { passive: true });
+    })();
+  </script>
+</body>
+</html>

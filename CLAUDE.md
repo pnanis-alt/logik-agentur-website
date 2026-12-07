@@ -1,7 +1,8 @@
 # CLAUDE.md — logik-agentur-website
 
-**Version:** 1.1 | **Stand:** 24.09.2026
+**Version:** 1.2 | **Stand:** 08.12.2026
 
+> **Changelog v1.2 (08.12.2026):** Ordner `erleben/` in Abschnitt 4 ergänzt (Adresse von Pantelis am 08.12.2026 freigegeben). Keine Regeländerung.
 > **Changelog v1.1 (24.09.2026):** Ordner `demo/` in Abschnitt 4 ergänzt (Entscheidung E1 von Pantelis am 23.09.2026, Seestern-Spezifikation v1.2 im privaten Repo). Keine Regeländerung.
 **Geltung:** Repo-spezifische Regeln für dieses Repo. Die projektübergreifenden Arbeitsanweisungen stehen in `~/.claude/CLAUDE.md` und gelten zusätzlich. Die Commit-Konventionen sind absichtlich identisch zu `../ai-agency-clients-/CLAUDE.md`, damit beide Repos gleich funktionieren.
 
@@ -35,6 +36,7 @@ Regel: Wer eine Quelldatei ändert, baut das Ergebnis neu und committet beides z
 - Widgets: `widgets/<name>/`, Quelle und `dist.js` im selben Ordner.
 - Hoteldemos: `demo/<kennung>/index.html` je Hotel, gemeinsame Dateien in `demo/assets/`. Seiten mit `noindex`, nicht in `sitemap.xml`. Gateway und Agenten liegen im privaten Repo.
 - Portal-Demo: `portal-demo/` (Seite, `demo-daten.js`, `demo-ersatz.js`, zwei Logos). Kopie der Portal-Oberfläche aus dem privaten Repo mit erfundenen Daten, `noindex`, nicht verlinkt, nicht in `sitemap.xml`. Ändert sich die echte Oberfläche, wird die Kopie nachgezogen. Spec im privaten Repo: `docs/architektur/spec-portal-demo-ohne-login-2026-12-04.md`.
+- Erlebnisseite für Hotel-Interessenten: `erleben/` (Übersicht und fünf App-Seiten, eigene `erleben.css`, Vorschaubild). `noindex`, nicht verlinkt, nicht in `sitemap.xml`. Erzeugt mit einem Python-Skript außerhalb des Repos; wer von Hand ändert, ändert die HTML-Dateien direkt. Der Chat dort ist der Hotel-Demo-Chat (Agent `agent_1801m99cp0cdfc6v4t7ddsh779h7`), Plan im privaten Repo: `docs/produkte/plan-erlebnisseite-hotel-2026-12-08.md`.
 - Interne Arbeitsunterlagen: `docs/`. Neue interne Datei außerhalb von `docs/` gehört zusätzlich in die `exclude`-Liste in `_config.yml`.
 - Rechtstexte werden versioniert im Text selbst (Stand und Versionsnummer auf der Seite), nicht über Dateinamen.
 - Einmalige Patch-Skripte (`patch_*.py`) und `*.bak` bleiben lokal, sie stehen in `.gitignore`. Nicht mit `git add -f` erzwingen.

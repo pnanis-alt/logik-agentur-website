@@ -1,0 +1,210 @@
+/* Erlebnisseite fuer Hotel-Interessenten (/erleben/), Stand 08.12.2026.
+   Nur Bausteine, die es in site.css nicht gibt. Farben und Schriften aus den
+   Tokens in site.css (:root), keine neuen Tailwind-Klassen. */
+
+.erleben { padding-bottom: 92px; }
+.erleben [hidden] { display: none !important; }
+
+/* Zurueck zur Uebersicht */
+.erl-zurueck { background: var(--color-logo-navy, #2E3849); border-bottom: 1px solid rgba(255,255,255,.08); }
+.erl-zurueck a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500;
+  color: #F6BC8C; text-decoration: none; }
+.erl-zurueck a:hover { color: #fff; }
+.erleben .seiten-kopf { padding-top: clamp(24px, 4vw, 56px); }
+
+/* Kacheln der Uebersicht */
+.erl-raster { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .erl-raster { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .erl-raster { grid-template-columns: repeat(4, 1fr); } }
+.erl-kachel { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px;
+  background: #fff; border: 1px solid var(--color-border, #E4E4E7); color: var(--color-text, #18181B); text-decoration: none;
+  box-shadow: 0 18px 36px -28px rgba(46,56,73,.45); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.erl-kachel:hover, .erl-kachel:focus-visible { transform: translateY(-2px); border-color: rgba(181,76,20,.45);
+  box-shadow: 0 22px 40px -26px rgba(46,56,73,.55); }
+.erl-kachel:focus-visible { outline: 2px solid var(--color-accent, #B54C14); outline-offset: 3px; }
+.erl-kachel-gross { background: linear-gradient(160deg, #3A4256 0%, var(--color-logo-navy, #2E3849) 100%); color: #fff; border-color: transparent; }
+@media (min-width: 720px) { .erl-kachel-gross { grid-column: span 2; padding: 32px; } }
+@media (min-width: 1100px) { .erl-kachel-gross { grid-row: span 2; } }
+.erl-kachel-nummer { display: none; margin-top: 8px; font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+@media (min-width: 720px) { .erl-kachel-nummer { display: block; } }
+.erl-kachel-kopf { display: flex; align-items: center; gap: 12px; }
+.erl-kachel-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px;
+  border-radius: 14px; background: var(--color-accent-subtle, #FDF1E7); color: var(--color-accent, #B54C14); }
+.erl-kachel-gross .erl-kachel-icon { background: var(--color-accent, #B54C14); color: #fff; width: 56px; height: 56px; }
+.erl-kachel-nr { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-subtle, #71717A); }
+.erl-kachel-gross .erl-kachel-nr { color: rgba(255,255,255,.7); }
+.erl-start { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #F6BC8C; color: #3A2A1E;
+  font-size: 13px; font-weight: 600; }
+.erl-kachel-titel { font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.erl-kachel-gross .erl-kachel-titel { font-size: 30px; }
+.erl-kachel-beschr { font-size: 16px; line-height: 1.5; color: var(--color-text-muted, #52525B); }
+.erl-kachel-gross .erl-kachel-beschr { color: rgba(255,255,255,.88); font-size: 18px; max-width: 34ch; }
+.erl-kachel-los { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 4px; font-size: 15px;
+  font-weight: 600; color: var(--color-accent, #B54C14); }
+.erl-kachel-gross .erl-kachel-los { color: #F6BC8C; }
+.erl-fussnote { margin-top: 24px; max-width: 70ch; font-size: 15px; line-height: 1.55; color: var(--color-text-muted, #52525B); }
+
+/* Karten und Raster der Stationen */
+.erl-zwei { display: grid; gap: 24px; }
+@media (min-width: 900px) { .erl-zwei { grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } }
+.erl-zwei-oben { margin-top: 32px; }
+.erl-drei { display: grid; gap: 16px; margin-top: 20px; }
+@media (min-width: 800px) { .erl-drei { grid-template-columns: repeat(3, 1fr); } }
+.erl-karte { padding: 28px; border-radius: 20px; background: #fff; border: 1px solid var(--color-border, #E4E4E7);
+  box-shadow: 0 18px 36px -28px rgba(46,56,73,.45); }
+.erl-karte-label { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #7A3A0E; }
+.erl-karte-text { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: #3F3F46; }
+.erl-karte-text a { color: var(--color-accent, #B54C14); text-decoration: underline; text-underline-offset: 3px; }
+.erl-h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: #18181B; }
+.erl-knopf-breit { width: 100%; justify-content: center; gap: 6px; font-size: 17px; min-height: 52px; border: 0; cursor: pointer; }
+.erl-knopf-breit:disabled { opacity: .6; cursor: default; }
+
+/* Telefon */
+.erl-nummer { display: inline-flex; align-items: center; margin: 0 0 16px; font-family: var(--font-mono); font-size: 26px;
+  font-weight: 600; letter-spacing: -.01em; color: #18181B; text-decoration: none; }
+@media (min-width: 640px) { .erl-nummer { font-size: 30px; } }
+.erl-nummer:hover { text-decoration: underline; text-underline-offset: 4px; }
+.erl-nummer-icon { margin-right: 10px; color: var(--color-accent, #B54C14); }
+.erl-qr { display: none; align-items: center; gap: 14px; margin-top: 18px; font-size: 14px; color: #52525B; }
+.erl-qr svg { width: 96px; height: 96px; flex: none; background: #fff; border: 1px solid var(--color-border, #E4E4E7); border-radius: 8px; }
+@media (min-width: 900px) and (hover: hover) { .erl-qr { display: flex; } }
+.erl-haken { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.erl-haken li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #3F3F46; }
+.erl-haken svg { flex: none; margin-top: 3px; color: #15803D; }
+.erl-haken-gross li { font-size: 17px; }
+.erl-haken-gross svg { margin-top: 4px; }
+.erl-ideen { padding: 24px; border-radius: 20px; background: var(--color-bg-band, #F7F5F2); }
+.erl-ideen-titel { margin: 0 0 12px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #71717A; }
+.erl-ideen ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.erl-ideen li { padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--color-border, #E4E4E7);
+  font-size: 16px; line-height: 1.45; color: #27272A; }
+.erl-tipp { margin: 16px 0 0; padding: 14px 16px; border-left: 3px solid var(--color-accent, #B54C14); background: var(--color-accent-subtle, #FDF1E7);
+  border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.55; color: #3F3F46; }
+.erl-schritt { padding: 22px; border-radius: 16px; border: 1px solid var(--color-border, #E4E4E7); background: #fff; }
+.erl-schritt p { margin: 0; font-size: 15px; line-height: 1.55; color: #52525B; }
+.erl-schritt .erl-schritt-nr { font-family: var(--font-mono); font-size: 13px; color: var(--color-accent, #B54C14); margin-bottom: 6px; }
+.erl-schritt .erl-schritt-titel { font-size: 18px; font-weight: 700; color: #18181B; margin-bottom: 6px; }
+
+/* Portal */
+.erl-vorschau { position: relative; display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border, #E4E4E7);
+  box-shadow: 0 24px 48px -30px rgba(46,56,73,.6); }
+.erl-vorschau img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.erl-vorschau:hover img { transform: scale(1.01); }
+.erl-vorschau-knopf { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; border-radius: 10px; background: var(--color-accent, #B54C14); color: #fff; font-weight: 600; font-size: 15px;
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); }
+
+/* E-Mail */
+.erl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.erl-tab { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-border-strong, #D4D4D8);
+  background: #fff; font: inherit; font-size: 15px; font-weight: 500; color: #3F3F46; cursor: pointer; }
+.erl-tab[aria-selected="true"] { background: var(--color-logo-navy, #2E3849); border-color: var(--color-logo-navy, #2E3849); color: #fff; }
+.erl-mail-paar { display: grid; gap: 16px; }
+@media (min-width: 900px) { .erl-mail-paar { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+.erl-mail { display: flex; flex-direction: column; padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--color-border, #E4E4E7); }
+.erl-mail-kopf { display: grid; gap: 2px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border, #E4E4E7);
+  font-size: 14px; color: #52525B; }
+.erl-mail-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #71717A; margin-bottom: 4px; }
+.erl-mail-label-ki { color: var(--color-accent, #B54C14); }
+.erl-mail-text { font-size: 16px; line-height: 1.6; color: #27272A; }
+.erl-mail-text mark { background: #FEF3C7; color: inherit; padding: 0 2px; border-radius: 3px; }
+.erl-mail-entwurf { border-style: dashed; border-color: var(--color-border-strong, #D4D4D8); }
+.erl-mail-entwurf.erl-mail-da { border-style: solid; border-color: rgba(181,76,20,.4); box-shadow: 0 18px 36px -28px rgba(181,76,20,.5);
+  animation: erl-auf .35s ease-out; }
+.erl-mail-leer { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 160px; }
+.erl-mail-leer .mod-knopf { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.erl-mail-notizen { margin: 16px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--color-border, #E4E4E7); display: grid; gap: 6px; }
+.erl-mail-notizen li { display: flex; gap: 8px; font-size: 14px; color: #52525B; }
+.erl-mail-notizen svg { flex: none; margin-top: 3px; color: #15803D; }
+@keyframes erl-auf { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Automatisierung */
+.erl-ablauf { display: grid; gap: 20px; }
+@media (min-width: 900px) { .erl-ablauf { grid-template-columns: 300px 1fr; gap: 32px; align-items: start; } }
+.erl-ablauf-liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.erl-ablauf-punkt { width: 100%; display: grid; gap: 2px; text-align: left; padding: 12px 16px; min-height: 44px; border-radius: 12px;
+  border: 1px solid var(--color-border, #E4E4E7); background: #fff; font: inherit; cursor: pointer; }
+.erl-ablauf-punkt.ist-an { border-color: var(--color-accent, #B54C14); background: var(--color-accent-subtle, #FDF1E7); }
+.erl-ablauf-punkt.ist-fertig .erl-ablauf-titel { color: #52525B; }
+.erl-ablauf-zeit { font-family: var(--font-mono); font-size: 12px; color: #71717A; }
+.erl-ablauf-titel { font-size: 15px; font-weight: 600; color: #18181B; }
+.erl-ablauf-schritt { margin: 0 0 6px; font-family: var(--font-mono); font-size: 13px; color: var(--color-accent, #B54C14); }
+.erl-ablauf-text { margin: 10px 0 20px; font-size: 17px; line-height: 1.6; color: #3F3F46; }
+.erl-ablauf-tafel { animation: erl-auf .3s ease-out; }
+.erl-ablauf-knoepfe { display: flex; gap: 10px; justify-content: space-between; margin-top: 24px; }
+.erl-ablauf-knoepfe button { font: inherit; font-weight: 600; cursor: pointer; border: 0; }
+.erl-ablauf-knoepfe .mod-knopf-zwei { border: 1px solid var(--color-border-strong, #D4D4D8); background: #fff; }
+.erl-ablauf-knoepfe button:disabled { opacity: .4; cursor: default; }
+.erl-bild-anruf, .erl-bild-mail, .erl-bild-portal { padding: 18px; border-radius: 14px; background: var(--color-bg-band, #F7F5F2); }
+.erl-bild-zeile { max-width: 85%; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+.erl-bild-agent { background: #fff; border: 1px solid var(--color-border, #E4E4E7); }
+.erl-bild-gast { margin-left: auto; background: #D1FAE5; color: #064E3B; }
+.erl-bild-mail { background: #fff; border: 1px solid var(--color-border, #E4E4E7); }
+.erl-bild-mail-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 0 0 12px; font-size: 15px; color: #52525B; }
+.erl-bild-mail dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; font-size: 15px; }
+.erl-bild-mail dt { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #71717A; padding-top: 2px; }
+.erl-bild-mail dd { margin: 0; color: #27272A; }
+.erl-bild-portal-kopf { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: 600; color: #18181B; }
+.erl-bild-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 999px; background: #B91C1C; color: #fff; font-size: 13px; }
+.erl-bild-badge-null { background: #A1A1AA; }
+.erl-bild-aufgabe { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--color-border, #E4E4E7); font-size: 15px; line-height: 1.45; color: #27272A; }
+.erl-bild-erledigt { color: #71717A; }
+.erl-bild-erledigt strong { text-decoration: line-through; }
+.erl-bild-kasten { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-top: 1px;
+  border-radius: 6px; border: 2px solid #A1A1AA; }
+.erl-bild-kasten-an { background: #15803D; border-color: #15803D; color: #fff; }
+
+/* Weiter und Abschluss */
+.erl-weiter-sektion { padding-block: clamp(32px, 4vw, 56px); }
+.erl-weiter { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 20px; background: #fff;
+  border: 1px solid var(--color-border, #E4E4E7); color: #18181B; text-decoration: none; box-shadow: 0 18px 36px -28px rgba(46,56,73,.45);
+  transition: transform .18s ease, border-color .18s ease; }
+.erl-weiter:hover { transform: translateY(-2px); border-color: rgba(181,76,20,.45); }
+.erl-weiter-text { display: grid; gap: 2px; flex: 1; }
+.erl-weiter-label { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #71717A; }
+.erl-weiter-titel { font-size: 20px; font-weight: 700; }
+.erl-weiter-beschr { font-size: 15px; color: #52525B; }
+.erl-weiter-pfeil { flex: none; color: var(--color-accent, #B54C14); }
+.erl-abschluss { max-width: 44rem; }
+.erl-abschluss-titel { margin: 8px 0 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; color: #18181B; }
+.erl-abschluss-text { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #3F3F46; }
+
+/* Feste Leiste "Erstgespraech buchen", auf jeder Seite */
+.erl-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-border, #E4E4E7); box-shadow: 0 -10px 30px -20px rgba(46,56,73,.35); }
+.erl-leiste-text { font-size: 15px; color: #52525B; }
+.erl-leiste-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: 10px;
+  background: var(--color-accent, #B54C14); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.erl-leiste-knopf:hover { background: var(--color-accent-hover, #963F10); }
+@media (max-width: 639px) {
+  .erl-leiste-text { display: none; }
+  .erl-leiste-knopf { flex: 1; }
+}
+/* Chat-Seite: rechts Platz fuer den Chat-Knopf lassen */
+html.erl-chat-offen .erl-seite-chat .erl-leiste, html.erl-chat-offen body.erl-seite-chat .erl-leiste { right: 96px; border-top-right-radius: 14px; border-right: 1px solid var(--color-border, #E4E4E7); }
+@media (min-width: 640px) { html.erl-chat-offen body.erl-seite-chat .erl-leiste { right: 120px; } }
+.erl-chat-status { margin: 10px 0 0; font-size: 15px; color: #3F3F46; }
+html.menu-offen .erl-leiste { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .erl-kachel, .erl-weiter, .erl-vorschau img { transition: none; }
+  .erl-mail-entwurf.erl-mail-da, .erl-ablauf-tafel { animation: none; }
+}
+
+/* Handy: nichts darf seitlich überlaufen (Design-Prüfung 08.12.2026) */
+.erl-zwei > * { min-width: 0; }
+@media (max-width: 639px) {
+  .erl-karte { padding: 20px; }
+  .erl-nummer { font-size: 21px; white-space: nowrap; }
+  .erl-nummer-icon { margin-right: 8px; }
+}
+
+/* Große Telefon-Kachel am breiten Bildschirm: Beispielfragen statt leerer Fläche */
+.erl-kachel-fragen { display: none; }
+@media (min-width: 1100px) {
+  .erl-kachel-fragen { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .erl-kachel-fragen span { display: block; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.92); font-size: 16px; line-height: 1.4; max-width: 34ch; }
+}
