@@ -311,7 +311,7 @@
     var post = Boolean(init && init.method && init.method.toUpperCase() === 'POST');
 
     if (pfad === '/api/me') {
-      return antwort(200, { kunde: 'Hotel Nanis', kunde_id: 'demo', rolle: 'chef', agentur: false, anliegen: z.anliegen, aufbewahrung_tage: 90 });
+      return antwort(200, { kunde: 'Hotel Nanis', kunde_id: 'demo', rolle: 'chef', agentur: false, anzeige: { person: 'gast', logo: 'logo-nanis.jpg' }, anliegen: z.anliegen, aufbewahrung_tage: 90 });
     }
     if (pfad === '/api/calls') return liste(u.searchParams);
     var m = /^\/api\/calls\/([A-Za-z0-9_-]{1,64})$/.exec(pfad);

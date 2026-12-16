@@ -6,14 +6,14 @@
     '.demo-hinweis button.demo-hilfe-link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;margin-left:.25rem}',
     '.demo-start{position:fixed;inset:0;z-index:1000;background:rgba(15,28,46,.55);display:flex;align-items:center;justify-content:center;padding:1rem}',
     '.demo-start[hidden]{display:none}',
-    '.demo-start-karte{background:#fff;color:var(--text);border-radius:14px;max-width:560px;width:100%;max-height:calc(100vh - 2rem);overflow:auto;padding:1.5rem 1.5rem 1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.3)}',
-    '.demo-start-karte h2{font-size:1.25rem;line-height:1.3;margin:0 0 .5rem;color:var(--primary)}',
+    '.demo-start-karte{background:var(--m-card,#fff);color:var(--m-label,var(--text));border-radius:14px;max-width:560px;width:100%;max-height:calc(100vh - 2rem);overflow:auto;padding:1.5rem 1.5rem 1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.3)}',
+    '.demo-start-karte h2{font-size:1.25rem;line-height:1.3;margin:0 0 .5rem;color:var(--m-label,var(--primary))}',
     '.demo-start-karte p{font-size:.95rem;line-height:1.5;margin:0 0 .75rem}',
     '.demo-start-karte ul{list-style:none;margin:0 0 .9rem;padding:0;display:grid;gap:.45rem}',
-    '.demo-start-karte li{font-size:.9rem;line-height:1.45;padding:.55rem .7rem;border:1px solid var(--border);border-radius:10px;background:var(--bg)}',
-    '.demo-start-karte li strong{color:var(--primary)}',
-    '.demo-start-karte .demo-klein{font-size:.8rem;color:var(--text-muted)}',
-    '.demo-start-knopf{font:inherit;font-weight:600;background:var(--primary);color:#fff;border:0;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer;width:100%}',
+    '.demo-start-karte li{font-size:.9rem;line-height:1.45;padding:.55rem .7rem;border:1px solid var(--m-sep,var(--border));border-radius:10px;background:var(--m-grouped,var(--bg))}',
+    '.demo-start-karte li strong{color:var(--m-label,var(--primary))}',
+    '.demo-start-karte .demo-klein{font-size:.8rem;color:var(--m-label2,var(--text-muted))}',
+    '.demo-start-knopf{font:inherit;font-weight:600;background:var(--m-accent,var(--primary));color:#fff;border:0;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer;width:100%}',
     '.demo-start-knopf:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}',
     '.demo-tipp{position:fixed;z-index:1100;max-width:260px;background:#14233a;color:#fff;font-size:.8rem;line-height:1.4;padding:.5rem .65rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}',
     '.demo-tipp[hidden]{display:none}',
@@ -36,7 +36,7 @@
     '<li><strong>Gespräche:</strong> ein Gespräch anklicken und Zusammenfassung, erfasste Angaben und Wortlaut lesen. Suchen und filtern geht auch.</li>' +
     '<li><strong>Aufgaben:</strong> Rückrufwünsche von Gästen. Klick auf "Erledigt", dann ist die Aufgabe abgehakt.</li>' +
     '<li><strong>Verbrauch:</strong> Telefonminuten und Monatsbericht.</li>' +
-    '<li><strong>Anträge:</strong> Du kannst eine Antwort des Assistenten verbessern lassen. Öffne dazu ein Gespräch und klicke auf "Agent-Antwort verbessern".</li>' +
+    '<li><strong>Änderungswünsche:</strong> Du kannst eine Antwort des Assistenten verbessern lassen. Öffne dazu ein Gespräch und klicke auf "Antwort verbessern lassen".</li>' +
     '<li><strong>Einstellungen:</strong> Mail-Empfänger und Betriebsferien.</li>' +
     '</ul>' +
     '<p class="demo-klein">Alle Gespräche, Personen und Zahlen sind erfunden. Eingaben werden nicht gesendet und sind nach dem Neuladen weg. Am Computer erklärt ein kleiner Hinweis jeden Bereich, wenn du mit der Maus darüber fährst.</p>' +
@@ -67,6 +67,9 @@
 
   var hinweis = document.querySelector('.demo-hinweis');
   if (hinweis) {
+    var hoehe = function () { document.body.style.setProperty('--demo-hoehe', hinweis.offsetHeight + 'px'); };
+    if (window.ResizeObserver) new ResizeObserver(hoehe).observe(hinweis);
+    hoehe();
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'demo-hilfe-link';

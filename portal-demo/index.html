@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:,">
-  <title>Transkript-Portal Demo, Hotel Nanis</title>
+  <title>Kundenportal Demo, Hotel Nanis</title>
   <style>
     :root {
       --primary:       #1e3a5f;
@@ -34,18 +34,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-
-    .demo-hinweis {
-      background: #fff7e0;
-      border-bottom: 1px solid #e6c766;
-      color: #4a3b00;
-      font-size: 0.8125rem;
-      line-height: 1.4;
-      padding: 0.45rem 1rem;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .demo-hinweis a { color: inherit; text-decoration: underline; }
 
     header {
       background: var(--primary);
@@ -179,6 +167,7 @@
       white-space: nowrap;
       letter-spacing: 0.02em;
     }
+
 
     .badge-neutral { background: #eef0f3; color: #1f2937; }
     .badge svg     { vertical-align: -1px; margin-right: 3px; }
@@ -757,10 +746,1187 @@
 
       .transcript-meta { gap: 0.6rem; }
     }
-</style>
+
+    :root {
+      --m-accent: #007aff;
+      --m-accent-soft: rgba(0,122,255,0.10);
+      --m-label: #1d1d1f;
+      --m-label2: rgba(60,60,67,0.72);
+      --m-label3: rgba(60,60,67,0.45);
+      --m-sep: rgba(60,60,67,0.14);
+      --m-fill: rgba(120,120,128,0.12);
+      --m-fill2: rgba(120,120,128,0.08);
+      --m-window: #ffffff;
+      --m-grouped: #f5f5f7;
+      --m-card: #ffffff;
+      --m-card-edge: rgba(0,0,0,0.06);
+      --m-glass: rgba(255,255,255,0.46);
+      --m-glass-edge: rgba(255,255,255,0.75);
+      --m-glass-shadow: 0 10px 40px rgba(20,30,60,0.12), 0 1px 3px rgba(20,30,60,0.08);
+      --m-bubble-agent: #e9e9eb;
+      --m-green: #248a3d;  --m-green-bg: rgba(52,199,89,0.16);
+      --m-red: #d70015;    --m-red-bg: rgba(255,59,48,0.12);
+      --m-orange: #c93400; --m-orange-bg: rgba(255,149,0,0.16);
+      --m-wall:
+        radial-gradient(60% 50% at 0% 0%, rgba(90,200,250,0.55), transparent 70%),
+        radial-gradient(70% 60% at 0% 100%, rgba(175,130,255,0.45), transparent 70%),
+        radial-gradient(50% 40% at 30% 55%, rgba(255,190,150,0.45), transparent 70%),
+        linear-gradient(180deg, #e8eef8, #efe9f6);
+
+      --primary: var(--m-accent);
+      --primary-light: var(--m-accent);
+      --bg: var(--m-grouped);
+      --sidebar-bg: var(--m-window);
+      --border: var(--m-sep);
+      --text: var(--m-label);
+      --text-muted: var(--m-label2);
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --m-accent: #0a84ff;
+        --m-accent-soft: rgba(10,132,255,0.18);
+        --m-label: #f5f5f7;
+        --m-label2: rgba(235,235,245,0.64);
+        --m-label3: rgba(235,235,245,0.34);
+        --m-sep: rgba(255,255,255,0.10);
+        --m-fill: rgba(120,120,128,0.28);
+        --m-fill2: rgba(120,120,128,0.18);
+        --m-window: #1e1e20;
+        --m-grouped: #161618;
+        --m-card: #242426;
+        --m-card-edge: rgba(255,255,255,0.06);
+        --m-glass: rgba(44,44,48,0.52);
+        --m-glass-edge: rgba(255,255,255,0.16);
+        --m-glass-shadow: 0 10px 40px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.4);
+        --m-bubble-agent: #3a3a3c;
+        --m-green: #30d158;  --m-green-bg: rgba(48,209,88,0.18);
+        --m-red: #ff6961;    --m-red-bg: rgba(255,69,58,0.18);
+        --m-orange: #ffb340; --m-orange-bg: rgba(255,159,10,0.18);
+        --m-wall:
+          radial-gradient(60% 50% at 0% 0%, rgba(10,132,255,0.45), transparent 70%),
+          radial-gradient(70% 60% at 0% 100%, rgba(120,70,220,0.45), transparent 70%),
+          radial-gradient(50% 40% at 30% 55%, rgba(255,120,80,0.25), transparent 70%),
+          linear-gradient(180deg, #14161c, #1a1520);
+      }
+    }
+
+    html { background: var(--m-wall); background-attachment: fixed; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 13px;
+      letter-spacing: -0.003em;
+      background: transparent;
+      color: var(--m-label);
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto auto;
+    }
+    ::selection { background: var(--m-accent-soft); }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 10px; left: 10px; bottom: 10px;
+      width: 244px;
+      border-radius: 22px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 40%),
+        var(--m-glass);
+      -webkit-backdrop-filter: blur(40px) saturate(1.9);
+      backdrop-filter: blur(40px) saturate(1.9);
+      box-shadow:
+        inset 0 0 0 0.5px var(--m-glass-edge),
+        inset 0 1px 0 var(--m-glass-edge),
+        var(--m-glass-shadow);
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      body::before {
+        background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 40%), var(--m-glass);
+      }
+    }
+
+    header { display: contents; }
+    .header-logo {
+      grid-column: 1; grid-row: 1;
+      position: relative; z-index: 1;
+      padding: 26px 26px 14px 26px;
+      gap: 10px;
+      color: var(--m-label);
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .header-name { font-size: 13px; font-weight: 700; color: var(--m-label); letter-spacing: -0.01em; }
+    .header-sub { font-size: 11px; color: var(--m-label2); margin-top: 1px; }
+    .rolle-anzeige { color: var(--m-label2); }
+
+    .header-right {
+      grid-column: 1; grid-row: 4;
+      position: relative; z-index: 1;
+      margin: 0 26px 4px;
+      padding: 10px 0 0;
+      border-top: 0.5px solid var(--m-sep);
+      color: var(--m-label2) !important;
+      font-size: 11px;
+      gap: 8px;
+      opacity: 1;
+    }
+    .header-right strong { color: var(--m-label); font-weight: 600; }
+    .header-right:hover { opacity: 0.8; }
+    .agentur-logo { height: 18px; width: auto; }
+    .agentur-logo .logo-grund { fill: #2E3849; }
+    @media (prefers-color-scheme: dark) { .agentur-logo .logo-grund { fill: #FFFFFF; } }
+
+    footer {
+      grid-column: 1; grid-row: 5;
+      position: relative; z-index: 1;
+      background: none;
+      border: none;
+      text-align: left;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--m-label3);
+      padding: 2px 26px 24px;
+    }
+    footer a { color: var(--m-label2); text-decoration: none; }
+    footer a:hover { color: var(--m-accent); }
+
+    .reiter {
+      grid-column: 1; grid-row: 2;
+      position: relative; z-index: 1;
+      background: none;
+      border: none;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 18px;
+      align-self: start;
+    }
+    .reiter::before {
+      content: 'Portal';
+      font-size: 11px; font-weight: 600;
+      color: var(--m-label3);
+      padding: 4px 10px 6px;
+    }
+    .reiter button {
+      display: flex; align-items: center; gap: 9px;
+      width: 100%;
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13px; font-weight: 500;
+      color: var(--m-label);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+    .reiter button:hover { background: var(--m-fill2); color: var(--m-label); }
+    .reiter button.aktiv {
+      background: var(--m-fill);
+      color: var(--m-label);
+      box-shadow: none;
+    }
+    .reiter button::before {
+      content: '';
+      width: 17px; height: 17px; flex-shrink: 0;
+      background: var(--m-accent);
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+    }
+    .reiter button:focus-visible { outline: 3px solid var(--m-accent-soft); outline-offset: 0; }
+    .reiter-zahl {
+      margin-left: auto;
+      background: none;
+      color: var(--m-label2);
+      font-size: 12px; font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      padding: 0; min-width: 0;
+    }
+    [data-seite="uebersicht"]    { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9'><rect x='3.5' y='3.5' width='7' height='7' rx='2'/><rect x='13.5' y='3.5' width='7' height='7' rx='2'/><rect x='3.5' y='13.5' width='7' height='7' rx='2'/><rect x='13.5' y='13.5' width='7' height='7' rx='2'/></svg>"); }
+    [data-seite="gespraeche"]    { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'><path d='M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4A3.5 3.5 0 0 1 4 12.5z'/></svg>"); }
+    [data-seite="aufgaben"]      { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M8.3 12.3l2.5 2.5 5-5.3'/></svg>"); }
+    [data-seite="verbrauch"]     { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'><path d='M5 20V12M10 20V6M15 20v-9M20 20V4'/></svg>"); }
+    [data-seite="antraege"]      { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'><path d='M21 3L3 10.5l7 2.5 2.5 7z'/><path d='M10 13l5-5'/></svg>"); }
+    [data-seite="einstellungen"] { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9'><circle cx='12' cy='12' r='3'/><path d='M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7'/><circle cx='12' cy='12' r='6.3'/></svg>"); }
+    [data-seite="agentur"]       { --icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'><path d='M4 21V6l8-3v18M12 9l8 3v9M2.5 21h19M7 8.5h2M7 12h2M7 15.5h2M15 14h2M15 17h2'/></svg>"); }
+
+    .layout, .verbrauch-seite {
+      grid-column: 2; grid-row: 1 / -1;
+      min-height: 0;
+    }
+    .layout { background: var(--m-window); }
+    .verbrauch-seite {
+      background: var(--m-grouped);
+      padding: 28px 32px 40px;
+      gap: 16px;
+    }
+
+    .sidebar {
+      width: 330px;
+      background: var(--m-window);
+      border-right: 0.5px solid var(--m-sep);
+    }
+    .sidebar-head { border: none; padding: 26px 20px 10px; }
+    .sidebar-label, .summary-label, .chat-label, .angabe-titel, .karte-titel {
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+    .sidebar-label { font-size: 22px; font-weight: 700; color: var(--m-label); }
+    .call-count {
+      background: none; color: var(--m-label2);
+      font-size: 13px; font-weight: 500; padding: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .suchzeile { padding: 0 16px 8px; border: none; }
+    .suchfeld {
+      background: var(--m-fill);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: none;
+    }
+    .suchfeld svg { stroke: var(--m-label2); }
+    .suchfeld input { font-size: 13px; color: var(--m-label); background: transparent; }
+    .suchfeld input::placeholder { color: var(--m-label3); }
+    .suchfeld:focus-within { box-shadow: 0 0 0 3.5px var(--m-accent-soft); }
+
+    .filter-bar, .art-wahl {
+      margin: 0 16px 8px;
+      padding: 2px;
+      gap: 0;
+      background: var(--m-fill);
+      border: none;
+      border-radius: 9px;
+    }
+    .filter-btn, .art-wahl button {
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--m-label);
+      font-size: 12px; font-weight: 500;
+      padding: 4px 6px;
+    }
+    .filter-btn:hover { background: transparent; }
+    .filter-btn.active, .art-wahl button.aktiv {
+      background: var(--m-card);
+      color: var(--m-label);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04);
+    }
+    .auswahlzeile { padding: 0 16px 6px; border: none; gap: 6px; }
+    .auswahl {
+      background-color: var(--m-fill);
+      border: none;
+      border-radius: 8px;
+      color: var(--m-label);
+      font-size: 12px;
+    }
+    .auswahl.aktiv { background-color: var(--m-accent-soft); color: var(--m-accent); }
+    .kurz-schalter {
+      border: none;
+      padding: 4px 20px 10px;
+      font-size: 12px;
+      color: var(--m-label2);
+    }
+    input[type="checkbox"] { accent-color: var(--m-accent); }
+    .sidebar-list { border-top: 0.5px solid var(--m-sep); padding: 6px 8px; }
+    .call-item {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 1px;
+      position: relative;
+    }
+    .call-item + .call-item::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 12px; right: 12px;
+      border-top: 0.5px solid var(--m-sep);
+    }
+    .call-item:hover { background: var(--m-fill2); }
+    .call-item.active { background: var(--m-accent); color: #fff; border: none; }
+    .call-item.active::before, .call-item.active + .call-item::before { display: none; }
+    .call-item.active .call-time,
+    .call-item.active .call-duration { color: rgba(255,255,255,0.8); }
+    .call-item.active .badge { background: rgba(255,255,255,0.22); color: #fff; }
+    .call-item-row1 { margin-bottom: 6px; }
+    .call-guest { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .call-time, .call-duration { font-size: 11.5px; color: var(--m-label2); font-variant-numeric: tabular-nums; }
+
+    .badge {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-neutral { background: var(--m-fill); color: var(--m-label); }
+    .badge-geloest { background: var(--m-green-bg) !important; color: var(--m-green) !important; }
+    .badge-nichtgeloest { background: var(--m-red-bg) !important; color: var(--m-red) !important; }
+    .badge-offenefrage { background: var(--m-orange-bg) !important; color: var(--m-orange) !important; }
+
+    .transcript-area { background: var(--m-window); }
+    .transcript-placeholder { color: var(--m-label3); }
+    .placeholder-icon { background: var(--m-fill2); border: none; }
+    .transcript-header {
+      background: var(--m-window);
+      border-bottom: 0.5px solid var(--m-sep);
+      padding: 26px 32px 16px;
+    }
+    .transcript-header h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .transcript-meta { font-size: 12px; color: var(--m-label2); }
+    .transcript-meta a, .tel-zeile a { color: var(--m-accent); }
+    .transcript-scroll { background: var(--m-window); padding: 24px 32px 40px; }
+
+    .summary-box {
+      background: var(--m-accent-soft);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .summary-label { font-size: 12px; font-weight: 600; color: var(--m-accent); }
+    .summary-label::before { content: '✦ '; }
+    .summary-text { font-size: 13.5px; line-height: 1.5; color: var(--m-label); }
+    .angaben-box {
+      background: var(--m-grouped);
+      border: none;
+      border-radius: 16px;
+    }
+    .angabe-titel { font-size: 11px; font-weight: 500; color: var(--m-label2); }
+    .angabe-wert { font-size: 13px; font-weight: 500; color: var(--m-label); }
+    .chat-label { font-size: 12px; font-weight: 600; color: var(--m-label2); }
+
+    .bubble {
+      border-radius: 18px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      box-shadow: none;
+      border: none;
+    }
+    .bubble.agent { background: var(--m-bubble-agent); color: var(--m-label); border-bottom-left-radius: 6px; }
+    .bubble.user  { background: var(--m-accent); color: #fff; border-bottom-right-radius: 6px; }
+    .bubble-meta { font-size: 10.5px; color: var(--m-label3); }
+
+    .abhaken-knopf, .verbessern-knopf, .knopf-leise {
+      font: inherit;
+      font-size: 12.5px; font-weight: 500;
+      border-radius: 999px;
+      padding: 5px 14px;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s, background 0.15s;
+    }
+    .abhaken-knopf {
+      background: var(--m-accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .abhaken-knopf:hover { filter: brightness(1.08); }
+    .abhaken-knopf:disabled { background: var(--m-fill); color: var(--m-label3); box-shadow: none; }
+    .verbessern-knopf, .knopf-leise {
+      background: var(--m-card);
+      color: var(--m-label);
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .verbessern-knopf:hover, .knopf-leise:hover { background: var(--m-grouped); }
+
+    .antrag-form textarea, .ferien-form input, .empf-neu input,
+    .verbrauch-seite input[type="text"], .verbrauch-seite input[type="email"], .verbrauch-seite input[type="date"] {
+      font: inherit; font-size: 13px;
+      background: var(--m-card);
+      color: var(--m-label);
+      border: 0.5px solid rgba(0,0,0,0.16);
+      border-radius: 9px;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.04);
+    }
+    .antrag-form textarea:focus, .ferien-form input:focus, .empf-neu input:focus {
+      outline: none;
+      border-color: var(--m-accent);
+      box-shadow: 0 0 0 3.5px var(--m-accent-soft);
+    }
+
+    .karte {
+      background: var(--m-card);
+      border: none;
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 0 0 0.5px var(--m-card-edge), 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .karte-titel { font-size: 13px; font-weight: 600; color: var(--m-label2); }
+    .kacheln { gap: 14px; }
+    .grosse-zahl, .kachel-zahl {
+      font-family: ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--m-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .kachel-zahl { font-size: 34px; line-height: 1.1; }
+    .kachel-zahl.leise { color: var(--m-label3); }
+    .zahl-zusatz, .hinweis-text { color: var(--m-label2); }
+    .kachel-balken, .balken-huelle { background: var(--m-fill); border-radius: 999px; }
+    .kachel-balken span, .balken { background: var(--m-accent); border-radius: 999px; }
+    .balken.warnung { background: #ff9f0a; }
+    .balken.voll { background: #ff3b30; }
+    .kachel-link { color: var(--m-accent); text-decoration: none; font-weight: 500; }
+    .kachel-link:hover { text-decoration: underline; }
+    .verlauf-saeule { background: var(--m-fill); border-radius: 6px 6px 3px 3px; }
+    .verlauf-saeule.jetzt { background: var(--m-accent); }
+    .verlauf-wert, .verlauf-name { color: var(--m-label2); }
+
+    .status-marke { border-radius: 999px; font-weight: 600; font-size: 11px; }
+
+    .loading-overlay { background: color-mix(in srgb, var(--m-window) 80%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    .spinner { border-color: var(--m-fill); border-top-color: var(--m-accent); }
+    .loading-text { color: var(--m-label2); }
+
+    @media (prefers-reduced-transparency: reduce) {
+      body::before { background: var(--m-window); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+
+
+    .verbrauch-seite > div:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+    #uebersicht-inhalt > .karte:first-child,
+    #aufgaben-inhalt > .karte:first-child,
+    #antraege-inhalt > .karte:first-child,
+    #einstellungen-inhalt > .karte:first-child,
+    #agentur-inhalt > .karte:first-child {
+      background: none; box-shadow: none; padding: 2px 2px 8px; gap: 6px;
+    }
+    #uebersicht-inhalt > .karte:first-child > .karte-titel,
+    #aufgaben-inhalt > .karte:first-child > .karte-titel,
+    #antraege-inhalt > .karte:first-child > .karte-titel,
+    #einstellungen-inhalt > .karte:first-child > .karte-titel,
+    #agentur-inhalt > .karte:first-child > .karte-titel {
+      font-size: 26px; font-weight: 700; letter-spacing: -0.022em; color: var(--m-label);
+    }
+    .verbrauch-seite a, .transcript-area a { color: var(--m-accent); text-decoration: none; }
+    .verbrauch-seite a:hover, .transcript-area a:hover { text-decoration: underline; }
+    .verbrauch-seite .knopf-leise, .verbrauch-seite .knopf-leise:hover { text-decoration: none; color: var(--m-label); }
+    .call-item.active .badge { background: rgba(255,255,255,0.24) !important; color: #fff !important; }
+    .status-marke { padding: 2px 8px; letter-spacing: 0; }
+    .status-offen, .status-in_arbeit, .status-wartet, .status-geplant { background: var(--m-orange-bg) !important; color: var(--m-orange) !important; }
+    .status-erledigt, .status-aktiv, .status-bestaetigt, .status-uebertragen { background: var(--m-green-bg) !important; color: var(--m-green) !important; }
+    .status-abgelehnt, .status-abgelaufen { background: var(--m-red-bg) !important; color: var(--m-red) !important; }
+    .status-unbekannt { background: var(--m-fill) !important; color: var(--m-label2) !important; }
+    .verlauf-saeule { background: var(--m-accent-soft); }
+    .karte summary { color: var(--m-label); cursor: pointer; }
+
+
+    .begruendung-box {
+      background: var(--m-red-bg) !important;
+      border: none !important;
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .begruendung-box .summary-label { color: var(--m-red); }
+    .begruendung-box .summary-label::before { content: ''; }
+
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --m-label: #f5f5f7;
+        --m-label2: rgba(235,235,245,0.74);
+        --m-label3: rgba(235,235,245,0.50);
+        --m-sep: rgba(255,255,255,0.12);
+        --m-window: #2a2a2d;
+        --m-list: #222225;
+        --m-grouped: #1f1f22;
+        --m-card: #38383c;
+        --m-card-edge: rgba(255,255,255,0.10);
+        --m-bubble-agent: #45454a;
+        --m-accent-soft: rgba(10,132,255,0.22);
+      }
+    }
+    :root { --m-list: #fbfbfd; }
+
+    .sidebar, .sidebar-list { background: var(--m-list); }
+    .sidebar { border-right: 0.5px solid var(--m-sep); }
+
+    .transcript-header { box-shadow: 0 0.5px 0 var(--m-sep); border-bottom: none; }
+    .transcript-meta { row-gap: 8px; }
+
+    .summary-box, .angaben-box, .begruendung-box {
+      box-shadow: 0 0 0 0.5px var(--m-card-edge);
+      margin-bottom: 4px;
+    }
+    .summary-box { background: var(--m-accent-soft); box-shadow: 0 0 0 0.5px rgba(10,132,255,0.35); }
+    .angaben-box {
+      background: var(--m-card);
+      padding: 14px 18px;
+      gap: 14px 28px;
+    }
+    .angabe-titel { color: var(--m-label3); margin-bottom: 2px; }
+    .angabe-wert { font-size: 13.5px; }
+
+    .chat-label {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 10px;
+      color: var(--m-label2);
+    }
+    .chat-label::after { content: ''; flex: 1; border-top: 0.5px solid var(--m-sep); }
+
+    .bubble-meta { color: var(--m-label3); font-size: 11px; }
+
+    @media (prefers-color-scheme: dark) {
+      .verbessern-knopf, .knopf-leise {
+        background: rgba(255,255,255,0.12);
+        box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.15);
+      }
+      .verbessern-knopf:hover, .knopf-leise:hover { background: rgba(255,255,255,0.18); }
+      .badge-neutral { background: rgba(255,255,255,0.12); }
+      .karte { box-shadow: 0 0 0 0.5px var(--m-card-edge), 0 2px 8px rgba(0,0,0,0.25); }
+      .call-item:hover { background: rgba(255,255,255,0.06); }
+      .suchfeld, .auswahl, .filter-bar { background: rgba(255,255,255,0.09); }
+      .filter-btn.active { background: #5a5a5f; }
+    }
+
+
+    @media (prefers-color-scheme: dark) {
+      :root { --m-list: #222225; }
+      .antrag-form textarea, .ferien-form input, .empf-neu input,
+      .verbrauch-seite input[type="text"], .verbrauch-seite input[type="email"], .verbrauch-seite input[type="date"] {
+        background: rgba(0,0,0,0.28);
+        border-color: rgba(255,255,255,0.14);
+      }
+    }
+
+
+    @media (prefers-color-scheme: light) { .angaben-box { background: var(--m-grouped); } }
+
+
+    html { font-size: 17px; }
+    body { font-size: 15px; }
+    :root {
+      --m-list: #f2f2f6;
+      --m-list-card: #ffffff;
+      --m-bubble-agent: #f0f0f3;
+      --m-bubble-user: #dcebff;
+      --m-bubble-user-text: #0a3d7a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --m-list: #1c1c1f;
+        --m-list-card: #2e2e32;
+        --m-bubble-agent: #505056;
+        --m-bubble-user: #3d7fd6;
+        --m-bubble-user-text: #ffffff;
+      }
+    }
+
+    .header-logo { padding: 26px 24px 16px 24px; gap: 12px; }
+    .logo-mark { width: 40px; height: 40px; border-radius: 10px; }
+    .header-name { font-size: 16px; }
+    .header-sub { font-size: 12.5px; }
+    .header-right { font-size: 12.5px; }
+    footer { font-size: 12px; }
+
+    .reiter { gap: 5px; padding: 6px 16px; }
+    .reiter::before { font-size: 12.5px; padding: 4px 8px 6px; }
+    .reiter button {
+      font-size: 15px; font-weight: 500;
+      padding: 8px 10px;
+      gap: 12px;
+      border-radius: 12px;
+      min-height: 44px;
+    }
+    .reiter button.aktiv {
+      font-weight: 600;
+      background: rgba(255,255,255,0.78);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      .reiter button.aktiv { background: rgba(255,255,255,0.16); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.2), 0 1px 3px rgba(0,0,0,0.3); }
+    }
+    .reiter-zahl { font-size: 14px; }
+    @media (min-width: 769px) {
+      .reiter button { position: relative; }
+      .reiter button::before {
+        width: 28px; height: 28px;
+        border-radius: 8px;
+        background: var(--tile, #8e8e93);
+        -webkit-mask: none; mask: none;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 1px 2px rgba(0,0,0,0.12);
+      }
+      .reiter button::after {
+        content: '';
+        position: absolute;
+        left: 16px; top: 50%;
+        width: 16px; height: 16px;
+        transform: translateY(-50%);
+        background: #fff;
+        -webkit-mask: var(--icon) center / contain no-repeat;
+        mask: var(--icon) center / contain no-repeat;
+      }
+    }
+    [data-seite="uebersicht"]    { --tile: #007aff; }
+    [data-seite="gespraeche"]    { --tile: #34c759; }
+    [data-seite="aufgaben"]      { --tile: #ff9500; }
+    [data-seite="verbrauch"]     { --tile: #af52de; }
+    [data-seite="antraege"]      { --tile: #5856d6; }
+    [data-seite="einstellungen"] { --tile: #8e8e93; }
+    [data-seite="agentur"]       { --tile: #30b0c7; }
+
+    .sidebar { width: 370px; }
+    .sidebar-label { font-size: 26px; }
+    .call-count { font-size: 15px; }
+    .suchfeld { padding: 8px 14px; }
+    .suchfeld input { font-size: 15px; }
+    .filter-btn, .art-wahl button { font-size: 14px; padding: 6px 6px; }
+    .auswahl { font-size: 14px; padding-top: 6px; padding-bottom: 6px; }
+    .kurz-schalter { font-size: 14px; }
+    .sidebar-list { padding: 12px 14px 20px; border-top: none; }
+    .call-item {
+      background: var(--m-list-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 0 0.5px var(--m-card-edge), 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .call-item + .call-item::before { display: none; }
+    .call-item:hover { background: var(--m-list-card); box-shadow: 0 0 0 0.5px var(--m-card-edge), 0 4px 12px rgba(0,0,0,0.08); }
+    .call-item.active { background: var(--m-accent); box-shadow: 0 4px 14px rgba(0,122,255,0.30); }
+    .ci-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .ci-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .ci-anliegen { font-size: 14px; color: var(--m-label2); margin-top: 2px; }
+    .ci-anliegen:empty { display: none; }
+    .call-item.active .ci-anliegen { color: rgba(255,255,255,0.85); }
+    .call-item-row2 { margin-top: 10px; gap: 6px; }
+    .call-time { font-size: 13px; }
+    .call-duration { font-size: 13px; margin-left: auto; }
+    .badge { font-size: 12.5px; padding: 3px 9px; }
+    .list-status { font-size: 13px; }
+
+    .transcript-header { padding: 28px 36px 18px; }
+    .transcript-header h2 { font-size: 24px; }
+    .transcript-meta { font-size: 14px; }
+    .transcript-scroll { padding: 26px 36px 48px; }
+    .summary-label { font-size: 14px; }
+    .summary-text { font-size: 16px; line-height: 1.55; }
+    .begruendung-box { font-size: 16px; line-height: 1.55; }
+    .angabe-titel { font-size: 12.5px; }
+    .angabe-wert { font-size: 16px; }
+    .chat-label { font-size: 14px; }
+    .bubble { font-size: 16px; line-height: 1.45; padding: 10px 16px; border-radius: 20px; }
+    .bubble.agent { background: var(--m-bubble-agent); color: var(--m-label); border-bottom-left-radius: 6px; }
+    .bubble.user  { background: var(--m-bubble-user); color: var(--m-bubble-user-text); border-bottom-right-radius: 6px; }
+    .bubble-meta { font-size: 12.5px; }
+    .abhaken-knopf, .verbessern-knopf, .knopf-leise { font-size: 14.5px; padding: 7px 16px; }
+
+    .verbrauch-seite { padding: 32px 36px 48px; }
+    .karte { padding: 20px 22px; }
+    .karte-titel { font-size: 15px; }
+    #uebersicht-inhalt > .karte:first-child > .karte-titel,
+    #aufgaben-inhalt > .karte:first-child > .karte-titel,
+    #antraege-inhalt > .karte:first-child > .karte-titel,
+    #einstellungen-inhalt > .karte:first-child > .karte-titel,
+    #agentur-inhalt > .karte:first-child > .karte-titel { font-size: 30px; }
+    .hinweis-text, .karte { font-size: 15px; line-height: 1.5; }
+    .kachel-zahl { font-size: 42px; }
+    .grosse-zahl { font-size: 52px; }
+    .zahl-zusatz { font-size: 17px; }
+    .anliegen-zeile { font-size: 15px; grid-template-columns: 10rem 1fr 2rem; }
+    .kachel-link { font-size: 15px; }
+    .empf-zeile { font-size: 15px; }
+    .verlauf-wert { font-size: 16px; font-weight: 600; color: var(--m-label); }
+    .verlauf-name { font-size: 14px; }
+    .status-marke { font-size: 12.5px; padding: 3px 9px; }
+    .antrag-form textarea, .ferien-form input, .empf-neu input,
+    .verbrauch-seite input[type="text"], .verbrauch-seite input[type="email"], .verbrauch-seite input[type="date"] { font-size: 15px; padding: 8px 12px; }
+    .antrag-form label, .ferien-form label { font-size: 14px; }
+
+    @media (max-width: 768px) {
+      .reiter button { font-size: 11px; min-height: 0; gap: 3px; }
+      .reiter button.aktiv { background: var(--m-fill); box-shadow: none; }
+      .sidebar { width: 100%; }
+      .sidebar-list { padding: 10px 12px 16px; }
+      .verbrauch-seite { padding: 20px 16px 24px; }
+      .transcript-header { padding: 18px 16px 12px; }
+      .transcript-scroll { padding: 16px; }
+    }
+
+
+    .header-logo { padding: 26px 20px 16px 22px; align-items: flex-start; }
+    .logo-mark { width: 38px; height: 38px; flex-shrink: 0; }
+    .header-sub { white-space: nowrap; }
+    .rolle-anzeige:empty { display: none; }
+    .rolle-anzeige {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--m-fill);
+      color: var(--m-label);
+      font-size: 11.5px; font-weight: 600;
+      line-height: 1.5;
+    }
+
+
+    .anliegen-zeile { grid-template-columns: minmax(0, 1fr) minmax(60px, 38%) 1.6rem; gap: 10px; }
+    .anliegen-zeile > *:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+    .anliegen-zeile { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; column-gap: 10px; margin-bottom: 4px; }
+    .anliegen-zeile > *:first-child { grid-column: 1; grid-row: 1; white-space: normal; overflow: visible; }
+    .anliegen-zeile > b { grid-column: 2; grid-row: 1; }
+    .anliegen-zeile > .kachel-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; }
+
+
+    .karte-titel-gross { font-size: 19px !important; font-weight: 700; color: var(--m-label) !important; letter-spacing: -0.015em; }
+    .karten-frage { font-size: 15px; font-weight: 500; color: var(--m-label); margin-top: -4px; }
+    .empf-ueberschrift { font-size: 12.5px; font-weight: 600; color: var(--m-label3); margin-top: 6px; }
+    .kleingedrucktes { font-size: 13px; line-height: 1.45; color: var(--m-label3); }
+    .wichtig-kasten {
+      background: var(--m-orange-bg);
+      color: var(--m-label);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14.5px; line-height: 1.45;
+    }
+    .wichtig-kasten b { color: var(--m-orange); }
+    .status-keine { background: var(--m-fill) !important; color: var(--m-label2) !important; }
+    .status-marke + .status-marke { margin-left: 6px; }
+    .ablauf { list-style: none; counter-reset: schritt; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 4px 0 2px; padding: 0; }
+    .ablauf li {
+      counter-increment: schritt;
+      background: var(--m-grouped);
+      border-radius: 14px;
+      padding: 14px 16px 14px 52px;
+      position: relative;
+      font-size: 14.5px; line-height: 1.45; color: var(--m-label2);
+    }
+    .ablauf li b { display: block; color: var(--m-label); font-size: 15px; margin-bottom: 2px; }
+    .ablauf li::before {
+      content: counter(schritt);
+      position: absolute; left: 14px; top: 14px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--tile, #5856d6); color: #fff;
+      font-size: 14px; font-weight: 700; line-height: 26px; text-align: center;
+    }
+    @media (prefers-color-scheme: dark) { .ablauf li { background: rgba(255,255,255,0.06); } }
+    @media (max-width: 900px) { .ablauf { grid-template-columns: 1fr; } }
+
+    @media (max-width: 768px) {
+      html { background: var(--m-window); }
+      body { display: block; padding-bottom: 96px; background: var(--m-window); }
+      body::before { display: none; }
+      header {
+        display: flex;
+        position: sticky; top: 0; z-index: 50;
+        height: auto;
+        padding: 10px 16px;
+        background: color-mix(in srgb, var(--m-window) 72%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.8);
+        backdrop-filter: blur(24px) saturate(1.8);
+        border-bottom: 0.5px solid var(--m-sep);
+        box-shadow: none;
+      }
+      .header-logo { padding: 0; }
+      .header-right { margin: 0; padding: 0; border: none; }
+      .header-right span { display: none; }
+      .reiter {
+        position: fixed;
+        left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom));
+        z-index: 60;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+        padding: 6px;
+        border-radius: 30px;
+        background: var(--m-glass);
+        -webkit-backdrop-filter: blur(30px) saturate(1.9);
+        backdrop-filter: blur(30px) saturate(1.9);
+        box-shadow: inset 0 0 0 0.5px var(--m-glass-edge), inset 0 1px 0 var(--m-glass-edge), var(--m-glass-shadow);
+        overflow-x: auto;
+      }
+      .reiter::before { display: none; }
+      .reiter button {
+        flex-direction: column;
+        gap: 3px;
+        width: auto; flex: 1 1 0;
+        min-width: 52px;
+        padding: 7px 2px 6px;
+        border-radius: 22px;
+        font-size: 10px; font-weight: 500;
+        color: var(--m-label2);
+        text-align: center;
+        position: relative;
+      }
+      .reiter button::before { width: 22px; height: 22px; background: var(--m-label2); }
+      .reiter button.aktiv { background: var(--m-fill); color: var(--m-accent); }
+      .reiter button.aktiv::before { background: var(--m-accent); }
+      .reiter-zahl {
+        position: absolute; top: 2px; left: calc(50% + 6px);
+        background: #ff3b30; color: #fff;
+        font-size: 10px; font-weight: 600;
+        min-width: 16px; height: 16px; line-height: 16px;
+        border-radius: 999px; padding: 0 4px;
+      }
+      .verbrauch-seite { padding: 20px 16px 24px; }
+      .sidebar { width: 100%; border: none; }
+      .sidebar-head { padding: 18px 16px 8px; }
+      .sidebar-label { font-size: 28px; }
+      .transcript-header { padding: 18px 16px 12px; }
+      .transcript-scroll { padding: 16px; }
+      footer { text-align: center; padding: 12px 16px; }
+    }
+
+
+    :root {
+      --m-accent: #0066cc;
+      --m-accent-fill: #0066cc;
+      --m-accent-soft: rgba(0,102,204,0.10);
+      --m-focus: #0066cc;
+      --m-label2: #55555b;
+      --m-label3: #6b6b72;
+      --m-green: #1b7a36;
+      --m-red: #c4000f;
+      --m-orange: #a63d00;
+      --m-red-fill: #d70015;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --m-accent: #5eaeff;
+        --m-accent-fill: #0a6fd8;
+        --m-accent-soft: rgba(10,132,255,0.22);
+        --m-focus: #5eaeff;
+        --m-label2: rgba(235,235,245,0.80);
+        --m-label3: rgba(235,235,245,0.66);
+        --m-green: #4ade80;
+        --m-red: #ff9690;
+        --m-orange: #ffb340;
+        --m-red-fill: #d70015;
+        --m-bubble-user: #2a64b5;
+      }
+    }
+
+    .abhaken-knopf { background: var(--m-accent-fill); }
+    .abhaken-knopf.verbessern-knopf { background: var(--m-card); color: var(--m-label); }
+    @media (prefers-color-scheme: dark) {
+      .abhaken-knopf.verbessern-knopf { background: rgba(255,255,255,0.12); }
+    }
+    .call-item.active { background: var(--m-accent-fill); box-shadow: 0 4px 14px rgba(0,80,170,0.28); }
+    .call-item.active, .call-item.active .call-time, .call-item.active .call-duration,
+    .call-item.active .ci-anliegen { color: #fff; }
+    .call-item.active .badge { background: rgba(0,0,0,0.22) !important; color: #fff !important; }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--m-accent-fill); }
+
+    footer, .reiter::before, .header-sub { color: var(--m-label2); }
+    footer a { color: var(--m-label); text-decoration: underline; text-underline-offset: 2px; }
+    .bubble-meta, .transcript-placeholder, .angabe-titel, .empf-ueberschrift,
+    .kleingedrucktes, .kachel-zahl.leise, .suchfeld input::placeholder { color: var(--m-label2); }
+    .abhaken-knopf:disabled { color: var(--m-label2); }
+
+    @media (prefers-color-scheme: light) {
+      footer, .header-sub, .header-right, .reiter::before { color: #3c3c43 !important; }
+    }
+
+    .reiter-zahl {
+      background: var(--m-red-fill); color: #fff;
+      border-radius: 999px; padding: 1px 8px; min-width: 24px;
+      font-size: 13px; font-weight: 700; text-align: center; line-height: 1.5;
+    }
+
+    :focus-visible { outline: 3px solid var(--m-focus); outline-offset: 2px; }
+    .reiter button:focus-visible { outline: 3px solid var(--m-focus); outline-offset: 1px; }
+    .call-item:focus-visible { outline: 3px solid var(--m-focus); outline-offset: 2px; }
+    .antrag-form textarea:focus, .antrag-form select:focus, .ferien-form input:focus, .empf-neu input:focus {
+      outline: none; border-color: var(--m-focus); box-shadow: 0 0 0 3px var(--m-focus);
+    }
+    .suchfeld input:focus-visible { outline: none; }
+    .suchfeld:focus-within { box-shadow: 0 0 0 3px var(--m-focus); }
+    .auswahl:focus-visible { outline: 3px solid var(--m-focus); outline-offset: 1px; }
+
+    .verbrauch-seite a, .transcript-area a, .tel-zeile a {
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    }
+    .kachel-link::after { content: ' ›'; }
+    .kachel-link { text-align: left; }
+
+    .antrag-form select {
+      font: inherit; font-size: 15px;
+      background: var(--m-card); color: var(--m-label);
+      border: 0.5px solid rgba(0,0,0,0.16); border-radius: 9px;
+      padding: 8px 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .antrag-form select { background: rgba(0,0,0,0.28); border-color: rgba(255,255,255,0.14); }
+    }
+    .abhaken-fehler, .empf-meldung.fehler { color: var(--m-red); font-weight: 600; font-size: 14.5px; }
+    .empf-meldung { font-size: 14.5px; }
+    .antrag-warnung {
+      background: var(--m-orange-bg); color: var(--m-label);
+      border: none; border-radius: 12px; padding: 10px 14px; font-size: 14.5px; line-height: 1.45;
+    }
+    .antrag-erfolg {
+      background: var(--m-green-bg); color: var(--m-label);
+      border: none; border-radius: 12px; padding: 12px 16px; font-size: 15px;
+    }
+    .error-banner {
+      background: var(--m-red-bg); color: var(--m-label);
+      border: none; border-radius: 14px; font-size: 15px;
+    }
+    input[type="date"] { color-scheme: light dark; }
+
+    .badge-rueckruf { background: var(--m-orange-bg); color: var(--m-orange); }
+    .aufgabe-kopf { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .karte.aufgabe-alt {
+      box-shadow: inset 4px 0 0 var(--m-red-fill), 0 0 0 0.5px var(--m-card-edge), 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .karte.aufgabe-erledigt { background: transparent; box-shadow: inset 0 0 0 1px var(--m-sep); }
+    .karte.abschnitt { background: none; box-shadow: none; padding: 10px 2px 0; }
+    .karte.abschnitt .karte-titel { font-size: 19px; font-weight: 700; color: var(--m-label); }
+    .abhaken-platz { display: flex; align-items: center; min-height: 36px; }
+    .karte-titel .status-marke { vertical-align: 1px; }
+
+    .neuer-wunsch { align-self: flex-start; margin-top: 6px; }
+    .wunsch-hinweis {
+      margin: 0 16px 10px; padding: 10px 12px 10px 14px;
+      border-radius: 12px; background: var(--m-accent-soft); color: var(--m-label);
+      font-size: 14px; line-height: 1.4;
+      display: flex; gap: 10px; align-items: flex-start; justify-content: space-between;
+    }
+    .wunsch-hinweis .knopf-leise { flex-shrink: 0; font-size: 13px; padding: 4px 10px; }
+
+    .art-wahl-neu { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+    .art-wahl-neu legend { font-size: 15px; font-weight: 600; color: var(--m-label); margin-bottom: 8px; padding: 0; }
+    .antrag-form label.art-option {
+      flex-direction: row; align-items: flex-start; gap: 10px;
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--m-grouped); box-shadow: inset 0 0 0 1px var(--m-sep);
+      cursor: pointer; font-weight: 400;
+    }
+    .art-option input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; }
+    .art-option b { display: block; font-size: 15px; color: var(--m-label); }
+    .art-option small { display: block; font-size: 13.5px; line-height: 1.4; color: var(--m-label2); margin-top: 2px; }
+    .antrag-form label.art-option:has(input:checked) { box-shadow: inset 0 0 0 2px var(--m-accent); background: var(--m-accent-soft); }
+    .art-option:focus-within { outline: 3px solid var(--m-focus); outline-offset: 2px; }
+    .art-option input:focus-visible { outline: none; }
+    .antrag-form label { color: var(--m-label); }
+    .feld-kopf { font-size: 15px; font-weight: 600; }
+    .feld-hinweis { font-size: 13.5px; font-weight: 400; color: var(--m-label2); margin-left: 4px; }
+    .feld-hinweis.pflicht { color: var(--m-red); font-weight: 600; }
+    @media (max-width: 600px) { .art-wahl-neu { grid-template-columns: 1fr; } }
+
+    #verbrauch-inhalt > .karte:first-child { background: none; box-shadow: none; padding: 2px 2px 8px; gap: 6px; }
+    #verbrauch-inhalt > .karte:first-child > .karte-titel { font-size: 30px; font-weight: 700; letter-spacing: -0.022em; color: var(--m-label); }
+    .verlauf-saeule { background: color-mix(in srgb, var(--m-accent) 55%, transparent); }
+    .verlauf-saeule.jetzt {
+      background: repeating-linear-gradient(135deg, var(--m-accent-fill) 0 7px, color-mix(in srgb, var(--m-accent-fill) 55%, transparent) 7px 14px);
+      box-shadow: inset 0 0 0 1.5px var(--m-accent-fill);
+    }
+    .verlauf-name { text-align: center; line-height: 1.25; }
+    .verlauf-name small { font-size: 12.5px; color: var(--m-label2); }
+
+    .ferien-form { align-items: flex-end; gap: 10px 12px; }
+    .ferien-form input { min-height: 42px; }
+    .ferien-form .abhaken-knopf, .ferien-form .knopf-leise { min-height: 42px; display: inline-flex; align-items: center; }
+
+    .zurueck-knopf { display: none; }
+    .reiter-kurz { display: none; }
+    .kopf-einstellungen { display: none; }
+
+    body { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+    .reiter { grid-row: 2; align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .reiter > *, .reiter::before { flex-shrink: 0; }
+    .header-right { grid-row: 3; }
+    footer { grid-row: 4; }
+    @media (min-width: 769px) and (max-height: 720px) {
+      .header-logo { padding-top: 18px; padding-bottom: 10px; }
+      .reiter { gap: 2px; }
+      .reiter button { min-height: 38px; padding-top: 5px; padding-bottom: 5px; }
+      footer { padding-bottom: 14px; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1100px) {
+      body { grid-template-columns: 92px minmax(0, 1fr); }
+      body::before { width: 72px; }
+      .header-logo { padding: 22px 0 12px; justify-content: center; }
+      .header-logo > div:last-child { display: none; }
+      .reiter { padding: 6px 10px; align-items: center; }
+      .reiter::before { display: none; }
+      .reiter button { width: 52px; height: 52px; min-height: 0; padding: 0; justify-content: center; border-radius: 14px; }
+      .reiter button::after { left: 50%; transform: translate(-50%, -50%); }
+      .reiter-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .reiter-zahl { position: absolute; top: 0; right: 0; margin: 0; font-size: 11px; padding: 0 5px; min-width: 18px; height: 18px; line-height: 18px; }
+      .header-right { margin: 0 10px 8px; justify-content: center; border-top: none; }
+      .header-right span { display: none; }
+      footer { grid-column: 2; grid-row: 4; text-align: right; padding: 6px 20px 8px; background: var(--m-window); border-top: 0.5px solid var(--m-sep); }
+      .layout, .verbrauch-seite { grid-row: 1 / 4; }
+      .sidebar { width: 300px; }
+      .verbrauch-seite { padding: 24px 24px 40px; }
+      .transcript-header { padding: 22px 24px 14px; }
+      .transcript-scroll { padding: 20px 24px 40px; }
+      .ablauf { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 769px) and (max-width: 900px) {
+      .sidebar { width: 270px; }
+      .bubble { max-width: 85%; }
+    }
+
+    @media (max-width: 768px) {
+      header { gap: 10px; }
+      .header-logo { flex: 1; min-width: 0; }
+      .kopf-einstellungen {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; flex-shrink: 0;
+        border: none; border-radius: 50%;
+        background: var(--m-fill); cursor: pointer;
+      }
+      .kopf-einstellungen::before {
+        content: ''; width: 24px; height: 24px; background: var(--m-label);
+        -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+      }
+      .kopf-einstellungen.aktiv { background: var(--m-accent-soft); }
+      .kopf-einstellungen.aktiv::before { background: var(--m-accent); }
+      .reiter button[data-seite="einstellungen"] { display: none; }
+      .reiter button { font-size: 12px; font-weight: 600; min-width: 56px; }
+      .reiter button.aktiv { color: var(--m-accent); }
+      .reiter-kurz { display: inline; }
+      .reiter-kurz ~ .reiter-text, .reiter-text:has(~ .reiter-kurz) {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .reiter-zahl { background: var(--m-red-fill); font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; }
+      #transcript-area, #antrag-platz, .sidebar { scroll-margin-top: var(--kopf-hoehe, 96px); }
+      .zurueck-knopf {
+        display: inline-flex; align-items: center; gap: 4px;
+        margin: 0 0 10px -4px; padding: 6px 10px 6px 4px;
+        border: none; background: none; cursor: pointer;
+        font: inherit; font-size: 16px; font-weight: 500; color: var(--m-accent);
+      }
+      .zurueck-knopf::before { content: '‹'; font-size: 26px; line-height: 0.8; font-weight: 400; }
+      footer { color: var(--m-label2); }
+    }
+
+    .nutzen-satz { font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--m-label); max-width: 46rem; }
+
+    @media (forced-colors: active) {
+      .reiter button::before, .reiter button::after,
+      .kopf-einstellungen::before { forced-color-adjust: none; background: CanvasText; }
+      .reiter button.aktiv, .call-item.active, .filter-btn.active,
+      .antrag-form label.art-option:has(input:checked), .kopf-einstellungen.aktiv {
+        outline: 3px solid Highlight; outline-offset: -3px;
+      }
+      .badge, .status-marke, .reiter-zahl { border: 1px solid CanvasText; }
+      .karte, .call-item, .bubble, .summary-box, .angaben-box, .begruendung-box { border: 1px solid CanvasText; }
+      .balken, .kachel-balken span, .verlauf-saeule { forced-color-adjust: none; background: Highlight; }
+      .balken-huelle, .kachel-balken { border: 1px solid CanvasText; }
+      .abhaken-knopf, .knopf-leise, .verbessern-knopf, .kopf-einstellungen, .zurueck-knopf { border: 1px solid ButtonText; }
+    }
+    @media (forced-colors: active) and (min-width: 769px) {
+      .reiter button::before { background: Canvas; box-shadow: none; outline: 1px solid CanvasText; }
+    }
+
+    @media (prefers-contrast: more) {
+      :root { --m-label2: var(--m-label); --m-label3: var(--m-label); }
+      body::before { background: var(--m-window); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .karte, .call-item { box-shadow: 0 0 0 1px var(--m-label2); }
+    }
+
+
+    :root {
+      --m-wall:
+        radial-gradient(70% 55% at 0% 0%, rgba(255,255,255,0.75), transparent 70%),
+        linear-gradient(180deg, #ecedf1, #e5e6eb);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --m-wall:
+          radial-gradient(70% 55% at 0% 0%, rgba(255,255,255,0.05), transparent 70%),
+          linear-gradient(180deg, #161618, #121214);
+      }
+    }
+
+    .knopf-leise, .knopf-leise:hover,
+    .transcript-area .knopf-leise, .transcript-area .knopf-leise:hover { text-decoration: none; }
+
+    #antrag-platz:empty { display: none; }
+
+    input::placeholder, textarea::placeholder { color: var(--m-label2); opacity: 1; }
+
+    .ferien-form .abhaken-knopf, .ferien-form .knopf-leise { align-self: flex-end; }
+    .empf-neu .abhaken-knopf { align-self: center; }
+
+    @media (min-width: 769px) and (max-width: 1100px) {
+      body { grid-template-columns: 108px minmax(0, 1fr); }
+      body::before { width: 88px; }
+      .reiter { padding: 6px 8px; gap: 4px; }
+      .reiter button {
+        width: 84px; height: auto; min-height: 60px;
+        flex-direction: column; justify-content: flex-start; gap: 4px;
+        padding: 6px 2px 7px; border-radius: 14px;
+        font-size: 11.5px; font-weight: 500; line-height: 1.15; text-align: center;
+      }
+      .reiter button.aktiv { font-weight: 600; }
+      .reiter button::after { top: 20px; left: 50%; transform: translate(-50%, -50%); }
+      .reiter-text {
+        position: static; width: auto; height: auto; overflow: visible; clip: auto;
+        white-space: normal; overflow-wrap: anywhere;
+      }
+      .reiter-kurz { display: inline; }
+      .reiter-kurz ~ .reiter-text, .reiter-text:has(~ .reiter-kurz) {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .reiter-zahl { top: 2px; right: 10px; }
+      .header-right { margin: 0 8px 8px; }
+      .auswahlzeile { flex-direction: column; }
+    }
+
+    @media (max-width: 768px) {
+      html { scroll-padding-top: var(--kopf-hoehe, 96px); scroll-padding-bottom: 100px; }
+      .sidebar { min-height: calc(100svh - var(--kopf-hoehe, 96px)); }
+      .header-right {
+        display: flex; justify-content: center; align-items: center;
+        margin: 24px 16px 4px; padding: 0; border: none;
+      }
+      .header-right span { display: inline; }
+    }
+    @media (max-width: 768px) and (prefers-color-scheme: dark) {
+      .reiter button.aktiv { color: #9fceff; }
+      .reiter button.aktiv::before { background: #9fceff; }
+    }
+
+    @media (forced-colors: active) {
+      :focus-visible { outline: 3px solid Highlight !important; outline-offset: 3px !important; }
+      .call-item.active:focus-visible, .reiter button.aktiv:focus-visible {
+        outline: 3px dashed CanvasText !important; outline-offset: 2px !important;
+      }
+      .suchfeld:focus-within { outline: 3px solid Highlight; outline-offset: 2px; }
+      #uebersicht-inhalt > .karte:first-child,
+      #aufgaben-inhalt > .karte:first-child,
+      #antraege-inhalt > .karte:first-child,
+      #einstellungen-inhalt > .karte:first-child,
+      #agentur-inhalt > .karte:first-child,
+      .karte.abschnitt { border: none; }
+    }
+    .demo-hinweis {
+      background: #fff7e0;
+      border-bottom: 1px solid #e6c766;
+      color: #4a3b00;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      padding: 0.45rem 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 70;
+    }
+    .demo-hinweis a { color: inherit; text-decoration: underline; }
+    @media (min-width: 769px) {
+      .demo-hinweis { position: fixed; top: 0; left: 0; right: 0; z-index: 900; }
+      body { padding-top: var(--demo-hoehe, 34px); }
+    }
+  </style>
 </head>
 <body>
-
 <div class="demo-hinweis" role="note">
   <strong>Demo:</strong> Alle Gespräche, Personen und Zahlen sind erfunden. Eingaben werden nicht gesendet und sind nach dem Neuladen weg.
   <a href="https://logik-agentur.de/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
@@ -774,34 +1940,36 @@
 
 <header>
   <div class="header-logo">
-    <div class="logo-mark"><img src="logo-nanis.jpg" alt="Hotel Nanis"></div>
+    <div class="logo-mark" id="kunden-logo" hidden><img alt=""></div>
     <div>
-      <div class="header-name">Hotel Nanis</div>
-      <div class="header-sub">Gespräche und Transkripte<span class="rolle-anzeige" id="rolle-anzeige"></span></div>
+      <div class="header-name" id="kunden-name"></div>
+      <div class="header-sub">Kundenportal</div>
+      <span class="rolle-anzeige" id="rolle-anzeige"></span>
     </div>
   </div>
-  <a class="header-right" href="https://logik-agentur.de" target="_blank" rel="noopener noreferrer">
-    <img class="agentur-logo" src="logo-agentur.svg" alt="Logik-Agentur">
-    <span>Powered by <strong>Logik-Agentur</strong></span>
-  </a>
+  <button type="button" class="kopf-einstellungen" data-seite="einstellungen" id="kopf-einstellungen" aria-label="Einstellungen" title="Einstellungen" hidden></button>
 </header>
 
 <nav class="reiter" id="reiter">
-  <button type="button" data-seite="uebersicht" id="reiter-uebersicht" hidden>Übersicht</button>
-  <button type="button" class="aktiv" data-seite="gespraeche">Gespräche</button>
-  <button type="button" data-seite="aufgaben" id="reiter-aufgaben">Aufgaben<span class="reiter-zahl" id="aufgaben-zahl" hidden>0</span></button>
-  <button type="button" data-seite="verbrauch" id="reiter-verbrauch" hidden>Verbrauch</button>
-  <button type="button" data-seite="antraege" id="reiter-antraege" title="Deine Änderungswünsche an die Agentur" hidden>Anträge</button>
-  <button type="button" data-seite="einstellungen" id="reiter-einstellungen" hidden>Einstellungen</button>
-  <button type="button" data-seite="agentur" id="reiter-agentur" title="Übersicht der Agentur über alle Kunden" hidden>Agentur</button>
+  <button type="button" data-seite="uebersicht" id="reiter-uebersicht" title="Übersicht" hidden><span class="reiter-text">Übersicht</span></button>
+  <button type="button" class="aktiv" data-seite="gespraeche" title="Gespräche" aria-current="page"><span class="reiter-text">Gespräche</span></button>
+  <button type="button" data-seite="aufgaben" id="reiter-aufgaben" title="Aufgaben"><span class="reiter-text">Aufgaben</span><span class="reiter-zahl" id="aufgaben-zahl" hidden>0</span></button>
+  <button type="button" data-seite="verbrauch" id="reiter-verbrauch" title="Verbrauch" hidden><span class="reiter-text">Verbrauch</span></button>
+  <button type="button" data-seite="antraege" id="reiter-antraege" title="Änderungswünsche an die Agentur" hidden><span class="reiter-text">Änderungswünsche</span><span class="reiter-kurz" aria-hidden="true">Wünsche</span></button>
+  <button type="button" data-seite="einstellungen" id="reiter-einstellungen" title="Einstellungen" hidden><span class="reiter-text">Einstellungen</span></button>
+  <button type="button" data-seite="agentur" id="reiter-agentur" title="Übersicht der Agentur über alle Kunden" hidden><span class="reiter-text">Agentur</span></button>
 </nav>
 
 <div class="layout" id="seite-gespraeche">
 
-    <aside class="sidebar">
+  <aside class="sidebar">
     <div class="sidebar-head">
       <span class="sidebar-label">Gespräche</span>
       <span class="call-count" id="call-count">0</span>
+    </div>
+    <div class="wunsch-hinweis" id="wunsch-hinweis" role="status" tabindex="-1" hidden>
+      <span>Wähle das Gespräch, um das es geht. Dann oben auf „Antwort verbessern lassen“.</span>
+      <button type="button" class="knopf-leise" id="wunsch-hinweis-zu">Ausblenden</button>
     </div>
     <div class="suchzeile">
       <label class="suchfeld">
@@ -827,10 +1995,10 @@
     </div>
     <label class="kurz-schalter"><input type="checkbox" id="kurz-schalter"> Kurzanrufe anzeigen</label>
     <div class="sidebar-list" id="call-list">
-          </div>
+    </div>
   </aside>
 
-    <section class="transcript-area" id="transcript-area">
+  <section class="transcript-area" id="transcript-area">
     <div class="transcript-placeholder">
       <div class="placeholder-icon">
         <svg width="22" height="22" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24">
@@ -856,17 +2024,22 @@
 </section>
 
 <section class="verbrauch-seite" id="seite-antraege" hidden>
-  <div class="hinweis-text" id="antraege-inhalt">Anträge werden geladen …</div>
+  <div class="hinweis-text" id="antraege-inhalt">Änderungswünsche werden geladen …</div>
 </section>
 
 <section class="verbrauch-seite" id="seite-einstellungen" hidden>
   <div class="hinweis-text" id="einstellungen-inhalt">Einstellungen werden geladen …</div>
-    <div id="ferien-inhalt" hidden></div>
+  <div id="ferien-inhalt" hidden></div>
 </section>
 
 <section class="verbrauch-seite" id="seite-agentur" hidden>
   <div class="hinweis-text" id="agentur-inhalt">Übersicht wird geladen …</div>
 </section>
+
+  <a class="header-right" href="https://logik-agentur.de" target="_blank" rel="noopener noreferrer">
+    <svg class="agentur-logo" viewBox="302 47 396 305" role="img" aria-label="Logik-Agentur"><rect x="312" y="125" width="56" height="150" rx="28" ry="28" fill="#E67533"/><rect x="392" y="57" width="56" height="285" rx="28" ry="28" class="logo-grund"/><rect x="472" y="107" width="56" height="185" rx="28" ry="28" fill="#E67533"/><rect x="552" y="77" width="56" height="245" rx="28" ry="28" fill="#F2A93B"/><rect x="632" y="142" width="56" height="115" rx="28" ry="28" class="logo-grund"/></svg>
+    <span>Powered by <strong>Logik-Agentur</strong></span>
+  </a>
 
 <footer>
   <a href="https://logik-agentur.de/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
@@ -890,25 +2063,23 @@
   let abruf = null;
   let filter = 'alle';
   let activeId = null;
-
+  let wunschAuswahl = false;
   let suche = '';
   let anliegen = '';
   let loesung = '';
   let suchTimer = null;
-
   let rolle = null;
   let ichFertig = Promise.resolve();
-
   let aufgabenNachId = new Map();
   let aufgabenGeladenUm = 0;
   let aufgabenAbrufNr = 0;
   let aufgabenLaeuft = 0;
   const kopfZustand = new Map();
-
   const KURZ_SEK = 10;
   let kurzZeigen = false;
   let aufgabenBekannt = false;
   const abgehakt = new Set();
+
 
   function esc(str) {
     return String(str ?? '')
@@ -916,6 +2087,42 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  const UMLAUT_TEILE = [
+    ['bestaetig', 'bestätig'], ['Bestaetig', 'Bestätig'], ['waehlen', 'wählen'], ['waehrend', 'während'],
+    ['ungueltig', 'ungültig'], ['Ungueltig', 'Ungültig'], ['Hoechstens', 'Höchstens'], ['hoechstens', 'höchstens'],
+    ['beschaedigt', 'beschädigt'], ['verstaendigen', 'verständigen'], ['Gespraech', 'Gespräch'],
+    ['Rueck', 'Rück'], ['laenger', 'länger'], ['fuer', 'für'], ['Uebersicht', 'Übersicht'],
+    ['aendert', 'ändert'], ['Empfaenger', 'Empfänger'], ['Antraege', 'Anträge'], ['Loesung', 'Lösung'],
+    ['schluessel', 'schlüssel'], ['Mailadresse', 'E-Mail-Adresse'],
+  ];
+  function umlaute(text) {
+    let t = String(text ?? '');
+    for (const [alt, neu] of UMLAUT_TEILE) t = t.split(alt).join(neu);
+    return t;
+  }
+  function serverMeldung(d, ersatz) { return d && d.error ? umlaute(d.error) + '.' : ersatz; }
+
+  function erledigtVon(v) {
+    if (!v) return '';
+    if (v === 'Erledigt-Link') return ' über den Link in der Mail';
+    if (v === 'Portal') return ' im Portal';
+    return ' von ' + esc(v);
+  }
+  function gross(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  function listenZeit(ts) {
+    try {
+      const d = new Date(Number(ts) * 1000);
+      const heute = new Date(); heute.setHours(0, 0, 0, 0);
+      const tag = new Date(d); tag.setHours(0, 0, 0, 0);
+      const diff = Math.round((heute - tag) / 86400000);
+      const uhr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      if (diff === 0) return 'Heute, ' + uhr;
+      if (diff === 1) return 'Gestern, ' + uhr;
+      return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ', ' + uhr;
+    } catch { return String(ts); }
   }
 
   function fmtDate(ts) {
@@ -963,13 +2170,20 @@
 
   function loesungBadge(call) {
     if (!call) return '';
-
     const frage = call.felder && String(call.felder.unbeantwortete_frage || '').trim()
       ? '<span class="badge badge-offenefrage">! offene Frage</span>'
       : '';
     if (call.loesung === 'geloest') return '<span class="badge badge-geloest">✓ gelöst</span>' + frage;
     if (call.loesung === 'nicht_geloest') return '<span class="badge badge-nichtgeloest">✕ nicht gelöst</span>' + frage;
     return frage;
+  }
+
+  function rueckrufOffen(callId) {
+    const a = aufgabenNachId.get(callId);
+    return Boolean(a && a.status === 'offen' && !abgehakt.has(callId));
+  }
+  function rueckrufBadge(callId) {
+    return rueckrufOffen(callId) ? '<span class="badge badge-rueckruf">Rückruf offen</span>' : '';
   }
 
   function datumText(wert) {
@@ -979,13 +2193,23 @@
     });
   }
 
+  const WORTE = {
+    gast: { person: 'Gast', personGen: 'Gastes', personenDat: 'Gästen', ein: 'ein Gast',
+      daten: 'Gästedaten', zeiten: 'Rezeptionszeiten', geschlossen: 'die Rezeption geschlossen war',
+      betrieb: 'das Hotel', buchung: true },
+    anrufer: { person: 'Anrufer', personGen: 'Anrufers', personenDat: 'Anrufern', ein: 'jemand',
+      daten: 'Anruferdaten', zeiten: 'Geschäftszeiten', geschlossen: 'das Büro geschlossen war',
+      betrieb: 'das Büro', buchung: false },
+  };
+  let W = WORTE.gast;
+
   function kiText(wert) {
     const wort = (muster) => new RegExp('(?<![\\p{L}-])' + muster + '(?![\\p{L}-])', 'gu');
     return datumText(wert)
-      .replace(wort('den Nutzern'), 'den Gästen')
-      .replace(wort('Nutzern'), 'Gästen')
-      .replace(wort('Nutzers'), 'Gastes')
-      .replace(wort('Nutzer'), 'Gast');
+      .replace(wort('den Nutzern'), 'den ' + W.personenDat)
+      .replace(wort('Nutzern'), W.personenDat)
+      .replace(wort('Nutzers'), W.personGen)
+      .replace(wort('Nutzer'), W.person);
   }
 
   const ANGABEN_TITEL = {
@@ -995,11 +2219,12 @@
     number_of_adults: 'Personen',
     room_type_preference: 'Zimmerwunsch',
     anruf_anliegen: 'Anliegen',
-    kanal_gewaehlt: 'Rückkanal',
-    nummer_erfasst: 'Kontaktwunsch',
+    kanal_gewaehlt: 'Antwort gewünscht per',
+    nummer_erfasst: 'Nummer hinterlassen',
     rueckrufnummer: 'Rückrufnummer',
     kontakt_email: 'E-Mail',
     unbeantwortete_frage: 'Offene Frage',
+    dringlichkeit: 'Dringlichkeit',
   };
 
   function angabenHtml(d) {
@@ -1015,6 +2240,7 @@
     if (!teile.length) return '';
     return `<div class="angaben-box">${teile.join('')}</div>`;
   }
+
 
   function statusText() {
     if (laedt) return 'Weitere Gespräche werden geladen …';
@@ -1034,23 +2260,29 @@
 
     const el = document.getElementById('call-list');
     const stand = el.scrollTop;
+    const fokusId = document.activeElement && document.activeElement.classList.contains('call-item')
+      ? document.activeElement.dataset.id : null;
     el.innerHTML = '';
 
     liste.forEach(call => {
       const item = document.createElement('div');
       item.className = 'call-item' + (call.call_id === activeId ? ' active' : '');
       item.dataset.id = call.call_id;
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      if (call.call_id === activeId) item.setAttribute('aria-current', 'true');
       item.innerHTML = `
-        <div class="call-item-row1">
-          <span class="call-guest">${esc(titelVon(call))}</span>
-          <span class="call-time">${fmtDate(call.timestamp)}</span>
+        <div class="ci-kopf">
+          <span class="ci-name">${esc(call.guest_name || titelVon(call))}</span>
+          <span class="call-time">${listenZeit(call.timestamp)}</span>
         </div>
+        <div class="ci-anliegen">${call.guest_name && call.category ? esc(call.category) : ''}</div>
         <div class="call-item-row2">
-          ${kanalBadge(call)}
           ${loesungBadge(call)}
+          ${rueckrufBadge(call.call_id)}
+          ${kanalBadge(call)}
           <span class="call-duration">${fmtDuration(call.duration_sec)}</span>
         </div>`;
-
       item.addEventListener('click', () => zeigeGespraech(call.call_id, true));
       el.appendChild(item);
     });
@@ -1061,6 +2293,10 @@
     status.textContent = statusText();
     el.appendChild(status);
     el.scrollTop = stand;
+    if (fokusId) {
+      const wieder = el.querySelector(`.call-item[data-id="${CSS.escape(fokusId)}"]`);
+      if (wieder) wieder.focus({ preventScroll: true });
+    }
   }
 
   function listeNeuRechnen() {
@@ -1071,12 +2307,13 @@
   function markiereAktiv(id) {
     if (activeId) {
       const prev = document.querySelector(`.call-item[data-id="${CSS.escape(activeId)}"]`);
-      if (prev) prev.classList.remove('active');
+      if (prev) { prev.classList.remove('active'); prev.removeAttribute('aria-current'); }
     }
     activeId = id;
     const jetzt = document.querySelector(`.call-item[data-id="${CSS.escape(id)}"]`);
-    if (jetzt) jetzt.classList.add('active');
+    if (jetzt) { jetzt.classList.add('active'); jetzt.setAttribute('aria-current', 'true'); }
   }
+
 
   function telefonHtml(d) {
     const nr = d && d.felder && d.felder.rueckrufnummer;
@@ -1091,33 +2328,58 @@
       return '<button type="button" class="abhaken-knopf aufgabe-kopf-knopf" disabled>wird eingetragen …</button>';
     }
     if (z.bestaetigt) {
-      return '<span class="hinweis-text">Aufgabe erledigt'
+      return '<span class="hinweis-text">Rückruf erledigt'
         + (z.veraltet ? '. Die Aufgabenliste wird beim nächsten Öffnen aktualisiert.' : '')
         + '</span>';
     }
     const a = aufgabenNachId.get(callId);
     if (!a) return '';
     if (a.status === 'offen') {
-      return `<button type="button" class="abhaken-knopf aufgabe-kopf-knopf" data-id="${esc(callId)}">Aufgabe erledigt</button>`
-        + (z.fehler ? '<div class="abhaken-fehler">Das Abhaken hat nicht geklappt. Bitte später erneut versuchen.</div>' : '');
+      return '<span class="badge badge-rueckruf">Rückruf offen</span>'
+        + `<button type="button" class="abhaken-knopf aufgabe-kopf-knopf" data-id="${esc(callId)}">Als erledigt markieren</button>`
+        + (z.fehler ? '<div class="abhaken-fehler" role="alert">Das Abhaken hat nicht geklappt. Bitte erneut versuchen.</div>' : '');
     }
     const am = a.erledigt_am
       ? ' am ' + new Date(a.erledigt_am).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
       : '';
-    return `<span class="hinweis-text">Aufgabe erledigt${esc(am)}${a.erledigt_von ? ' von ' + esc(a.erledigt_von) : ''}</span>`;
+    return `<span class="hinweis-text">Rückruf erledigt${esc(am)}${erledigtVon(a.erledigt_von)}</span>`;
+  }
+
+  function abhakPlatzHtml(id) {
+    const z = kopfZustand.get(id) || {};
+    if (z.laeuft) return '<button type="button" class="abhaken-knopf" disabled>wird eingetragen …</button>';
+    if (z.bestaetigt) return '<span class="hinweis-text">Als erledigt eingetragen.</span>';
+    return `<button type="button" class="abhaken-knopf" data-id="${esc(id)}">Als erledigt markieren</button>`
+      + (z.fehler ? '<div class="abhaken-fehler" role="alert">Das Abhaken hat nicht geklappt. Bitte erneut versuchen.</div>' : '');
+  }
+
+  let abhakFokusId = null;
+
+  function fokusZurueck(platz) {
+    const ziel = platz.querySelector('button:not([disabled])');
+    if (ziel) { ziel.focus({ preventScroll: true }); return true; }
+    return false;
   }
 
   function aktualisiereAufgabeImKopf() {
-    const platz = document.querySelector('#transcript-area .aufgabe-kopf');
-    if (platz) platz.innerHTML = aufgabeImKopfHtml(platz.dataset.id);
+    const fokus = document.activeElement;
+    const verloren = !fokus || fokus === document.body || !document.contains(fokus);
+    document.querySelectorAll('#transcript-area .aufgabe-kopf, #aufgaben-inhalt .abhaken-platz').forEach((platz) => {
+      const hatte = platz.contains(fokus) || (verloren && abhakFokusId === platz.dataset.id);
+      platz.innerHTML = platz.classList.contains('aufgabe-kopf')
+        ? aufgabeImKopfHtml(platz.dataset.id)
+        : abhakPlatzHtml(platz.dataset.id);
+      if (hatte) fokusZurueck(platz);
+    });
   }
 
   function kopfHtml(call, d) {
     const verbessern = d && rolle === 'chef'
-      ? `<button type="button" class="abhaken-knopf verbessern-knopf" data-id="${esc(call.call_id)}" title="Öffnet ein Formular für einen Änderungswunsch an die Agentur. Es ändert sich nichts sofort.">Agent-Antwort verbessern</button>`
+      ? `<button type="button" class="abhaken-knopf verbessern-knopf" data-id="${esc(call.call_id)}" title="Öffnet ein Formular. Damit meldest du der Agentur, was der Assistent anders machen soll. Sofort ändert sich noch nichts.">Antwort verbessern lassen</button>`
       : '';
     return `
       <div class="transcript-header">
+        <button type="button" class="zurueck-knopf">Alle Gespräche</button>
         <h2>${esc(titelVon(call))}</h2>
         <div class="transcript-meta">
           <span>${fmtDate(call.timestamp)}</span>
@@ -1147,7 +2409,7 @@
     const turns = Array.isArray(d.transcript) ? d.transcript : [];
     const bubbles = turns.map(turn => {
       const role  = turn.role === 'agent' ? 'agent' : 'user';
-      const label = role === 'agent' ? 'Agent' : 'Gast';
+      const label = role === 'agent' ? 'Assistent' : W.person;
       return `
         <div class="bubble-wrap">
           <div class="bubble-row ${role}">
@@ -1162,7 +2424,7 @@
         <div id="antrag-platz"></div>
         ${d.summary ? `
           <div class="summary-box">
-            <div class="summary-label">KI-Zusammenfassung</div>
+            <div class="summary-label">Kurz zusammengefasst</div>
             <div class="summary-text">${esc(kiText(d.summary))}</div>
           </div>` : ''}
         ${begruendungHtml(d)}
@@ -1180,8 +2442,8 @@
   async function zeigeGespraech(id, springen, eintrag) {
     const call = calls.find(c => c.call_id === id) || eintrag;
     if (!call) return;
+    wunschAuswahl = false;
     markiereAktiv(id);
-
     if (aufgabenLaeuft === 0 && Date.now() - aufgabenGeladenUm > 60000) ladeAufgaben();
 
     const area = document.getElementById('transcript-area');
@@ -1205,16 +2467,17 @@
     }
   }
 
+
   function zeigeFehler(msg) {
     document.getElementById('loading-overlay').style.display = 'none';
     const area = document.getElementById('transcript-area');
     area.innerHTML = `<div class="error-banner">${esc(msg)}</div>`;
   }
 
+
   async function ladeSeite() {
     if (laedt || !hatMehr) return;
     laedt = true;
-
     const meins = new AbortController();
     abruf = meins;
     renderStatus();
@@ -1236,7 +2499,6 @@
         return;
       }
       if (!res.ok) {
-
         zeigeFehler('Daten konnten momentan nicht geladen werden. Bitte später erneut versuchen.');
         return;
       }
@@ -1251,32 +2513,29 @@
 
       const vorher = cursor;
       cursor = d.next_cursor || null;
-
       hatMehr = Boolean(d.has_more && cursor && cursor !== vorher);
       renderListe();
 
-      if (!activeId && sichtbare().length) zeigeGespraech(sichtbare()[0].call_id);
+      if (!activeId && !wunschAuswahl && sichtbare().length) zeigeGespraech(sichtbare()[0].call_id);
       erfolg = true;
     } catch {
       if (abruf === meins) zeigeFehler('Verbindung zum Server fehlgeschlagen.');
     } finally {
-
       if (abruf !== meins) return;
       abruf = null;
       laedt = false;
       document.getElementById('loading-overlay').style.display = 'none';
       renderStatus();
-
       if (erfolg) pruefeNachladen();
     }
   }
 
   function pruefeNachladen() {
     const el = document.getElementById('call-list');
-
     if (!el || !el.clientHeight) return;
     if (el.scrollTop + el.clientHeight >= el.scrollHeight - NACHLADE_ABSTAND) ladeSeite();
   }
+
 
   const MONATSNAMEN = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
                        'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -1295,15 +2554,18 @@
 
     const kopf = grenze
       ? `<div class="balken-huelle"><div class="${balkenKlasse}" style="width:${anteil}%"></div></div>
-         <span class="hinweis-text">${anteil} Prozent der vereinbarten Fair-Use-Grenze von ${grenze} Minuten.</span>`
-      : `<span class="hinweis-text">Fair-Use-Grenze nicht aktiv. Die Minuten stehen hier nur zur Information.</span>`;
+         <span class="hinweis-text">${anteil} Prozent der vereinbarten Minutengrenze (Fair Use) von ${grenze} Minuten.</span>`
+      : `<span class="hinweis-text">Keine Minutengrenze vereinbart. Die Minuten stehen hier nur zur Information.</span>`;
 
-    const saeulen = (d.verlauf || []).map((m, i, alle) => `
+    const saeulen = (d.verlauf || []).map((m, i, alle) => {
+      const jetzt = i === alle.length - 1;
+      return `
       <div class="verlauf-monat">
         <span class="verlauf-wert">${m.minuten}</span>
-        <div class="verlauf-saeule ${i === alle.length - 1 ? 'jetzt' : ''}" style="height:${Math.round((m.minuten / hoechster) * 120)}px"></div>
-        <span class="verlauf-name">${esc(monatsName(m.monat).split(' ')[0].slice(0, 3))}</span>
-      </div>`).join('');
+        <div class="verlauf-saeule ${jetzt ? 'jetzt' : ''}" style="height:${Math.round((m.minuten / hoechster) * 120)}px"></div>
+        <span class="verlauf-name">${esc(monatsName(m.monat).split(' ')[0].slice(0, 3))}${jetzt ? '<br><small>bis heute</small>' : ''}</span>
+      </div>`;
+    }).join('');
 
     const stand = d.stand ? new Date(d.stand).toLocaleString('de-DE', {
       day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
@@ -1315,10 +2577,10 @@
 
     const w = d.warnungen || {};
     const warnung = w.p100
-      ? `<div class="karte"><span class="karte-titel">Hinweis zur Fair-Use-Grenze</span>
+      ? `<div class="karte"><span class="karte-titel">Hinweis zur Minutengrenze</span>
            <span class="hinweis-text">Die vereinbarte Grenze ist in diesem Monat erreicht. Wir haben dich am ${esc(kurzDatum(w.p100))} per E-Mail informiert. Am Betrieb ändert sich nichts, es wird nichts nachberechnet.</span></div>`
       : w.p80
-        ? `<div class="karte"><span class="karte-titel">Hinweis zur Fair-Use-Grenze</span>
+        ? `<div class="karte"><span class="karte-titel">Hinweis zur Minutengrenze</span>
              <span class="hinweis-text">80 Prozent der vereinbarten Grenze sind erreicht. Wir haben dich am ${esc(kurzDatum(w.p80))} per E-Mail informiert. Das ist nur ein Hinweis.</span></div>`
         : '';
 
@@ -1338,8 +2600,8 @@
                  Telefonminuten: ${b.zahlen.minuten}<br>
                  Nicht gezählte Kurzanrufe: ${b.zahlen.kurz}<br>
                  ${b.zahlen.fair_use_minuten
-                   ? `Fair-Use-Grenze: ${b.zahlen.fair_use_minuten} Minuten, genutzt ${b.zahlen.fair_use_anteil} Prozent<br>`
-                   : 'Fair-Use-Grenze: nicht aktiv<br>'}
+                   ? `Minutengrenze: ${b.zahlen.fair_use_minuten} Minuten, genutzt ${b.zahlen.fair_use_anteil} Prozent<br>`
+                   : 'Minutengrenze: keine vereinbart<br>'}
                  Verfügbarkeit und Störungen: werden ab dem nächsten Bericht ausgewiesen.<br>
                  ${b.versandt ? 'Per E-Mail verschickt am ' + esc(kurzDatum(b.versandt)) : 'Noch nicht per E-Mail verschickt.'}
                </span>
@@ -1351,6 +2613,11 @@
          </div>`;
 
     return `
+      <div class="karte">
+        <span class="karte-titel">Verbrauch</span>
+        <span class="hinweis-text">So viele Minuten hat dein Telefon-Assistent gesprochen, und so viele Chats gab es.</span>
+      </div>
+
       <div class="karte">
         <span class="karte-titel">Telefonminuten im ${esc(monatsName(a.monat))}</span>
         <div style="display:flex;align-items:baseline;gap:0.6rem;">
@@ -1365,6 +2632,7 @@
       <div class="karte">
         <span class="karte-titel">Die letzten sechs Monate</span>
         <div class="verlauf">${saeulen}</div>
+        <span class="hinweis-text">Der gestreifte Balken ist der laufende Monat. Er wächst bis zum Monatsende weiter.</span>
       </div>
 
       <div class="karte">
@@ -1389,7 +2657,7 @@
     try {
       const res = await fetch('/api/verbrauch', { credentials: 'include', headers: { Accept: 'application/json' } });
       if (res.status === 403) {
-        ziel.textContent = 'Der Verbrauch ist dem Chef-Zugang vorbehalten.';
+        ziel.textContent = 'Den Verbrauch sieht nur die Leitung.';
         return;
       }
       if (!res.ok) {
@@ -1402,6 +2670,8 @@
     }
   }
 
+
+  let altAbStunden = 24;
   function aufgabeZeile(a) {
     const zeit = a.zeitpunkt
       ? new Date(a.zeitpunkt * 1000).toLocaleString('de-DE', {
@@ -1414,9 +2684,8 @@
       : 'keine Nummer erfasst';
     const klasse = 'karte' + (a.status !== 'offen' ? ' aufgabe-erledigt' : a.alt ? ' aufgabe-alt' : '');
     const erledigt = a.status !== 'offen' && a.erledigt_am
-      ? `<br>Erledigt am ${esc(new Date(a.erledigt_am).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}${a.erledigt_von ? ' von ' + esc(a.erledigt_von) : ''}`
+      ? `<br>Erledigt am ${esc(new Date(a.erledigt_am).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}${erledigtVon(a.erledigt_von)}`
       : '';
-
     const hinweis = a.gespraech_vorhanden
       ? `<br><a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a>`
       : a.gespraech_stand === 'fehler'
@@ -1425,13 +2694,13 @@
 
     return `
       <div class="${klasse}">
-        <span class="karte-titel">${esc(a.anliegen || 'Rückruf')}${a.alt && a.status === 'offen' ? ' · seit über 24 Stunden offen' : ''}</span>
+        <span class="karte-titel">${esc(a.anliegen || 'Rückruf')}${a.alt && a.status === 'offen' ? `<span class="status-marke status-abgelaufen">seit über ${esc(altAbStunden)} Stunden offen</span>` : ''}</span>
         <span class="hinweis-text">
           ${esc(a.name || 'Name nicht erfasst')} · ${nummer}<br>
           ${esc(a.kanal_label || 'Gespräch')} vom ${esc(zeit)}${erledigt}${hinweis}
         </span>
         ${a.status === 'offen'
-          ? `<button type="button" class="abhaken-knopf" data-id="${esc(a.call_id)}">Erledigt</button>`
+          ? `<span class="abhaken-platz" data-id="${esc(a.call_id)}">${abhakPlatzHtml(a.call_id)}</span>`
           : ''}
       </div>`;
   }
@@ -1444,17 +2713,19 @@
     if (!alle.length) {
       return `<div class="karte">
           <span class="karte-titel">Keine Aufgaben</span>
-          <span class="hinweis-text">Sobald ein Gast um Rückruf bittet oder eine Nummer hinterlässt, erscheint hier eine Aufgabe.</span>
+          <span class="hinweis-text">Sobald ${esc(W.ein)} um Rückruf bittet oder eine Telefonnummer oder E-Mail-Adresse hinterlässt, erscheint hier eine Aufgabe.</span>
         </div>`;
     }
 
+    const std = d.alt_ab_stunden || 24;
+    altAbStunden = std;
     return `
       <div class="karte">
-        <span class="karte-titel">Offen</span>
-        <span class="hinweis-text">${offen.length} ${offen.length === 1 ? 'Aufgabe' : 'Aufgaben'}. Nach ${d.alt_ab_stunden || 24} Stunden wird eine Aufgabe auffällig markiert.</span>
+        <span class="karte-titel">Aufgaben</span>
+        <span class="hinweis-text">${offen.length ? `${offen.length} ${offen.length === 1 ? 'Rückruf ist' : 'Rückrufe sind'} offen.` : 'Alles erledigt.'} Hier stehen alle Rückrufwünsche. Markiere sie als erledigt, wenn du dich gemeldet hast. Ist ein Rückruf länger als ${esc(std)} Stunden offen, wird er rot markiert.</span>
       </div>
-      ${offen.map(aufgabeZeile).join('')}
-      ${fertig.length ? `<div class="karte"><span class="karte-titel">Erledigt</span></div>${fertig.map(aufgabeZeile).join('')}` : ''}`;
+      ${offen.length ? `<div class="karte abschnitt"><span class="karte-titel">Offen</span></div>${offen.map(aufgabeZeile).join('')}` : ''}
+      ${fertig.length ? `<div class="karte abschnitt"><span class="karte-titel">Erledigt</span></div>${fertig.map(aufgabeZeile).join('')}` : ''}`;
   }
 
   function setzeAufgabenZahl(anzahl) {
@@ -1476,7 +2747,18 @@
       } else {
         const d = await res.json();
         if (nr !== aufgabenAbrufNr) return null;
+        const fokus = document.activeElement;
+        const fokusId = ziel.contains(fokus) ? (fokus.closest('[data-id]') || {}).dataset?.id || abhakFokusId : null;
         ziel.innerHTML = aufgabenHtml(d);
+        const verloren = fokusId || (abhakFokusId && (document.activeElement === document.body));
+        if (verloren && !document.getElementById('seite-aufgaben').hidden) {
+          const id = fokusId || abhakFokusId;
+          const platz = ziel.querySelector(`.abhaken-platz[data-id="${CSS.escape(id)}"]`);
+          if (!(platz && fokusZurueck(platz))) {
+            const kopf = ziel.querySelector('.karte-titel');
+            if (kopf) { kopf.tabIndex = -1; kopf.focus({ preventScroll: true }); }
+          }
+        }
         setzeAufgabenZahl((d.aufgaben || []).filter((a) => a.status === 'offen').length);
         aufgabenNachId = new Map((d.aufgaben || []).map((a) => [a.call_id, a]));
         aufgabenGeladenUm = Date.now();
@@ -1499,37 +2781,22 @@
     return false;
   }
 
-  document.getElementById('aufgaben-inhalt').addEventListener('click', async (e) => {
-    const knopf = e.target.closest('.abhaken-knopf');
-    if (!knopf) return;
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    aktualisiereAufgabeImKopf();
+    ladeAufgaben();
+  });
 
-    knopf.disabled = true;
-    const alterText = knopf.textContent;
-    knopf.textContent = 'wird eingetragen …';
-
-    try {
-      const res = await fetch('/api/aufgaben/abhaken', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ call_id: knopf.dataset.id }),
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      abgehakt.add(knopf.dataset.id);
-      listeNeuRechnen();
-      await ladeAufgaben();
-    } catch {
-      knopf.disabled = false;
-      knopf.textContent = alterText;
-      const hinweis = document.createElement('div');
-      hinweis.className = 'abhaken-fehler';
-      hinweis.textContent = 'Das Abhaken hat nicht geklappt. Bitte später erneut versuchen.';
-      knopf.insertAdjacentElement('afterend', hinweis);
-    }
+  document.getElementById('aufgaben-inhalt').addEventListener('click', (e) => {
+    const knopf = e.target.closest('.abhaken-knopf[data-id]');
+    if (!knopf || knopf.disabled) return;
+    abhakFokusId = knopf.dataset.id;
+    aufgabeImKopfAbhaken(knopf.dataset.id);
   });
 
   async function aufgabeImKopfAbhaken(id) {
-    if ((kopfZustand.get(id) || {}).laeuft) return;
+    const vorher = kopfZustand.get(id) || {};
+    if (vorher.laeuft || vorher.bestaetigt) return;
     kopfZustand.set(id, { laeuft: true });
     aktualisiereAufgabeImKopf();
     let res = null;
@@ -1537,6 +2804,7 @@
       res = await fetch('/api/aufgaben/abhaken', {
         method: 'POST',
         credentials: 'include',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ call_id: id }),
       });
@@ -1549,7 +2817,6 @@
       listeNeuRechnen();
       await ladeAufgaben();
     } else if (res && res.status === 404) {
-
       kopfZustand.delete(id);
       aufgabenNachId.delete(id);
       aktualisiereAufgabeImKopf();
@@ -1560,6 +2827,7 @@
       aktualisiereAufgabeImKopf();
     }
   }
+
 
   const ANTRAG_STATUS_TEXT = {
     offen: 'Offen',
@@ -1583,34 +2851,64 @@
 
   function antragFormHtml(id) {
     const max = antragVorgaben.text_max;
-    const themen = Object.entries(antragVorgaben.themen)
-      .map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
     return `
       <form class="karte antrag-form" data-id="${esc(id)}" novalidate>
-        <span class="karte-titel">Antrag an die Agentur</span>
-        <div class="antrag-warnung">Bitte keine Gästedaten eintragen: keine Namen, keine Telefonnummern, keine E-Mail-Adressen. Die Texte werden nach 90 Tagen gelöscht.</div>
-        <div>
-          <div class="angabe-titel" style="margin-bottom:0.3rem;">Art</div>
-          <div class="art-wahl">
-            <button type="button" data-art="fehler">Fehler</button>
-            <button type="button" data-art="wunsch">Wunsch</button>
-          </div>
-        </div>
-        <label>Thema
-          <select name="thema"><option value="">Bitte wählen</option>${themen}</select>
+        <span class="karte-titel karte-titel-gross">Antwort verbessern lassen</span>
+        <span class="hinweis-text">Sag uns, was der Assistent in diesem Gespräch anders machen soll. Die Agentur prüft das. Sofort ändert sich noch nichts.</span>
+        <div class="antrag-warnung">Bitte keine ${esc(W.daten)} eintragen: keine Namen, keine Telefonnummern, keine E-Mail-Adressen. Die Texte werden nach 90 Tagen gelöscht.</div>
+        <fieldset class="art-wahl-neu">
+          <legend>Was möchtest du melden?</legend>
+          <label class="art-option"><input type="radio" name="art" value="fehler">
+            <span><b>Etwas war falsch</b><small>Der Assistent hat etwas Falsches gesagt oder getan.</small></span></label>
+          <label class="art-option"><input type="radio" name="art" value="wunsch">
+            <span><b>Ich wünsche mir etwas anders</b><small>Der Assistent soll künftig anders antworten.</small></span></label>
+        </fieldset>
+        <label><span class="feld-kopf">Worum geht es?</span>
+          <select name="thema">${themenOptionen('')}</select>
         </label>
-        <label>Was ist passiert? <span class="hinweis-text">Pflicht bei "Sonstiges"</span>
+        <label><span class="feld-kopf"><span data-frage>Beschreibe kurz, worum es geht</span> <span class="feld-hinweis" data-pflicht>freiwillig</span></span>
           <textarea name="was_passiert" maxlength="${max}"></textarea>
         </label>
-        <label>So sollte die Antwort lauten <span class="hinweis-text">freiwillig</span>
+        <label><span class="feld-kopf">So sollte die Antwort lauten <span class="feld-hinweis">freiwillig</span></span>
           <textarea name="soll_antwort" maxlength="${max}"></textarea>
         </label>
+        <div class="abhaken-fehler" data-meldung="1" role="alert" hidden></div>
         <div class="antrag-knoepfe">
-          <button type="submit" class="abhaken-knopf">Antrag senden</button>
+          <button type="submit" class="abhaken-knopf">Absenden</button>
           <button type="button" class="knopf-leise" data-abbrechen="1">Abbrechen</button>
         </div>
-        <div class="abhaken-fehler" data-meldung="1" hidden></div>
       </form>`;
+  }
+
+  const WUNSCH_THEMEN = { antwort_fehlte: 'Der Assistent soll etwas zusätzlich wissen', sonstiges: 'Etwas anderes' };
+  function themenOptionen(art) {
+    const alle = antragVorgaben.themen;
+    const paare = art === 'wunsch'
+      ? Object.keys(WUNSCH_THEMEN).filter((k) => k in alle).map((k) => [k, WUNSCH_THEMEN[k]])
+      : Object.entries(alle);
+    return '<option value="">Bitte wählen</option>'
+      + paare.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join('');
+  }
+
+  function antragFormAnpassen(form, e) {
+    const art = form.elements.art.value;
+    if (e && e.target.name === 'art') {
+      const wahl = form.elements.thema;
+      const vorher = wahl.value;
+      wahl.innerHTML = themenOptionen(art);
+      if ([...wahl.options].some((o) => o.value === vorher)) wahl.value = vorher;
+    }
+    const frage = form.querySelector('[data-frage]');
+    if (frage) frage.textContent = art === 'fehler' ? 'Was ist passiert?'
+      : art === 'wunsch' ? 'Was soll sich ändern?' : 'Beschreibe kurz, worum es geht';
+    const pflicht = form.querySelector('[data-pflicht]');
+    if (pflicht) {
+      const muss = form.elements.thema.value === 'sonstiges';
+      pflicht.textContent = muss ? 'bitte ausfüllen' : 'freiwillig';
+      pflicht.classList.toggle('pflicht', muss);
+    }
+    const meldung = form.querySelector('[data-meldung]');
+    if (meldung) meldung.hidden = true;
   }
 
   async function oeffneAntragForm(id) {
@@ -1624,28 +2922,45 @@
       return;
     }
     platz.innerHTML = antragFormHtml(id);
-
+    document.getElementById('wunsch-hinweis').hidden = true;
     platz.scrollIntoView({ block: "start" });
   }
 
   document.getElementById('transcript-area').addEventListener('click', (e) => {
     const ak = e.target.closest('.aufgabe-kopf-knopf');
-    if (ak) { if (ak.dataset.id) aufgabeImKopfAbhaken(ak.dataset.id); return; }
+    if (ak) { if (ak.dataset.id) { abhakFokusId = ak.dataset.id; aufgabeImKopfAbhaken(ak.dataset.id); } return; }
 
     const knopf = e.target.closest('.verbessern-knopf');
     if (knopf) { oeffneAntragForm(knopf.dataset.id); return; }
 
-    const form = e.target.closest('.antrag-form');
-    if (!form) return;
-    const art = e.target.closest('[data-art]');
-    if (art) {
-      form.dataset.art = art.dataset.art;
-      form.querySelectorAll('[data-art]').forEach((b) => b.classList.toggle('aktiv', b === art));
+    if (e.target.closest('.zurueck-knopf')) {
+      const aktiv = activeId && document.querySelector(`.call-item[data-id="${CSS.escape(activeId)}"]`);
+      document.querySelector('.sidebar').scrollIntoView({ block: 'start' });
+      if (aktiv) {
+        const liste = document.getElementById('call-list');
+        liste.scrollTop = Math.max(0, aktiv.offsetTop - liste.offsetTop - 12);
+        aktiv.focus({ preventScroll: true });
+      }
       return;
     }
+
+    const form = e.target.closest('.antrag-form');
+    if (!form) return;
     if (e.target.closest('[data-abbrechen]')) {
       document.getElementById('antrag-platz').innerHTML = '';
+      const vk = document.querySelector('#transcript-area .verbessern-knopf');
+      if (vk) vk.focus();
     }
+  });
+
+  document.getElementById('transcript-area').addEventListener('change', (e) => {
+    const form = e.target.closest('.antrag-form');
+    if (form && form.elements.art) antragFormAnpassen(form, e);
+  });
+  document.getElementById('transcript-area').addEventListener('input', (e) => {
+    const form = e.target.closest('.antrag-form');
+    const meldung = form && form.querySelector('[data-meldung]');
+    if (meldung) meldung.hidden = true;
   });
 
   document.getElementById('transcript-area').addEventListener('submit', async (e) => {
@@ -1659,15 +2974,14 @@
 
     const werte = {
       call_id: form.dataset.id,
-      art: form.dataset.art || '',
+      art: form.elements.art.value || '',
       thema: form.elements.thema.value,
       was_passiert: form.elements.was_passiert.value.trim(),
       soll_antwort: form.elements.soll_antwort.value.trim(),
     };
-
-    if (!werte.art) return zeige('Bitte Fehler oder Wunsch wählen.');
-    if (!werte.thema) return zeige('Bitte ein Thema wählen.');
-    if (werte.thema === 'sonstiges' && !werte.was_passiert) return zeige('Bei "Sonstiges" bitte kurz beschreiben, was passiert ist.');
+    if (!werte.art) return zeige('Bitte oben auswählen: Etwas war falsch, oder du wünschst dir etwas anders.');
+    if (!werte.thema) return zeige('Bitte auswählen, worum es geht.');
+    if (werte.thema === 'sonstiges' && !werte.was_passiert) return zeige('Bei „Sonstiges“ bitte kurz beschreiben, worum es geht.');
 
     const senden = form.querySelector('button[type="submit"]');
     senden.disabled = true;
@@ -1683,16 +2997,17 @@
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
         senden.disabled = false;
-        senden.textContent = 'Antrag senden';
+        senden.textContent = 'Absenden';
         return zeige(res.status === 400 && d.error
-          ? d.error + '.'
-          : 'Der Antrag konnte nicht gesendet werden. Bitte später erneut versuchen.');
+          ? umlaute(d.error) + '.'
+          : 'Das hat nicht geklappt. Bitte später erneut versuchen.');
       }
       document.getElementById('antrag-platz').innerHTML =
-        `<div class="antrag-form"><div class="antrag-erfolg">Antrag Nr. ${esc(d.nummer)} ist bei der Agentur. Den Stand siehst du im Reiter "Anträge".</div></div>`;
+        `<div class="antrag-form"><div class="antrag-erfolg" role="status" tabindex="-1">Danke. Dein Änderungswunsch Nr. ${esc(d.nummer)} ist bei der Agentur. Wie weit er ist, siehst du unter „Änderungswünsche“.</div></div>`;
+      document.querySelector('#antrag-platz .antrag-erfolg').focus();
     } catch {
       senden.disabled = false;
-      senden.textContent = 'Antrag senden';
+      senden.textContent = 'Absenden';
       zeige('Verbindung zum Server fehlgeschlagen.');
     }
   });
@@ -1705,18 +3020,32 @@
     }) : '';
     const status = ANTRAG_STATUS_TEXT[a.status] ? a.status : 'offen';
     const rueck = a.rueckmeldung
-      ? `<br><strong>${status === 'abgelehnt' ? 'Begründung' : status === 'erledigt' ? 'Geändert' : 'Rückmeldung'}:</strong> ${zeilen(a.rueckmeldung)}`
+      ? `<br><strong>${status === 'abgelehnt' ? 'Begründung' : status === 'erledigt' ? 'Geändert' : 'Antwort der Agentur'}:</strong> ${zeilen(a.rueckmeldung)}`
       : '';
+    const frage = a.art === 'wunsch' ? 'Was soll sich ändern' : 'Was ist passiert';
     const texte = a.freitext_geloescht
-      ? '<br><em>Die Freitexte wurden nach 90 Tagen gelöscht.</em>'
-      : `${a.was_passiert ? `<br><strong>Was ist passiert:</strong> ${zeilen(a.was_passiert)}` : ''}${a.soll_antwort ? `<br><strong>So sollte die Antwort lauten:</strong> ${zeilen(a.soll_antwort)}` : ''}`;
+      ? '<br><em>Die Texte wurden nach 90 Tagen gelöscht.</em>'
+      : `${a.was_passiert ? `<br><strong>${frage}:</strong> ${zeilen(a.was_passiert)}` : ''}${a.soll_antwort ? `<br><strong>So sollte die Antwort lauten:</strong> ${zeilen(a.soll_antwort)}` : ''}`;
 
     return `
       <div class="karte${status === 'erledigt' || status === 'abgelehnt' ? ' aufgabe-erledigt' : ''}">
-        <span class="karte-titel">Antrag Nr. ${esc(a.nummer)} · ${a.art === 'wunsch' ? 'Wunsch' : 'Fehler'}<span class="status-marke status-${status}">${esc(ANTRAG_STATUS_TEXT[status])}</span></span>
-        <span class="hinweis-text">${esc(a.thema_label || a.thema)} · gestellt am ${esc(datum(a.erstellt))}${status !== 'offen' ? ' · Stand vom ' + esc(datum(a.status_am)) : ''}${texte}${rueck}
+        <span class="karte-titel">Nr. ${esc(a.nummer)} · ${a.art === 'wunsch' ? 'Wunsch' : 'Etwas war falsch'}<span class="status-marke status-${status}">${esc(ANTRAG_STATUS_TEXT[status])}</span></span>
+        <span class="hinweis-text">${esc(a.thema_label || a.thema)} · gemeldet am ${esc(datum(a.erstellt))}${status !== 'offen' ? ' · Stand vom ' + esc(datum(a.status_am)) : ''}${texte}${rueck}
           <br><a href="#gespraech=${encodeURIComponent(a.call_id)}">Gespräch ansehen</a></span>
       </div>`;
+  }
+
+  function antragAblauf() {
+    return `
+    <div class="karte ablauf-karte">
+      <span class="karte-titel">So funktioniert es</span>
+      <ol class="ablauf">
+        <li><b>Du meldest es.</b> Im Gespräch auf „Antwort verbessern lassen“ klicken und kurz beschreiben, was anders sein soll.</li>
+        <li><b>Wir kümmern uns.</b> Deine Meldung landet bei uns, der Agentur. Wir prüfen sie und melden uns hier.</li>
+        <li><b>Du siehst den Stand.</b> Offen, In Arbeit, Erledigt oder Abgelehnt, mit einer kurzen Antwort von uns.</li>
+      </ol>
+      <span class="kleingedrucktes">Deine Meldungen bleiben hier stehen. Die Texte darin löschen wir nach 90 Tagen, damit keine ${esc(W.daten)} länger als nötig liegen.</span>
+    </div>`;
   }
 
   async function ladeAntraege() {
@@ -1724,18 +3053,40 @@
     try {
       const d = await holeAntraege();
       const alle = d.antraege || [];
+      const neuKnopf = '<button type="button" class="abhaken-knopf neuer-wunsch" data-neuer-wunsch="1">Neuer Änderungswunsch</button>';
       ziel.innerHTML = alle.length
-        ? `<div class="karte"><span class="karte-titel">Anträge an die Agentur</span>
-             <span class="hinweis-text">Einen Antrag stellst du im Gespräch über den Knopf "Agent-Antwort verbessern". Die Agentur setzt ihn um und trägt hier den Stand ein.</span></div>
+        ? `<div class="karte"><span class="karte-titel">Änderungswünsche</span>
+             <span class="hinweis-text">Hier siehst du alles, was du der Agentur gemeldet hast, und wie weit es ist.</span>${neuKnopf}</div>
+           ${antragAblauf()}
            ${alle.map(antragZeile).join('')}`
-        : `<div class="karte"><span class="karte-titel">Noch keine Anträge</span>
-             <span class="hinweis-text">Hat der Assistent etwas falsch gemacht oder soll er etwas anders machen, öffne das Gespräch und klicke auf "Agent-Antwort verbessern".</span></div>`;
+        : `<div class="karte"><span class="karte-titel">Noch keine Änderungswünsche</span>
+             <span class="hinweis-text">Hat der Assistent etwas falsch gemacht oder soll er etwas anders machen? Öffne das Gespräch und klicke auf „Antwort verbessern lassen“.</span>${neuKnopf}</div>
+           ${antragAblauf()}`;
     } catch (err) {
       ziel.textContent = err && err.status === 403
-        ? 'Anträge sind dem Chef-Zugang vorbehalten.'
-        : 'Anträge konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
+        ? 'Änderungswünsche sieht nur die Leitung.'
+        : 'Die Änderungswünsche konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
     }
   }
+
+  document.getElementById('antraege-inhalt').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-neuer-wunsch]')) return;
+    zeigeSeite('gespraeche');
+    if (activeId) {
+      const alt = document.querySelector(`.call-item[data-id="${CSS.escape(activeId)}"]`);
+      if (alt) { alt.classList.remove('active'); alt.removeAttribute('aria-current'); }
+    }
+    activeId = null;
+    wunschAuswahl = true;
+    document.getElementById('transcript-area').innerHTML =
+      '<div class="transcript-placeholder"><span style="font-size:1rem;">Wähle links das Gespräch, um das es geht.</span></div>';
+    const hinweis = document.getElementById('wunsch-hinweis');
+    hinweis.hidden = false;
+    hinweis.focus();
+  });
+  document.getElementById('wunsch-hinweis-zu').addEventListener('click', () => {
+    document.getElementById('wunsch-hinweis').hidden = true;
+  });
 
   let eigenerKunde = null;
 
@@ -1768,7 +3119,7 @@
         <form class="antrag-form agentur-status" data-kunde="${esc(a.kunde_id)}" data-nummer="${esc(a.nummer)}">
           <select class="auswahl" name="status" aria-label="Status">${wahl}</select>
           <textarea name="rueckmeldung" rows="2" maxlength="2000" placeholder="Rückmeldung an den Kunden">${esc(a.rueckmeldung || '')}</textarea>
-          <button type="submit">Speichern</button>
+          <button type="submit" class="abhaken-knopf">Speichern</button>
           <span class="hinweis-text agentur-meldung"></span>
         </form>
       </div>`;
@@ -1822,7 +3173,7 @@
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
         knopf.disabled = false;
-        meldung.textContent = d.error ? d.error + '.' : 'Speichern fehlgeschlagen.';
+        meldung.textContent = serverMeldung(d, 'Speichern fehlgeschlagen.');
         return;
       }
       await ladeAgentur();
@@ -1841,8 +3192,8 @@
       day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
     }) : '';
     if (x.status === 'wartet' && bis) zusatz = ` bis ${esc(bis)}`;
-    if (x.status === 'wartet' && x.mail_ok === false) zusatz += ' · Bestätigungs-Mail konnte nicht verschickt werden, bitte entfernen und neu eintragen';
-    if (x.status === 'abgelaufen') zusatz = ' · bitte entfernen und neu eintragen';
+    if (x.status === 'wartet' && x.mail_ok === false) zusatz += ' · Die Bestätigungs-Mail konnte nicht verschickt werden. Bitte entfernen und neu eintragen.';
+    if (x.status === 'abgelaufen') zusatz = ' · Bitte entfernen und neu eintragen.';
     return `
       <div class="empf-zeile">
         <span>${esc(x.adresse)}<span class="status-marke status-${esc(x.status)}">${esc(EMPF_STATUS[x.status] || x.status)}</span><span class="hinweis-text">${zusatz}</span></span>
@@ -1852,21 +3203,36 @@
 
   function empfKarte(liste, d) {
     const eintraege = (d.listen && d.listen[liste]) || [];
-    const regel = liste === 'aufgaben'
-      ? 'Mindestens eine bestätigte Adresse muss bleiben. Zum Wechseln erst die neue Adresse bestätigen lassen, dann die alte entfernen.'
-      : 'Die Agentur bekommt Warnung und Monatsbericht immer zusätzlich.';
+    const TEXTE = {
+      aufgaben: {
+        titel: 'Rückruf-Mails',
+        frage: `Wer soll Bescheid bekommen, wenn ${W.ein} zurückgerufen werden möchte?`,
+        was: `Bittet ${W.ein} am Telefon oder im Chat um Rückruf oder hinterlässt eine Telefonnummer oder E-Mail-Adresse, kommt eine Mail an diese Adressen, meist innerhalb von 15 Minuten. Darin stehen Anliegen, Name und Nummer, ein Link zum Gespräch und ein Link zum Abhaken.`,
+        regel: 'Mindestens eine bestätigte Adresse muss bleiben. Zum Wechseln erst die neue Adresse eintragen und bestätigen lassen, dann die alte entfernen.',
+      },
+      berichte: {
+        titel: 'Monatsbericht und Verbrauchswarnung',
+        frage: 'Wer soll die Zahlen bekommen?',
+        was: 'Anfang des Monats kommt ein Bericht über den Vormonat. Ist eine Minutengrenze vereinbart, kommt zusätzlich eine Warnung, wenn 80 und wenn 100 Prozent erreicht sind.',
+        regel: 'Die Agentur bekommt beides immer mit. Diese Liste darf leer sein.',
+      },
+    };
+    const t = TEXTE[liste] || { titel: d.namen[liste], frage: '', was: '', regel: '' };
     const meldung = empfMeldung && empfMeldung.liste === liste
-      ? `<span class="empf-meldung${empfMeldung.fehler ? ' fehler' : ''}">${esc(empfMeldung.text)}</span>` : '';
+      ? `<span class="empf-meldung${empfMeldung.fehler ? ' fehler' : ''}" role="${empfMeldung.fehler ? 'alert' : 'status'}" tabindex="-1">${esc(empfMeldung.text)}</span>` : '';
     return `
       <div class="karte">
-        <span class="karte-titel">${esc(d.namen[liste])}</span>
-        <span class="hinweis-text">${esc(regel)}</span>
+        <span class="karte-titel karte-titel-gross">${esc(t.titel)}</span>
+        <span class="karten-frage">${esc(t.frage)}</span>
+        <span class="hinweis-text">${esc(t.was)}</span>
+        <span class="empf-ueberschrift">Empfänger</span>
         ${eintraege.length ? eintraege.map((x) => empfZeile(liste, x)).join('') : '<span class="hinweis-text">Noch keine Adresse eingetragen.</span>'}
         <form class="empf-neu" data-liste="${esc(liste)}">
-          <input type="email" name="adresse" required maxlength="254" placeholder="neue Mailadresse" aria-label="Neue Mailadresse" autocomplete="off">
+          <input type="email" name="adresse" required maxlength="254" placeholder="neue E-Mail-Adresse" aria-label="Neue E-Mail-Adresse" autocomplete="off">
           <button type="submit" class="abhaken-knopf">Hinzufügen</button>
         </form>
         ${meldung}
+        <span class="kleingedrucktes">${esc(t.regel)} Neue Adressen bekommen zuerst eine Bestätigungs-Mail. Erst nach dem Klick auf den Link darin sind sie aktiv. Der Link gilt ${esc(d.gueltig_stunden || 48)} Stunden.</span>
       </div>`;
   }
 
@@ -1876,7 +3242,7 @@
       const res = await fetch('/api/einstellungen', { credentials: 'include', headers: { Accept: 'application/json' } });
       if (!res.ok) {
         ziel.textContent = res.status === 403
-          ? 'Die Einstellungen sind dem Chef-Zugang vorbehalten.'
+          ? 'Die Einstellungen sieht nur die Leitung.'
           : 'Die Einstellungen konnten momentan nicht geladen werden. Bitte später erneut versuchen.';
         return;
       }
@@ -1890,14 +3256,19 @@
     const ziel = document.getElementById('einstellungen-inhalt');
     if (d.zustand === 'kaputt') {
       ziel.innerHTML = `<div class="karte"><span class="karte-titel">Einstellungen gesperrt</span>
-        <span class="hinweis-text">Die gespeicherten Mail-Empfänger sind beschädigt. Aufgaben-Mails sind deshalb angehalten. Bitte die Agentur verständigen.</span></div>`;
+        <span class="hinweis-text">Die gespeicherten Mail-Empfänger sind beschädigt. Rückruf-Mails sind deshalb angehalten. Bitte die Agentur verständigen.</span></div>`;
       return;
     }
     ziel.innerHTML = `
-      <div class="karte"><span class="karte-titel">Mail-Empfänger</span>
-        <span class="hinweis-text">Eine neue Adresse bekommt zuerst eine Bestätigungs-Mail. Erst nach dem Klick dort gehen Mails an sie. Der Link gilt ${esc(d.gueltig_stunden)} Stunden. Entfernen wirkt sofort. Höchstens ${esc(d.max_adressen)} Adressen je Liste.</span></div>
+      <div class="karte"><span class="karte-titel">Einstellungen</span>
+        <span class="hinweis-text">Hier legst du fest, wer welche Mails bekommt. Höchstens ${esc(d.max_adressen)} Adressen je Liste. Entfernen wirkt sofort.</span></div>
       ${empfKarte('aufgaben', d)}
       ${empfKarte('berichte', d)}`;
+  }
+
+  function fokusMeldung(bereich) {
+    const m = bereich && bereich.querySelector('.empf-meldung');
+    if (m) m.focus({ preventScroll: false });
   }
 
   async function aendereEmpfaenger(liste, aktion, adresse) {
@@ -1910,8 +3281,9 @@
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
-        empfMeldung = { liste, fehler: true, text: d.error ? d.error + '.' : 'Speichern fehlgeschlagen.' };
+        empfMeldung = { liste, fehler: true, text: serverMeldung(d, 'Speichern fehlgeschlagen.') };
         await ladeEinstellungen();
+        fokusMeldung(document.getElementById('einstellungen-inhalt'));
         return;
       }
       empfMeldung = aktion === 'entfernen'
@@ -1920,9 +3292,11 @@
           ? { liste, fehler: true, text: 'Eingetragen, aber die Bestätigungs-Mail konnte nicht verschickt werden.' }
           : { liste, text: 'Bestätigungs-Mail ist unterwegs. Erst nach dem Klick dort ist die Adresse aktiv.' };
       zeigeEinstellungen(d);
+      fokusMeldung(document.getElementById('einstellungen-inhalt'));
     } catch {
       empfMeldung = { liste, fehler: true, text: 'Verbindung zum Server fehlgeschlagen.' };
       await ladeEinstellungen();
+      fokusMeldung(document.getElementById('einstellungen-inhalt'));
     }
   }
 
@@ -1942,6 +3316,7 @@
   });
 
   let ferienMeldung = null;
+  let ferienEingabe = null;
 
   function datumDe(s) { return s ? s.split('-').reverse().join('.') : ''; }
 
@@ -1949,12 +3324,12 @@
     if (d.zustand === 'kaputt') return ['unbekannt', 'Gespeicherte Ferien beschädigt'];
     if (d.phase === 'aktiv') return ['aktiv', 'Hinweis aktiv bis ' + datumDe(d.ferien.bis)];
     if (d.phase === 'geplant') return ['geplant', 'Geplant ab ' + datumDe(d.ferien.von)];
-    return ['abgelehnt', 'Keine Betriebsferien'];
+    return ['keine', 'Keine Ferien eingetragen'];
   }
 
   function ferienUebertragung(d) {
     if (d.uebertragung === 'nicht_eingerichtet') return ['unbekannt', 'Übertragung nicht eingerichtet, bitte die Agentur verständigen'];
-    if (d.uebertragung === 'bestaetigt') return ['bestaetigt', 'Stand bei den Assistenten bestätigt'];
+    if (d.uebertragung === 'bestaetigt') return ['bestaetigt', 'Assistenten sind auf dem neuesten Stand'];
     if (d.uebertragung === 'fehler') return ['uebertragen', 'Änderung wird übertragen (letzter Versuch fehlgeschlagen, das Portal versucht es alle 15 Minuten erneut)'];
     if (d.uebertragung === 'unbekannt') return ['unbekannt', 'Stand bei den Assistenten unbekannt'];
     return ['uebertragen', 'Änderung wird übertragen'];
@@ -1962,7 +3337,7 @@
 
   function ferienHtml(d) {
     const meldung = ferienMeldung
-      ? `<span class="empf-meldung${ferienMeldung.fehler ? ' fehler' : ''}">${esc(ferienMeldung.text)}</span>` : '';
+      ? `<span class="empf-meldung${ferienMeldung.fehler ? ' fehler' : ''}" role="${ferienMeldung.fehler ? 'alert' : 'status'}" tabindex="-1">${esc(ferienMeldung.text)}</span>` : '';
     if (d.zustand === 'kaputt') {
       return `<div class="karte"><span class="karte-titel">Betriebsferien</span>
         <span class="hinweis-text">Die gespeicherten Betriebsferien sind beschädigt. Die Assistenten behalten den zuletzt übertragenen Stand. Bitte die Agentur verständigen.</span>${meldung}</div>`;
@@ -1971,17 +3346,20 @@
     const [uKlasse, uText] = ferienUebertragung(d);
     const f = d.ferien || {};
     const vorbei = d.phase === 'vorbei' || d.phase === 'keine';
-
     const vonMin = d.phase === 'aktiv' && f.von && f.von < d.heute ? f.von : d.heute;
+    const vonWert = ferienEingabe ? ferienEingabe.von : (vorbei ? '' : f.von || '');
+    const bisWert = ferienEingabe ? ferienEingabe.bis : (vorbei ? '' : f.bis || '');
     return `
       <div class="karte">
-        <span class="karte-titel">Betriebsferien</span>
-        <span class="hinweis-text">Vom ersten bis zum letzten Ferientag sagen Telefon- und Chat-Assistent den Gästen, dass das Hotel geschlossen ist und ab wann es wieder erreichbar ist. Danach verschwindet der Hinweis von selbst. <b>Bitte die Ferientage zusätzlich in eviivo sperren</b>, nur dann sind Buchungen in der Ferienzeit sicher ausgeschlossen.</span>
+        <span class="karte-titel karte-titel-gross">Betriebsferien</span>
+        <span class="karten-frage">Wann ist ${esc(W.betrieb)} geschlossen?</span>
+        <span class="hinweis-text">In dieser Zeit sagen Telefon- und Chat-Assistent den ${esc(W.personenDat)}, dass geschlossen ist und ab wann wieder geöffnet ist. Nach dem letzten Ferientag schaltet sich der Hinweis von selbst ab.</span>
+        ${W.buchung ? '<span class="wichtig-kasten"><b>Wichtig:</b> Sperre die Tage zusätzlich in deinem Buchungsprogramm (zum Beispiel eviivo). Nur dann kann in der Ferienzeit niemand buchen.</span>' : ''}
         <span><span class="status-marke status-${esc(sKlasse)}">${esc(sText)}</span><span class="status-marke status-${esc(uKlasse)}">${esc(uText)}</span></span>
         ${d.satz && !vorbei ? `<span class="hinweis-text">Diesen Satz bekommen die Assistenten${d.phase === 'geplant' ? ' ab dem ersten Ferientag' : ''}:</span><span class="ferien-satz">${esc(d.satz)}</span>` : ''}
         <form class="ferien-form" id="ferien-form">
-          <label>Erster Ferientag<input type="date" name="von" required min="${esc(vonMin)}" value="${vorbei ? '' : esc(f.von || '')}"></label>
-          <label>Letzter Ferientag<input type="date" name="bis" required min="${esc(d.heute)}" value="${vorbei ? '' : esc(f.bis || '')}"></label>
+          <label>Erster Ferientag<input type="date" name="von" required min="${esc(vonMin)}" value="${esc(vonWert)}"></label>
+          <label>Letzter Ferientag<input type="date" name="bis" required min="${esc(d.heute)}" value="${esc(bisWert)}"></label>
           <button type="submit" class="abhaken-knopf">Speichern</button>
           ${!vorbei ? '<button type="button" class="knopf-leise" id="ferien-entfernen">Betriebsferien entfernen</button>' : ''}
         </form>
@@ -2012,17 +3390,21 @@
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
-        ferienMeldung = { fehler: true, text: d.error ? d.error + '.' : 'Speichern fehlgeschlagen.' };
+        ferienMeldung = { fehler: true, text: serverMeldung(d, 'Speichern fehlgeschlagen.') };
         await ladeFerien();
+        fokusMeldung(ziel);
         return;
       }
+      ferienEingabe = null;
       ferienMeldung = rumpf.aktion === 'entfernen'
         ? { text: 'Betriebsferien entfernt.' }
         : { text: 'Gespeichert.' };
       ziel.innerHTML = ferienHtml(d);
+      fokusMeldung(ziel);
     } catch {
       ferienMeldung = { fehler: true, text: 'Verbindung zum Server fehlgeschlagen.' };
       await ladeFerien();
+      fokusMeldung(ziel);
     }
   }
 
@@ -2031,6 +3413,7 @@
     if (!form) return;
     e.preventDefault();
     form.querySelector('button[type="submit"]').disabled = true;
+    ferienEingabe = { von: form.elements.von.value, bis: form.elements.bis.value };
     aendereFerien({ aktion: 'speichern', von: form.elements.von.value, bis: form.elements.bis.value });
   });
 
@@ -2038,6 +3421,7 @@
     const knopf = e.target.closest('#ferien-entfernen');
     if (!knopf) return;
     knopf.disabled = true;
+    ferienEingabe = null;
     aendereFerien({ aktion: 'entfernen' });
   });
 
@@ -2054,7 +3438,7 @@
     const a = d.anbieter || {};
     const tagBis = d.vormonat_bis ? new Date(d.vormonat_bis).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
     const stand = d.stand ? new Date(d.stand).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
-    const sperre = a.fehler ? a.fehler + '.' : (a.unvollstaendig ? 'Zahlen unvollständig, zu viele Gespräche für einen Abruf. Bitte die Agentur verständigen.' : null);
+    const sperre = a.fehler ? umlaute(a.fehler) + '.' : (a.unvollstaendig ? 'Zahlen unvollständig, zu viele Gespräche für einen Abruf. Bitte die Agentur verständigen.' : null);
     const anbieterKachel = (titel, f) => kachel(titel, sperre ? leiseHtml(sperre) : f());
 
     const k1 = anbieterKachel('Gespräche diesen Monat', () => zahlHtml(a.gespraeche.aktuell)
@@ -2066,12 +3450,12 @@
         + `${a.geloest.aktuell.ohne_bewertung ? ', ' + esc(a.geloest.aktuell.ohne_bewertung) + ' ohne Bewertung' : ''}`
         + `<br>Gleicher Zeitraum im Vormonat (bis ${esc(tagBis)}): ${esc(g(a.geloest.vormonat))}`));
 
-    const k3 = anbieterKachel('Außerhalb der Rezeptionszeiten', () => {
+    const k3 = anbieterKachel('Außerhalb der ' + W.zeiten, () => {
       const x = a.ausserhalb;
-      if (x.zustand === 'fehlt') return leiseHtml('Keine Rezeptionszeiten hinterlegt');
-      if (x.zustand === 'ungueltig') return leiseHtml('Rezeptionszeiten ungültig, bitte die Agentur verständigen');
+      if (x.zustand === 'fehlt') return leiseHtml('Keine ' + W.zeiten + ' hinterlegt');
+      if (x.zustand === 'ungueltig') return leiseHtml(W.zeiten + ' ungültig, bitte die Agentur verständigen');
       if (!x.anrufe) return leiseHtml('Noch keine Anrufe in diesem Monat');
-      return zahlHtml(x.ausserhalb) + infoHtml(`von ${esc(x.anrufe)} Anrufen diesen Monat (${esc(x.anteil)} Prozent) kamen, als die Rezeption geschlossen war`);
+      return zahlHtml(x.ausserhalb) + infoHtml(`von ${esc(x.anrufe)} Anrufen diesen Monat (${esc(x.anteil)} Prozent) kamen, als ${esc(W.geschlossen)}`);
     });
 
     const k4 = anbieterKachel('Häufigste Anliegen, letzte ' + (d.anliegen_tage || 30) + ' Tage', () => {
@@ -2083,18 +3467,31 @@
     });
 
     const o = d.offen || {};
-    const k5 = kachel('Offen', o.fehler ? leiseHtml(o.fehler + '. Bitte die Agentur verständigen.')
-      : `<button type="button" class="kachel-link" data-gehe="aufgaben">Offene Aufgaben: ${esc(o.aufgaben)}</button>`
-        + `<button type="button" class="kachel-link" data-gehe="antraege">Offene Anträge: ${esc(o.antraege)}</button>`);
+    const k5 = kachel('Noch zu tun', o.fehler ? leiseHtml(umlaute(o.fehler) + '. Bitte die Agentur verständigen.')
+      : `<button type="button" class="kachel-link" data-gehe="aufgaben">Offene Rückrufe: ${esc(o.aufgaben)}</button>`
+        + `<button type="button" class="kachel-link" data-gehe="antraege">Offene Änderungswünsche: ${esc(o.antraege)}</button>`);
 
     const k6 = anbieterKachel('Telefonminuten diesen Monat', () => {
       const m = a.minuten;
-      if (!m.fair_use_minuten) return zahlHtml(m.minuten) + infoHtml('Fair-Use-Grenze nicht aktiv');
+      if (!m.fair_use_minuten) return zahlHtml(m.minuten) + infoHtml('Keine Minutengrenze vereinbart');
       return zahlHtml(m.minuten) + `<div class="kachel-balken"><span style="width:${Math.min(100, m.anteil)}%"></span></div>`
-        + infoHtml(`${esc(m.anteil)} Prozent von ${esc(m.fair_use_minuten)} Minuten Fair-Use-Grenze`);
+        + infoHtml(`${esc(m.anteil)} Prozent der Minutengrenze von ${esc(m.fair_use_minuten)} Minuten`);
     });
 
+    let nutzen = '';
+    if (!sperre && a.gespraeche) {
+      const n = Number(a.gespraeche.aktuell) || 0;
+      nutzen = n === 0 ? 'Diesen Monat hat dein Assistent noch keine Gespräche geführt.'
+        : `Diesen Monat hat dein Assistent ${n} ${n === 1 ? 'Gespräch' : 'Gespräche'} geführt.`;
+      const x = a.ausserhalb || {};
+      if (n && x.zustand !== 'fehlt' && x.zustand !== 'ungueltig' && Number(x.ausserhalb) > 0) {
+        const z = Number(x.ausserhalb);
+        nutzen += ` ${z} ${z === 1 ? 'Anruf kam' : 'Anrufe kamen'}, als ${W.geschlossen}.`;
+      }
+    }
+
     return `<div class="karte"><span class="karte-titel">Übersicht</span>
+        ${nutzen ? `<span class="nutzen-satz">${esc(nutzen)}</span>` : ''}
         ${infoHtml(`Stand ${esc(stand)} Uhr. Anrufe unter 10 Sekunden zählen nicht mit. Verglichen wird mit dem Vormonat bis zum selben Tag.`)}</div>
       <div class="kacheln">${k1}${k2}${k3}${k4}${k5}${k6}</div>`;
   }
@@ -2105,7 +3502,7 @@
       const res = await fetch('/api/uebersicht', { credentials: 'include', headers: { Accept: 'application/json' } });
       if (!res.ok) {
         ziel.textContent = res.status === 403
-          ? 'Die Übersicht ist dem Chef-Zugang vorbehalten.'
+          ? 'Die Übersicht sieht nur die Leitung.'
           : 'Die Übersicht konnte momentan nicht geladen werden. Bitte später erneut versuchen.';
         return;
       }
@@ -2128,21 +3525,34 @@
     document.getElementById('seite-antraege').hidden = name !== 'antraege';
     document.getElementById('seite-einstellungen').hidden = name !== 'einstellungen';
     document.getElementById('seite-agentur').hidden = name !== 'agentur';
-    document.querySelectorAll('#reiter button').forEach((b) => {
+    document.querySelectorAll('#reiter button, #kopf-einstellungen').forEach((b) => {
       b.classList.toggle('aktiv', b.dataset.seite === name);
+      if (b.dataset.seite === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
     });
+    if (window.matchMedia('(max-width: 768px)').matches) window.scrollTo(0, 0);
+    if (name !== 'gespraeche') document.getElementById('wunsch-hinweis').hidden = true;
     if (name === 'gespraeche') pruefeNachladen();
     if (name === 'uebersicht') ladeUebersicht();
     if (name === 'aufgaben') ladeAufgaben();
     if (name === 'verbrauch') ladeVerbrauch();
     if (name === 'antraege') ladeAntraege();
-    if (name === 'einstellungen') { ladeEinstellungen(); ladeFerien(); }
+    if (name === 'einstellungen') { ferienEingabe = null; ferienMeldung = null; ladeEinstellungen(); ladeFerien(); }
     if (name === 'agentur') ladeAgentur();
   }
 
-  document.querySelectorAll('#reiter button').forEach((b) => {
+  document.querySelectorAll('#reiter button, #kopf-einstellungen').forEach((b) => {
     b.addEventListener('click', () => zeigeSeite(b.dataset.seite));
   });
+
+  document.getElementById('call-list').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const item = e.target.closest('.call-item');
+    if (!item) return;
+    e.preventDefault();
+    zeigeGespraech(item.dataset.id, true);
+  });
+
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2177,7 +3587,6 @@
   document.getElementById('suche').addEventListener('input', (e) => {
     const wert = e.target.value.trim();
     clearTimeout(suchTimer);
-
     suchTimer = setTimeout(() => {
       if (wert === suche) return;
       if (wert && wert.length < 2) return;
@@ -2203,25 +3612,35 @@
       const res = await fetch('/api/me', { credentials: 'include', headers: { Accept: 'application/json' } });
       if (!res.ok) return;
       const d = await res.json();
+      const anz = d.anzeige || {};
+      W = WORTE[anz.person] || WORTE.gast;
+      if (d.kunde) {
+        document.getElementById('kunden-name').textContent = d.kunde;
+        document.title = 'Kundenportal · ' + d.kunde;
+      }
+      const logoEl = document.getElementById('kunden-logo');
+      if (anz.logo && /^logo-[a-z0-9-]{1,40}\.(png|jpg|svg)$/.test(anz.logo)) {
+        const img = logoEl.querySelector('img');
+        img.src = anz.logo;
+        img.alt = d.kunde || '';
+        logoEl.hidden = false;
+      }
       const rolleEl = document.getElementById('rolle-anzeige');
       if (rolleEl && d.rolle) {
-        rolleEl.textContent = d.rolle === 'chef' ? ' · Chef' : ' · Empfang';
+        rolleEl.textContent = d.rolle === 'chef' ? 'Leitung' : 'Empfang';
       }
-
       const reiterV = document.getElementById('reiter-verbrauch');
       if (reiterV) reiterV.hidden = d.rolle !== 'chef';
-
       rolle = d.rolle || null;
       const reiterA = document.getElementById('reiter-antraege');
       if (reiterA) reiterA.hidden = d.rolle !== 'chef';
-
       const reiterU = document.getElementById('reiter-uebersicht');
       if (reiterU) reiterU.hidden = d.rolle !== 'chef';
       if (d.rolle === 'chef' && !startMitGespraech) zeigeSeite('uebersicht');
-
       const reiterE = document.getElementById('reiter-einstellungen');
       if (reiterE) reiterE.hidden = d.rolle !== 'chef';
-
+      const kopfE = document.getElementById('kopf-einstellungen');
+      if (kopfE) kopfE.hidden = d.rolle !== 'chef';
       eigenerKunde = d.kunde_id || null;
       const reiterG = document.getElementById('reiter-agentur');
       if (reiterG) reiterG.hidden = !d.agentur;
@@ -2239,12 +3658,11 @@
     const treffer = /^#gespraech=([A-Za-z0-9_-]{1,64})$/.exec(location.hash || '');
     if (!treffer) return;
     const id = treffer[1];
-
     history.replaceState(null, '', location.pathname + location.search);
 
     if (calls.some((c) => c.call_id === id)) {
       zeigeSeite('gespraeche');
-      zeigeGespraech(id);
+      zeigeGespraech(id, true);
       return;
     }
 
@@ -2255,24 +3673,33 @@
       zeigeSeite('gespraeche');
       if (res.status === 404) {
         zeigeFehler('Das Gespräch wurde nicht gefunden. Es ist entweder älter als die Aufbewahrungsfrist oder gehört zu einem anderen Betrieb.');
+        springeZumGespraech(true);
         return;
       }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const d = await res.json();
       const f = d.felder || {};
-      zeigeGespraech(id, undefined, { ...d, category: f.anruf_anliegen || null, guest_name: f.guest_name || null });
+      zeigeGespraech(id, true, { ...d, category: f.anruf_anliegen || null, guest_name: f.guest_name || null });
     } catch {
       zeigeSeite('gespraeche');
       zeigeFehler('Das Gespräch konnte momentan nicht geladen werden. Das ist kein Datenverlust. Bitte später erneut versuchen.');
+      springeZumGespraech(true);
     }
   }
 
+  function kopfHoeheMessen() {
+    const h = document.querySelector('header');
+    if (h && getComputedStyle(h).display !== 'contents') {
+      document.documentElement.style.setProperty('--kopf-hoehe', (h.offsetHeight + 12) + 'px');
+    }
+  }
+  window.addEventListener('resize', kopfHoeheMessen);
+
   ichFertig = ich();
+  ichFertig.then(kopfHoeheMessen);
   renderListe();
-  ladeSeite().then(oeffneAusAdresse);
-
+  ichFertig.then(ladeSeite).then(oeffneAusAdresse);
   window.addEventListener('hashchange', oeffneAusAdresse);
-
   ladeAufgaben();
 </script>
 <script src="demo-hilfe.js"></script>
