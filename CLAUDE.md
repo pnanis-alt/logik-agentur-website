@@ -44,6 +44,10 @@ Regel: Wer eine Quelldatei ändert, baut das Ergebnis neu und committet beides z
 - **Format:** `<typ>: <beschreibung>` — Typen: `content:` (Texte und Inhalte der Seite), `feat:`, `fix:`, `docs:`, `chore:`.
 - **Ein Commit pro logischer Änderung.** Keine Sammel-Commits über mehrere Themen.
 - **Vor jedem `git add` zuerst `git status --short`** und ausschließlich die Dateien einchecken, die zur aktuellen Änderung gehören. Kein `git add -A`, kein `git add .`, kein `git commit -a`.
+- **Beim Commit immer die Dateipfade mitgeben**, sonst gehen vorgemerkte Dateien anderer Sitzungen mit (LL-029 in `../ai-agency-clients-/docs/lessons-learned.md`):
+  - Schon eingecheckte Dateien: `git commit -F <nachricht> -- <pfade>`
+  - Neue Dateien, als ein Befehl: `git add <pfade> && git commit -F <nachricht> -- <pfade>`
+  - Die Vorschau (`git status --short`, `git diff --stat`) kommt davor, nie zwischen Vormerken und Commit
 - **Vor jedem Commit `git pull`.**
 - **Push auf `main` ist ein Deploy.** Deshalb ist ein Push immer separat freigabepflichtig, auch innerhalb eines freigegebenen Bauplans.
 - Nach dem Deploy die geänderte Seite live aufrufen und das Ergebnis prüfen, nicht nur lokal.
