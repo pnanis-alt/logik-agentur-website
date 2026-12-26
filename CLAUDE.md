@@ -2,8 +2,6 @@
 
 **Version:** 1.2 | **Stand:** 08.12.2026
 
-> **Changelog v1.2 (08.12.2026):** Ordner `erleben/` in Abschnitt 4 ergänzt (Adresse von Pantelis am 08.12.2026 freigegeben). Keine Regeländerung.
-> **Changelog v1.1 (24.09.2026):** Ordner `demo/` in Abschnitt 4 ergänzt (Entscheidung E1 von Pantelis am 23.09.2026, Seestern-Spezifikation v1.2 im privaten Repo). Keine Regeländerung.
 **Geltung:** Repo-spezifische Regeln für dieses Repo. Die projektübergreifenden Arbeitsanweisungen stehen in `~/.claude/CLAUDE.md` und gelten zusätzlich. Die Commit-Konventionen sind absichtlich identisch zu `../ai-agency-clients-/CLAUDE.md`, damit beide Repos gleich funktionieren.
 
 ## 1. Was das Repo ist
