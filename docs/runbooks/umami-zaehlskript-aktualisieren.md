@@ -76,7 +76,7 @@ Kommt eine andere heraus, weiter mit dem naechsten Abschnitt.
 ## Ablauf: Kopie erneuern
 
 ```
-cd "/Users/pantelis/Logik Agentur/logik-agentur-website"
+cd "/Users/pantelis/Logik Agentur/Werkzeuge/logik-agentur-website"
 git checkout main
 git pull
 curl -sS -o assets/umami.js "https://stats.logik-agentur.de/script.js"
